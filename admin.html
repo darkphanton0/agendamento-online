@@ -307,7 +307,7 @@
   const emailNovoAdmin = document.getElementById('emailNovoAdmin');
   const btnConvidarAdmin = document.getElementById('btnConvidarAdmin');
   const paginaSolicitada = new URLSearchParams(location.search).get('page');
-  const paginaAtual = ['identidade','servicos','administradores','agendamentos'].includes(paginaSolicitada)
+  let paginaAtual = ['identidade','servicos','administradores','agendamentos'].includes(paginaSolicitada)
     ? paginaSolicitada
     : 'agendamentos';
   const paginasAdmin = {
@@ -340,6 +340,28 @@
       }
     });
   }
+
+  function navegarPaginaAdmin(pagina, registrarHistorico){
+    if (!paginasAdmin[pagina] || pagina === paginaAtual) return;
+    paginaAtual = pagina;
+    if (registrarHistorico !== false){
+      history.pushState({ paginaAdmin: pagina }, '', 'admin.html?page=' + encodeURIComponent(pagina));
+    }
+    selecionarPaginaAdmin();
+    carregarPainel();
+  }
+
+  document.querySelectorAll('.admin-nav-link').forEach(link=>{
+    link.addEventListener('click', event=>{
+      event.preventDefault();
+      navegarPaginaAdmin(link.dataset.adminPage);
+    });
+  });
+
+  window.addEventListener('popstate', ()=>{
+    const pagina = new URLSearchParams(location.search).get('page');
+    navegarPaginaAdmin(paginasAdmin[pagina] ? pagina : 'agendamentos', false);
+  });
 
   function mostrarErroAcesso(m){
     elLogin.classList.remove('hidden');
