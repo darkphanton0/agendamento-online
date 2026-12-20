@@ -9,7 +9,7 @@
 
 ## Tabelas criadas (schema public)
 - `agendamento_servicos` — id (uuid PK), nome (text), duracao_min (int), ativo (bool), created_at (timestamptz). Seed com 3 serviços ativos.
-- `agendamento_agendamentos` — id (uuid PK), servico_id (FK → agendamento_servicos), servico_nome (text snapshot), cliente_nome (text), cliente_telefone (text), data (date), horario_inicio (time), duracao_min (int), status (text, default 'pendente'), observacoes (text), created_at (timestamptz).
+- `agendamento_agendamentos` — id (uuid PK), servico_id (FK → agendamento_servicos), servico_nome (text snapshot), cliente_nome (text), cliente_telefone (text), data (date), horario_inicio (time), duracao_min (int), status (text, default 'pendente'), codigo_acompanhamento (uuid único), observacoes (text), created_at (timestamptz).
 - `agendamento_horarios_ocupados` — view que expõe apenas `data`, `horario_inicio` e `servico_id` (sem dados pessoais do cliente).
 
 ## Índice de anti-duplicidade
@@ -25,6 +25,7 @@
 - `index.html` — página única com calendário, seletor de serviço, grade de horários, resumo e confirmação. Integra ao Supabase via REST API usando apenas URL + chave publishable/anon (nunca service_role). Agendamento somente pelo site (sem WhatsApp de agendamento).
 - `admin.html` — painel administrativo. Login via Supabase Auth (email/senha) no projeto separado Agendamento. Lista agendamentos com filtros, busca, ordenação e atualização de status. Exporta CSV.
 - Novos pedidos entram como `pendente`; o horário fica reservado até a equipe aprovar ou cancelar no painel admin.
+- Cada pedido recebe um código aleatório de acompanhamento. A página pública consulta somente status, serviço, data e horário via `consultar_agendamento`; não expõe nome ou telefone do cliente.
 - `styles.css` — design system aprovado (creme, blush, vinho, dourado, Playfair Display / DM Sans), responsivo.
 
 ## Primeiro usuário admin (Supabase Auth)

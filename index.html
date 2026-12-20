@@ -6,14 +6,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><nav><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#contato">Contato</a><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
+<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><nav><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#acompanhar">Acompanhar</a><a href="#contato">Contato</a><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
 <main><section class="hero" id="inicio"><div class="hero-copy"><p class="eyebrow">SEU TEMPO, SEU RITUAL</p><h1>Um momento só<br>seu merece <em>ser especial.</em></h1><p class="lead">Cuidado pensado nos detalhes, em um espaço acolhedor feito para você desacelerar e se sentir bem.</p><a class="button" href="#horarios">Escolher horário no site <span>↗</span></a><div class="note">✦ Atendimento com hora marcada</div></div><div class="hero-art" role="img" aria-label="Composição floral em tons rosados"><div class="arch"><div class="sun"></div><div class="flower f1">✿</div><div class="flower f2">✽</div><div class="vase"></div></div><span class="art-caption">BELEZA EM CADA DETALHE</span></div></section>
 <section class="services" id="servicos"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU CUIDADO</p><h2>Serviços pensados <em>para você</em></h2></div><p>Um atendimento gentil, personalizado e sem pressa.</p></div><div class="cards"><article class="card"><span class="icon">✧</span><h3>Design de sobrancelhas</h3><p>Realce natural com desenho personalizado para o seu rosto.</p><div class="card-bottom"><span>45 min</span><a href="#horarios" aria-label="Agendar design de sobrancelhas">Escolher horário ↗</a></div></article><article class="card blush"><span class="icon">✿</span><h3>Cuidados faciais</h3><p>Uma pausa revigorante para devolver viço e luminosidade.</p><div class="card-bottom"><span>60 min</span><a href="#horarios" aria-label="Agendar cuidados faciais">Escolher horário ↗</a></div></article><article class="card"><span class="icon">⌁</span><h3>Ritual de relaxamento</h3><p>Toques delicados e aromas suaves para renovar as energias.</p><div class="card-bottom"><span>50 min</span><a href="#horarios" aria-label="Agendar ritual de relaxamento">Escolher horário ↗</a></div></article></div></section>
 <section class="gallery" id="sobre"><div><p class="eyebrow">UM ESPAÇO PARA RESPIRAR</p><h2>Leveza que você<br><em>sente ao chegar.</em></h2><p>Luz natural, detalhes delicados e uma equipe que cuida de você com carinho. Seu próximo intervalo favorito começa aqui.</p></div><div class="gallery-art" aria-label="Galeria do espaço" role="img"><span>✿</span><small>calma · cuidado · presença</small></div></section>
 
-<section class="calendar" id="horarios"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU HORÁRIO</p><h2>Dias e horários disponíveis</h2></div></div><div class="calendar-body"><div class="picker"><label for="servico">Serviço</label><select id="servico" name="servico"></select></div><div class="nav-mes"><button type="button" id="btnMesAnt" aria-label="Mês anterior">‹</button><span id="mesAtual"></span><button type="button" id="btnMesProx" aria-label="Próximo mês">›</button></div><div class="calendario" id="calendario"></div><div class="horarios-wrap"><p class="rotulo-horarios" id="rotuloHorarios">Horários para <span id="diaTexto"></span></p><div class="grade-horarios" id="gradeHorarios"></div></div><div class="resumo" id="resumo" hidden><p id="resumoTexto"></p><div class="campos-confirmacao"><input type="text" id="nomeCliente" placeholder="Seu nome"><input type="tel" id="telCliente" placeholder="WhatsApp"></div><button type="button" id="btnConfirmar" class="button">Confirmar agendamento</button><p id="msgErro" class="erro"></p><p id="msgSucesso" class="sucesso"></p></div></div></section>
+<section class="calendar" id="horarios"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU HORÁRIO</p><h2>Dias e horários disponíveis</h2></div></div><div class="calendar-body"><div class="picker"><label for="servico">Serviço</label><select id="servico" name="servico"></select></div><div class="nav-mes"><button type="button" id="btnMesAnt" aria-label="Mês anterior">‹</button><span id="mesAtual"></span><button type="button" id="btnMesProx" aria-label="Próximo mês">›</button></div><div class="calendario" id="calendario"></div><div class="horarios-wrap"><p class="rotulo-horarios" id="rotuloHorarios">Horários para <span id="diaTexto"></span></p><div class="grade-horarios" id="gradeHorarios"></div></div><div class="resumo" id="resumo" hidden><p id="resumoTexto"></p><div class="campos-confirmacao" id="camposConfirmacao"><input type="text" id="nomeCliente" placeholder="Seu nome"><input type="tel" id="telCliente" placeholder="WhatsApp"></div><button type="button" id="btnConfirmar" class="button">Enviar solicitação</button><p id="msgErro" class="erro"></p><p id="msgSucesso" class="sucesso"></p><div id="codigoResultado" class="codigo-resultado" hidden><label for="codigoGerado">Código para acompanhar o pedido</label><div class="codigo-linha"><input id="codigoGerado" readonly><button type="button" id="copiarCodigo" class="button light">Copiar</button></div><p>Guarde este código. Você vai precisar dele para consultar o status depois.</p></div></div></div></section>
 
 <section class="booking" id="agendar"><p class="eyebrow">VAMOS RESERVAR?</p><h2>Seu próximo momento<br>começa com um <em>olá.</em></h2><p>Escolha seu horário diretamente no calendário do site.</p><a class="button light" href="#horarios">Escolher horário no site ↗</a></section>
+
+<section class="tracking" id="acompanhar"><p class="eyebrow">ACOMPANHE SEU PEDIDO</p><h2>Status do agendamento</h2><p>Informe o código recebido ao enviar sua solicitação.</p><form id="formAcompanhamento" class="tracking-form"><label for="codigoBusca">Código de acompanhamento</label><input id="codigoBusca" type="text" autocomplete="off" placeholder="Cole aqui seu código" required><button id="btnConsultar" type="submit" class="button">Consultar status</button></form><p id="erroAcompanhamento" class="erro" role="alert" hidden></p><div id="resultadoAcompanhamento" class="tracking-result" role="status" hidden></div></section>
 
 <section class="suporte"><p class="eyebrow">PRECISA DE AJUDA?</p><h2>Fale com a gente</h2><p>Tem alguma dúvida sobre os serviços, valores ou o espaço? Mande uma mensagem no WhatsApp.</p><a class="button light" href="https://wa.me/?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Aurora!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Tirar dúvida no WhatsApp ↗</a></section>
 
@@ -73,10 +75,18 @@
   const elResumoTexto = document.getElementById('resumoTexto');
   const elBtnWa = document.getElementById('btnWhatsApp');
   const elBtnConfirmar = document.getElementById('btnConfirmar');
+  const elCamposConfirmacao = document.getElementById('camposConfirmacao');
+  const elCodigoResultado = document.getElementById('codigoResultado');
+  const elCodigoGerado = document.getElementById('codigoGerado');
   const elNome = document.getElementById('nomeCliente');
   const elTel = document.getElementById('telCliente');
   const elMsgErro = document.getElementById('msgErro');
   const elMsgSucesso = document.getElementById('msgSucesso');
+  const formAcompanhamento = document.getElementById('formAcompanhamento');
+  const campoCodigoBusca = document.getElementById('codigoBusca');
+  const btnConsultar = document.getElementById('btnConsultar');
+  const erroAcompanhamento = document.getElementById('erroAcompanhamento');
+  const resultadoAcompanhamento = document.getElementById('resultadoAcompanhamento');
 
   function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
   function hojeISO(){ const d=new Date(); d.setHours(0,0,0,0); return iso(d); }
@@ -139,6 +149,7 @@
   }
 
   function selecionarServico(){
+    resetarConfirmacao();
     horaSel = null;
     elGrade.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
     elResumo.hidden = true;
@@ -147,6 +158,7 @@
 
   function selecionarDia(diaISO){
     if (!disponivel(diaISO)) return;
+    resetarConfirmacao();
     diaSelISO = diaISO;
     horaSel = null;
     elResumo.hidden = true;
@@ -156,6 +168,7 @@
   }
 
   function selecionarHora(hora){
+    resetarConfirmacao();
     horaSel = hora;
     elGrade.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===hora?'true':'false'));
     const servico = SERVICOS.find(s=>s.id===elSelect.value)||SERVICOS[0];
@@ -175,6 +188,54 @@
   function limparMensagens(){ elMsgErro.hidden=true; elMsgSucesso.hidden=true; elMsgErro.textContent=''; elMsgSucesso.textContent=''; }
   function showErro(m){ elMsgErro.textContent=m; elMsgErro.hidden=false; elMsgSucesso.hidden=true; }
   function showSucesso(m){ elMsgSucesso.textContent=m; elMsgSucesso.hidden=false; elMsgErro.hidden=true; }
+  function gerarCodigoAcompanhamento(){
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    const hex = Array.from(bytes, b=>b.toString(16).padStart(2,'0')).join('');
+    return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
+  }
+  function resetarConfirmacao(){
+    elCamposConfirmacao.hidden=false;
+    elBtnConfirmar.hidden=false;
+    elCodigoResultado.hidden=true;
+    limparMensagens();
+  }
+  async function consultarStatus(event){
+    event.preventDefault();
+    const codigo = campoCodigoBusca.value.trim();
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    erroAcompanhamento.hidden=true;
+    resultadoAcompanhamento.hidden=true;
+    if (!uuidRegex.test(codigo)){
+      erroAcompanhamento.textContent='Confira o código e tente novamente.';
+      erroAcompanhamento.hidden=false;
+      return;
+    }
+    btnConsultar.disabled=true;
+    btnConsultar.textContent='Consultando…';
+    try{
+      const rows = await supa('/rpc/consultar_agendamento',{method:'POST',body:JSON.stringify({p_codigo_acompanhamento:codigo})});
+      if (!rows || !rows.length){
+        erroAcompanhamento.textContent='Não encontramos um agendamento com esse código.';
+        erroAcompanhamento.hidden=false;
+        return;
+      }
+      const item = rows[0];
+      const status = {pendente:'Aguardando aprovação',confirmado:'Confirmado',agendado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'}[item.status] || item.status;
+      resultadoAcompanhamento.textContent = status+' · '+item.servico_nome+' · '+formatarDia(String(item.data))+' · '+String(item.horario_inicio).slice(0,5);
+      resultadoAcompanhamento.hidden=false;
+    }catch(e){
+      erroAcompanhamento.textContent='Não foi possível consultar agora. Tente novamente em instantes.';
+      erroAcompanhamento.hidden=false;
+      console.error('Falha ao consultar status do agendamento:',e);
+    }finally{
+      btnConsultar.disabled=false;
+      btnConsultar.textContent='Consultar status';
+    }
+  }
 
   async function confirmarAgendamento(){
     if (!diaSelISO || !horaSel){ showErro('Escolha um dia e um horário.'); return; }
@@ -183,7 +244,8 @@
     if (!nome || !telefone){ showErro('Preencha seu nome e WhatsApp.'); return; }
     const servico = SERVICOS.find(s=>s.id===elSelect.value)||SERVICOS[0];
     elBtnConfirmar.disabled = true;
-    elBtnConfirmar.textContent = 'Gravando…';
+    elBtnConfirmar.textContent = 'Enviando…';
+    const codigoAcompanhamento = gerarCodigoAcompanhamento();
     try{
       const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
       const servicoIdValido = uuidRegex.test(servico.id) ? servico.id : null;
@@ -198,10 +260,14 @@
           horario_inicio: horaSel,
           duracao_min: servico.duracao_min,
           status: 'pendente',
+          codigo_acompanhamento: codigoAcompanhamento,
         }),
       });
       showSucesso('Solicitação enviada! Seu horário será confirmado após aprovação do Ateliê.');
-      elResumo.hidden = true;
+      elCodigoGerado.value = codigoAcompanhamento;
+      elCodigoResultado.hidden = false;
+      elCamposConfirmacao.hidden = true;
+      elBtnConfirmar.hidden = true;
       await carregarOcupados();
       renderHorarios();
     }catch(e){
@@ -213,7 +279,7 @@
       }
     } finally {
       elBtnConfirmar.disabled = false;
-      elBtnConfirmar.textContent = 'Confirmar agendamento';
+      elBtnConfirmar.textContent = 'Enviar solicitação';
     }
   }
 
@@ -272,6 +338,16 @@
   document.getElementById('btnMesProx').addEventListener('click',()=>{ mes++; if (mes>11){ mes=0; ano++; } renderMes(); });
   elSelect.addEventListener('change',selecionarServico);
   elBtnConfirmar.addEventListener('click',confirmarAgendamento);
+  formAcompanhamento.addEventListener('submit',consultarStatus);
+  document.getElementById('copiarCodigo').addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText(elCodigoGerado.value);
+      document.getElementById('copiarCodigo').textContent='Copiado';
+    }catch(e){
+      elCodigoGerado.select();
+      document.getElementById('copiarCodigo').textContent='Selecione e copie';
+    }
+  });
 
   carregarServicos();
   carregarOcupados();
