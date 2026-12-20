@@ -36,6 +36,7 @@
         <button id="enviarAcesso" type="submit" class="button login-submit" disabled>Entrar</button>
         <p id="msgAcesso" class="account-message" role="status" aria-live="polite"></p>
       </form>
+      <button id="esqueciSenha" class="login-recovery" type="button" disabled>Esqueci a senha</button>
       <p class="login-switch"><span id="textoAlternar">Ainda não tem uma conta?</span> <button id="alternarModo" type="button" disabled>Criar conta</button></p>
       <p class="login-persist"><span aria-hidden="true">✓</span> Você permanece conectado neste navegador até escolher “Sair”.</p>
     </div>
@@ -56,8 +57,12 @@
   const title = document.getElementById('tituloAcesso');
   const description = document.getElementById('descricaoAcesso');
   const message = document.getElementById('msgAcesso');
+  const forgotButton = document.getElementById('esqueciSenha');
+  const passwordLabel = document.querySelector('label[for="senhaConta"]');
   let authClient = null;
   let creatingAccount = false;
+  const recoveryRequested = new URLSearchParams(window.location.search).get('redefinir') === '1';
+  let updatingPassword = false;
 
   function setMessage(text, isError){
     message.textContent = text || '';
@@ -66,6 +71,7 @@
 
   function setMode(create){
     creatingAccount = create;
+    updatingPassword = false;
     title.textContent = create ? 'Crie sua conta.' : 'Que bom ter você de volta.';
     description.textContent = create
       ? 'Cadastre seu e-mail e uma senha para começar.'
@@ -74,10 +80,51 @@
     modeText.textContent = create ? 'Já tem uma conta?' : 'Ainda não tem uma conta?';
     toggleButton.textContent = create ? 'Entrar' : 'Criar conta';
     passwordInput.autocomplete = create ? 'new-password' : 'current-password';
+    passwordLabel.textContent = 'Senha';
+    passwordInput.readOnly = false;
+    passwordInput.required = true;
+    forgotButton.hidden = create;
+    setMessage('', false);
+  }
+
+  function setRecoveryMode(){
+    updatingPassword = true;
+    creatingAccount = false;
+    title.textContent = 'Escolha uma nova senha.';
+    description.textContent = 'Crie uma nova senha para voltar à sua conta.';
+    submitButton.textContent = 'Salvar nova senha';
+    modeText.parentElement.hidden = true;
+    forgotButton.hidden = true;
+    emailInput.readOnly = true;
+    passwordLabel.textContent = 'Nova senha';
+    passwordInput.value = '';
+    passwordInput.autocomplete = 'new-password';
+    passwordInput.minLength = 8;
+    passwordInput.required = true;
+    passwordInput.focus();
     setMessage('', false);
   }
 
   toggleButton.addEventListener('click', () => setMode(!creatingAccount));
+  forgotButton.addEventListener('click', async ()=>{
+    if (!authClient || !emailInput.reportValidity()) return;
+    forgotButton.disabled = true;
+    setMessage('Enviando instruções de recuperação…', false);
+    try{
+      const redirectTo = new URL('login.html?redefinir=1', window.location.href).href;
+      const { error } = await authClient.auth.resetPasswordForEmail(
+        emailInput.value.trim().toLowerCase(),
+        { redirectTo }
+      );
+      if (error) throw error;
+      setMessage('Se este e-mail estiver cadastrado, enviaremos um link para redefinir a senha.', false);
+    }catch(error){
+      console.error('Falha ao solicitar redefinição de senha:', error);
+      setMessage('Não foi possível solicitar a redefinição agora. Tente novamente mais tarde.', true);
+    }finally{
+      forgotButton.disabled = false;
+    }
+  });
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -85,11 +132,18 @@
 
     submitButton.disabled = true;
     toggleButton.disabled = true;
-    setMessage(creatingAccount ? 'Criando sua conta…' : 'Entrando…', false);
+    forgotButton.disabled = true;
+    setMessage(updatingPassword ? 'Salvando a nova senha…' : creatingAccount ? 'Criando sua conta…' : 'Entrando…', false);
     try{
       const email = emailInput.value.trim().toLowerCase();
       const password = passwordInput.value;
-      if (creatingAccount){
+      if (updatingPassword){
+        const { error } = await authClient.auth.updateUser({ password });
+        if (error) throw error;
+        window.history.replaceState({}, '', new URL('login.html', window.location.href).href);
+        window.location.replace(CONTA_URL);
+        return;
+      }else if (creatingAccount){
         const { data, error } = await authClient.auth.signUp({
           email,
           password,
@@ -116,6 +170,7 @@
     }finally{
       submitButton.disabled = false;
       toggleButton.disabled = false;
+      forgotButton.disabled = false;
     }
   });
 
@@ -129,14 +184,31 @@
           detectSessionInUrl: true,
         },
       });
+      authClient.auth.onAuthStateChange((event, session)=>{
+        if (event === 'PASSWORD_RECOVERY' && session){
+          emailInput.value = session.user.email || '';
+          setRecoveryMode();
+        }
+      });
       const { data, error } = await authClient.auth.getSession();
       if (error) throw error;
-      if (data.session){
+      if (data.session && recoveryRequested){
+        emailInput.value = data.session.user.email || '';
+        setRecoveryMode();
+        submitButton.disabled = false;
+      }else if (data.session){
         window.location.replace(CONTA_URL);
+        return;
+      }else if (recoveryRequested){
+        setMessage('O link de recuperação é inválido ou expirou. Solicite um novo link.', true);
+        submitButton.disabled = false;
+        toggleButton.disabled = false;
+        forgotButton.disabled = false;
         return;
       }
       submitButton.disabled = false;
       toggleButton.disabled = false;
+      forgotButton.disabled = false;
     }catch(error){
       console.error('Falha ao iniciar o acesso:', error);
       setMessage('O acesso está indisponível agora. Tente novamente em alguns instantes.', true);

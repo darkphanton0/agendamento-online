@@ -9,6 +9,7 @@
   function applyBranding(settings){
     const name = String(settings.nome_atelie || DEFAULT_NAME).trim() || DEFAULT_NAME;
     const logo = settings.logo_data_url || '';
+    const whatsapp = String(settings.whatsapp_telefone || '').replace(/\D/g, '');
     document.querySelectorAll('.brand, .login-brand').forEach(brand=>{
       const seal = brand.querySelector('.seal');
       if (!seal) return;
@@ -36,7 +37,15 @@
       element.textContent = '© 2026 ' + name;
     });
     document.querySelectorAll('[data-brand-whatsapp]').forEach(link=>{
-      link.href = 'https://wa.me/?text=' + encodeURIComponent('Olá, ' + name + '! Tenho uma dúvida sobre os serviços.');
+      if (whatsapp.length < 8 || whatsapp.length > 15){
+        link.hidden = true;
+        return;
+      }
+      link.href = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent('Olá, ' + name + '! Tenho uma dúvida sobre os serviços.');
+      link.hidden = false;
+    });
+    document.querySelectorAll('[data-brand-whatsapp-unavailable]').forEach(message=>{
+      message.hidden = whatsapp.length >= 8 && whatsapp.length <= 15;
     });
     document.querySelectorAll('.login-art-panel').forEach(panel=>{
       panel.setAttribute('aria-label', name);
@@ -46,7 +55,7 @@
   }
 
   window.atelieBranding = { apply: applyBranding };
-  fetch(SUPABASE_URL + '/rest/v1/agendamento_configuracoes?select=nome_atelie,logo_data_url&id=eq.site&limit=1', {
+  fetch(SUPABASE_URL + '/rest/v1/agendamento_configuracoes?select=nome_atelie,logo_data_url,whatsapp_telefone&id=eq.site&limit=1', {
     headers: {
       apikey: SUPABASE_ANON_KEY,
       Authorization: 'Bearer ' + SUPABASE_ANON_KEY,

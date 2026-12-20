@@ -105,7 +105,22 @@
   .identity-note{color:var(--muted);font-size:12px}
   .identity-actions{grid-column:1/-1}
   #msgServico{margin:12px 0 0}
+  .schedule-form{margin:20px 0;padding:18px;background:#faf6f1;border:1px solid #e9dfd8;border-radius:8px}
+  .schedule-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .schedule-fields label,.closure-form label{margin-bottom:6px}
+  .schedule-days{display:flex;flex-wrap:wrap;gap:12px 18px;margin:18px 0;padding:14px;border:1px solid #e9dfd8;border-radius:8px}
+  .schedule-days legend{padding:0 6px;color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .schedule-days label{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none}
+  .schedule-days input{width:auto;accent-color:var(--wine)}
+  .schedule-closures{margin-top:24px;padding-top:18px;border-top:1px solid #e9dfd8}
+  .schedule-closures h3{color:var(--wine);font:500 22px "Playfair Display",Georgia,serif}
+  .closure-form{display:grid;grid-template-columns:minmax(160px,.7fr) minmax(200px,1fr) auto;gap:14px;align-items:end}
+  .closure-form .button{margin:0}
+  .closure-list{display:grid;gap:8px;margin-top:16px}
+  .closure-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e9dfd8;color:var(--ink);font-size:13px}
+  .closure-row .button{margin:0}
   @media(max-width:760px){.top{padding:14px 20px}nav a{font-size:12px}.container{padding:20px 16px}.admin-sidebar{position:static;display:flex;align-items:center;gap:4px;width:auto;margin:-20px -16px 0;padding:8px 16px;overflow-x:auto;white-space:nowrap;border-right:0;border-radius:0}.admin-sidebar .eyebrow{display:none}.admin-nav-link{flex:0 0 auto;padding:8px 10px}.admin-content{margin-left:0}.stats{flex-direction:column}table{font-size:12px}th,td{padding:8px 6px}.acoes{flex-direction:column}.service-form-grid,.identity-form,.admin-user-forms{grid-template-columns:1fr}.service-row,.admin-user-row{align-items:flex-start;flex-direction:column}.service-actions{width:100%}.identity-actions{grid-column:auto}}
+  @media(max-width:760px){.schedule-fields,.closure-form{grid-template-columns:1fr}.closure-row{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -126,6 +141,7 @@
       <p class="eyebrow">Menu admin</p>
       <a class="admin-nav-link" data-admin-page="identidade" href="admin.html?page=identidade">Nome e logo</a>
       <a class="admin-nav-link" data-admin-page="servicos" href="admin.html?page=servicos">Serviços</a>
+      <a class="admin-nav-link" data-admin-page="disponibilidade" href="admin.html?page=disponibilidade">Horários e folgas</a>
       <a class="admin-nav-link" data-admin-page="administradores" href="admin.html?page=administradores">Administradores</a>
       <a class="admin-nav-link" data-admin-page="agendamentos" href="admin.html?page=agendamentos">Agendamentos</a>
     </aside>
@@ -153,6 +169,11 @@
           <input id="nomeAtelie" maxlength="80" required>
         </div>
         <div class="identity-field">
+          <label for="telefoneWhatsApp">WhatsApp para dúvidas (opcional)</label>
+          <input id="telefoneWhatsApp" type="tel" autocomplete="tel" placeholder="Número com código do país">
+          <p class="identity-note">Sem número configurado, o botão de WhatsApp fica oculto. Este contato é apenas para suporte.</p>
+        </div>
+        <div class="identity-field">
           <label for="arquivoLogo">Logo</label>
           <input id="arquivoLogo" type="file" accept="image/png,image/jpeg,image/webp">
           <div class="identity-logo">
@@ -168,6 +189,42 @@
           <p id="msgIdentidade" class="msg hidden" role="status" aria-live="polite"></p>
         </div>
       </form>
+    </section>
+
+    <section class="card admin-page-section" id="disponibilidade" aria-labelledby="tituloDisponibilidade">
+      <p class="eyebrow">Agenda</p>
+      <h2 id="tituloDisponibilidade">Horários e folgas</h2>
+      <p>As durações dos serviços são respeitadas. Um horário só aparece se o atendimento inteiro couber no expediente.</p>
+      <form id="formHorario" class="schedule-form">
+        <div class="schedule-fields">
+          <div><label for="horaAbertura">Abertura</label><input id="horaAbertura" type="time" required></div>
+          <div><label for="horaFechamento">Fechamento (domingo a sexta)</label><input id="horaFechamento" type="time" required></div>
+          <div><label for="horaFechamentoSabado">Fechamento no sábado</label><input id="horaFechamentoSabado" type="time" required></div>
+          <div><label for="intervaloMinutos">Intervalo entre inícios (minutos)</label><input id="intervaloMinutos" type="number" min="5" max="480" step="5" required></div>
+        </div>
+        <fieldset class="schedule-days">
+          <legend>Dias de atendimento</legend>
+          <label><input type="checkbox" name="diaAtendimento" value="1"> Segunda</label>
+          <label><input type="checkbox" name="diaAtendimento" value="2"> Terça</label>
+          <label><input type="checkbox" name="diaAtendimento" value="3"> Quarta</label>
+          <label><input type="checkbox" name="diaAtendimento" value="4"> Quinta</label>
+          <label><input type="checkbox" name="diaAtendimento" value="5"> Sexta</label>
+          <label><input type="checkbox" name="diaAtendimento" value="6"> Sábado</label>
+          <label><input type="checkbox" name="diaAtendimento" value="7"> Domingo</label>
+        </fieldset>
+        <button id="btnSalvarHorario" type="submit" class="button small">Salvar horários</button>
+        <p id="msgHorario" class="msg hidden" role="status" aria-live="polite"></p>
+      </form>
+      <div class="schedule-closures">
+        <h3>Folgas e datas bloqueadas</h3>
+        <form id="formBloqueio" class="closure-form">
+          <div><label for="dataBloqueada">Data</label><input id="dataBloqueada" type="date" required></div>
+          <div><label for="motivoBloqueio">Observação (opcional)</label><input id="motivoBloqueio" maxlength="160" placeholder="Ex.: folga"></div>
+          <button type="submit" class="button light small">Bloquear data</button>
+        </form>
+        <div id="listaBloqueios" class="closure-list" aria-live="polite"></div>
+        <p id="msgBloqueio" class="msg hidden" role="status" aria-live="polite"></p>
+      </div>
     </section>
 
     <section class="card admin-page-section" id="servicos" aria-labelledby="tituloServicos">
@@ -296,6 +353,7 @@
   const btnCancelarEdicao = document.getElementById('btnCancelarEdicao');
   const formIdentidade = document.getElementById('formIdentidade');
   const campoNomeAtelie = document.getElementById('nomeAtelie');
+  const campoTelefoneWhatsApp = document.getElementById('telefoneWhatsApp');
   const campoArquivoLogo = document.getElementById('arquivoLogo');
   const campoRemoverLogo = document.getElementById('removerLogo');
   const previewLogo = document.getElementById('previewLogo');
@@ -307,12 +365,13 @@
   const emailNovoAdmin = document.getElementById('emailNovoAdmin');
   const btnConvidarAdmin = document.getElementById('btnConvidarAdmin');
   const paginaSolicitada = new URLSearchParams(location.search).get('page');
-  let paginaAtual = ['identidade','servicos','administradores','agendamentos'].includes(paginaSolicitada)
+  let paginaAtual = ['identidade','servicos','disponibilidade','administradores','agendamentos'].includes(paginaSolicitada)
     ? paginaSolicitada
     : 'agendamentos';
   const paginasAdmin = {
     identidade: { section:'identidade', eyebrow:'Marca', title:'Nome e logo do ateliê' },
     servicos: { section:'servicos', eyebrow:'Catálogo', title:'Serviços' },
+    disponibilidade: { section:'disponibilidade', eyebrow:'Agenda', title:'Horários e folgas' },
     administradores: { section:'administradores', eyebrow:'Acessos', title:'Administradores' },
     agendamentos: { section:'agendamentos', eyebrow:'Agendamentos', title:'Gerenciar reservas' },
   };
@@ -320,6 +379,8 @@
   let administradores = [];
   let adminUserId = null;
   let identidade = { id:'site', nome_atelie:'Ateliê Aurora', logo_data_url:'' };
+  let agendamentoConfiguracao = null;
+  let datasBloqueadas = [];
   let logoSelecionado = '';
 
   function selecionarPaginaAdmin(){
@@ -455,6 +516,7 @@
   [filtroDataIni, filtroDataFim, filtroStatus, filtroBusca].forEach(el=>el.addEventListener('input',carregar));
 
   let agendamentos = [];
+  let agendamentosVisiveis = [];
 
   async function carregar(){
     const rows = await api('/rest/v1/agendamento_agendamentos?select=*,servico_id&order=data.asc,horario_inicio.asc');
@@ -467,6 +529,7 @@
     const carregarPagina = {
       identidade: carregarIdentidade,
       servicos: carregarServicos,
+      disponibilidade: carregarDisponibilidade,
       administradores: carregarAdministradores,
       agendamentos: carregar,
     };
@@ -664,10 +727,11 @@
 
   async function carregarIdentidade(){
     try{
-      const rows = await api('/rest/v1/agendamento_configuracoes?select=id,nome_atelie,logo_data_url&id=eq.site&limit=1');
+      const rows = await api('/rest/v1/agendamento_configuracoes?select=id,nome_atelie,logo_data_url,whatsapp_telefone&id=eq.site&limit=1');
       if (!rows || !rows.length) throw new Error('Configuração da marca não encontrada.');
       identidade = rows[0];
       campoNomeAtelie.value = identidade.nome_atelie;
+      campoTelefoneWhatsApp.value = identidade.whatsapp_telefone || '';
       atualizarPreviewLogo(identidade.logo_data_url);
       if (window.atelieBranding) window.atelieBranding.apply(identidade);
     }catch(e){
@@ -718,10 +782,17 @@
       mostrarMensagemIdentidade('Informe o nome do ateliê.', false);
       return;
     }
+    const whatsapp = campoTelefoneWhatsApp.value.trim();
+    const whatsappDigitos = whatsapp.replace(/\D/g, '');
+    if (whatsapp && (whatsappDigitos.length < 8 || whatsappDigitos.length > 15)){
+      mostrarMensagemIdentidade('Informe um WhatsApp válido com código do país, ou deixe o campo vazio.', false);
+      return;
+    }
     btnSalvarIdentidade.disabled = true;
     const novaIdentidade = {
       nome_atelie: nome,
       logo_data_url: campoRemoverLogo.checked ? '' : (logoSelecionado || identidade.logo_data_url || ''),
+      whatsapp_telefone: whatsapp,
     };
     try{
       const rows = await api('/rest/v1/agendamento_configuracoes?id=eq.site', {
@@ -736,13 +807,154 @@
       campoRemoverLogo.checked = false;
       atualizarPreviewLogo(identidade.logo_data_url);
       if (window.atelieBranding) window.atelieBranding.apply(identidade);
-      mostrarMensagemIdentidade('Nome e logo atualizados no site.', true);
+      mostrarMensagemIdentidade('Nome, logo e contato de suporte atualizados.', true);
     }catch(e){
       mostrarMensagemIdentidade('Não foi possível salvar a identidade: ' + (e.message||''), false);
     }finally{
       btnSalvarIdentidade.disabled = false;
     }
   });
+
+  function mostrarMensagemHorario(texto, sucesso){
+    const mensagem = document.getElementById('msgHorario');
+    mensagem.textContent = texto;
+    mensagem.classList.remove('hidden', 'erro', 'sucesso');
+    mensagem.classList.add(sucesso ? 'sucesso' : 'erro');
+  }
+
+  function mostrarMensagemBloqueio(texto, sucesso){
+    const mensagem = document.getElementById('msgBloqueio');
+    mensagem.textContent = texto;
+    mensagem.classList.remove('hidden', 'erro', 'sucesso');
+    mensagem.classList.add(sucesso ? 'sucesso' : 'erro');
+  }
+
+  async function carregarDisponibilidade(){
+    try{
+      const [configuracoes, bloqueios] = await Promise.all([
+        api('/rest/v1/agendamento_configuracoes?select=hora_abertura,hora_fechamento,hora_fechamento_sabado,intervalo_minutos,dias_atendimento&id=eq.site&limit=1'),
+        api('/rest/v1/agendamento_datas_bloqueadas?select=data,motivo&order=data.asc'),
+      ]);
+      if (!configuracoes || !configuracoes.length || !bloqueios) throw new Error('Configuração de horários indisponível. Aplique a migração de agenda primeiro.');
+      agendamentoConfiguracao = configuracoes[0];
+      datasBloqueadas = bloqueios;
+      document.getElementById('horaAbertura').value = agendamentoConfiguracao.hora_abertura.slice(0,5);
+      document.getElementById('horaFechamento').value = agendamentoConfiguracao.hora_fechamento.slice(0,5);
+      document.getElementById('horaFechamentoSabado').value = agendamentoConfiguracao.hora_fechamento_sabado.slice(0,5);
+      document.getElementById('intervaloMinutos').value = String(agendamentoConfiguracao.intervalo_minutos);
+      document.querySelectorAll('input[name="diaAtendimento"]').forEach(input=>{
+        input.checked = agendamentoConfiguracao.dias_atendimento.includes(Number(input.value));
+      });
+      renderizarBloqueios();
+      mostrarMensagemHorario('', true);
+    }catch(error){
+      mostrarMensagemHorario('Não foi possível carregar os horários: ' + (error.message || 'verifique a migração e a conexão.'), false);
+    }
+  }
+
+  document.getElementById('formHorario').addEventListener('submit', async event=>{
+    event.preventDefault();
+    const horaAbertura = document.getElementById('horaAbertura').value;
+    const horaFechamento = document.getElementById('horaFechamento').value;
+    const horaFechamentoSabado = document.getElementById('horaFechamentoSabado').value;
+    const intervaloMinutos = Number(document.getElementById('intervaloMinutos').value);
+    const diasAtendimento = Array.from(document.querySelectorAll('input[name="diaAtendimento"]:checked'))
+      .map(input=>Number(input.value));
+    if (!horaAbertura || !horaFechamento || !horaFechamentoSabado ||
+        horaAbertura >= horaFechamento || horaFechamentoSabado <= horaAbertura ||
+        horaFechamentoSabado > horaFechamento ||
+        !Number.isInteger(intervaloMinutos) || intervaloMinutos < 5 || intervaloMinutos > 480 ||
+        intervaloMinutos % 5 !== 0 || !diasAtendimento.length){
+      mostrarMensagemHorario('Confira a abertura, os fechamentos, o intervalo de 5 a 480 minutos e pelo menos um dia aberto.', false);
+      return;
+    }
+    const button = document.getElementById('btnSalvarHorario');
+    button.disabled = true;
+    try{
+      const saved = await api('/rest/v1/agendamento_configuracoes?id=eq.site', {
+        method:'PATCH',
+        headers:{'Content-Type':'application/json','Prefer':'return=representation'},
+        body:JSON.stringify({
+          hora_abertura:horaAbertura,
+          hora_fechamento:horaFechamento,
+          hora_fechamento_sabado:horaFechamentoSabado,
+          intervalo_minutos:intervaloMinutos,
+          dias_atendimento:diasAtendimento,
+        }),
+      });
+      if (!saved || !saved.length) throw new Error('Nenhuma configuração foi salva.');
+      agendamentoConfiguracao = saved[0];
+      mostrarMensagemHorario('Expediente e intervalo salvos. A grade pública usará esses horários.', true);
+    }catch(error){
+      mostrarMensagemHorario('Não foi possível salvar os horários: ' + (error.message || ''), false);
+    }finally{
+      button.disabled = false;
+    }
+  });
+
+  function renderizarBloqueios(){
+    const lista = document.getElementById('listaBloqueios');
+    lista.replaceChildren();
+    if (!datasBloqueadas.length){
+      const vazio = document.createElement('p');
+      vazio.className = 'admin-user-note';
+      vazio.textContent = 'Nenhuma data bloqueada.';
+      lista.appendChild(vazio);
+      return;
+    }
+    datasBloqueadas.forEach(bloqueio=>{
+      const linha = document.createElement('div');
+      linha.className = 'closure-row';
+      const descricao = document.createElement('span');
+      descricao.textContent = new Date(bloqueio.data + 'T12:00:00').toLocaleDateString('pt-BR') +
+        (bloqueio.motivo ? ' · ' + bloqueio.motivo : '');
+      const remover = document.createElement('button');
+      remover.type = 'button';
+      remover.className = 'button secondary small';
+      remover.textContent = 'Liberar data';
+      remover.setAttribute('aria-label', 'Liberar ' + descricao.textContent);
+      remover.addEventListener('click', ()=>removerBloqueio(bloqueio));
+      linha.append(descricao, remover);
+      lista.appendChild(linha);
+    });
+  }
+
+  document.getElementById('formBloqueio').addEventListener('submit', async event=>{
+    event.preventDefault();
+    const data = document.getElementById('dataBloqueada').value;
+    const motivo = document.getElementById('motivoBloqueio').value.trim();
+    if (!data){
+      mostrarMensagemBloqueio('Escolha a data que deseja bloquear.', false);
+      return;
+    }
+    try{
+      await api('/rest/v1/agendamento_datas_bloqueadas', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Prefer':'return=representation'},
+        body:JSON.stringify({data,motivo}),
+      });
+      document.getElementById('dataBloqueada').value = '';
+      document.getElementById('motivoBloqueio').value = '';
+      await carregarDisponibilidade();
+      mostrarMensagemBloqueio('Data bloqueada para novos pedidos.', true);
+    }catch(error){
+      mostrarMensagemBloqueio('Não foi possível bloquear a data: ' + (error.message || ''), false);
+    }
+  });
+
+  async function removerBloqueio(bloqueio){
+    if (!confirm('Liberar ' + new Date(bloqueio.data + 'T12:00:00').toLocaleDateString('pt-BR') + ' para novos pedidos?')) return;
+    try{
+      await api('/rest/v1/agendamento_datas_bloqueadas?data=eq.' + encodeURIComponent(bloqueio.data), {
+        method:'DELETE',
+        headers:{'Prefer':'return=minimal'},
+      });
+      await carregarDisponibilidade();
+      mostrarMensagemBloqueio('Data liberada para novos pedidos.', true);
+    }catch(error){
+      mostrarMensagemBloqueio('Não foi possível liberar a data: ' + (error.message || ''), false);
+    }
+  }
 
   function mostrarMensagemServico(texto, sucesso){
     msgServico.textContent = texto;
@@ -909,6 +1121,7 @@
       if (a.data !== b.data) return a.data < b.data ? -1 : 1;
       return (a.horario_inicio||'') < (b.horario_inicio||'') ? -1 : 1;
     });
+    agendamentosVisiveis = lista;
 
     // stats simples
     const total = agendamentos.length;
@@ -1001,7 +1214,7 @@
 
   document.getElementById('btnExportar').addEventListener('click',()=>{
     const linhas = ['Cliente,WhatsApp,Serviço,Data,Horário,Duração,Status,Observações'];
-    agendamentos.forEach(a=>{
+    agendamentosVisiveis.forEach(a=>{
       linhas.push([a.cliente_nome,a.cliente_telefone,a.servico_nome,a.data,a.horario_inicio,a.duracao_min,a.status,a.observacoes].map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(','));
     });
     const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });

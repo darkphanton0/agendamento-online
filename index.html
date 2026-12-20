@@ -11,15 +11,16 @@
 <section class="services" id="servicos"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU CUIDADO</p><h2>Serviços pensados <em>para você</em></h2></div><p>Um atendimento gentil, personalizado e sem pressa.</p></div><div class="cards" id="serviceCards"></div></section>
 <section class="gallery" id="sobre"><div><p class="eyebrow">UM ESPAÇO PARA RESPIRAR</p><h2>Leveza que você<br><em>sente ao chegar.</em></h2><p>Luz natural, detalhes delicados e uma equipe que cuida de você com carinho. Seu próximo intervalo favorito começa aqui.</p></div><div class="gallery-art" aria-label="Galeria do espaço" role="img"><span>✿</span><small>calma · cuidado · presença</small></div></section>
 
-<section class="calendar" id="horarios"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU HORÁRIO</p><h2>Dias e horários disponíveis</h2></div></div><div class="calendar-body"><div class="picker"><label for="servico">Serviço</label><select id="servico" name="servico"></select></div><div class="nav-mes"><button type="button" id="btnMesAnt" aria-label="Mês anterior">‹</button><span id="mesAtual"></span><button type="button" id="btnMesProx" aria-label="Próximo mês">›</button></div><div class="calendario" id="calendario"></div><div class="horarios-wrap"><p class="rotulo-horarios" id="rotuloHorarios">Horários para <span id="diaTexto"></span></p><div class="grade-horarios" id="gradeHorarios"></div></div><div class="resumo" id="resumo" hidden><p id="resumoTexto"></p><div class="campos-confirmacao" id="camposConfirmacao" hidden><label for="nomeCliente">Seu nome</label><input type="text" id="nomeCliente" placeholder="Seu nome" autocomplete="name"><label for="telCliente">WhatsApp</label><input type="tel" id="telCliente" placeholder="WhatsApp" autocomplete="tel"></div><p id="perfilReserva" class="perfil-reserva"></p><button type="button" id="btnConfirmar" class="button">Enviar solicitação</button><p id="msgErro" class="erro" role="alert"></p><p id="msgSucesso" class="sucesso" role="status"></p></div></div></section>
+<section class="calendar" id="horarios"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU HORÁRIO</p><h2>Dias e horários disponíveis</h2></div></div><div class="calendar-body"><div class="picker"><label for="servico">Serviço</label><select id="servico" name="servico"></select></div><div class="nav-mes"><button type="button" id="btnMesAnt">‹</button><span id="mesAtual" aria-live="polite" aria-atomic="true"></span><button type="button" id="btnMesProx">›</button></div><p id="calendarAvailabilityMessage" class="calendar-status" role="status" aria-live="polite">Carregando horários de atendimento…</p><p id="calendarHelp" class="sr-only">Use as setas para mover entre os dias e as teclas Home e End para ir ao primeiro ou último dia disponível da semana. Pressione Enter ou espaço para escolher um dia.</p><div class="calendario" id="calendario" role="grid" aria-labelledby="mesAtual" aria-describedby="calendarHelp"></div><div class="horarios-wrap"><p class="rotulo-horarios" id="rotuloHorarios" role="status" aria-live="polite" aria-atomic="true">Escolha um dia disponível</p><div class="grade-horarios" id="gradeHorarios"></div></div><div class="resumo" id="resumo" hidden><p id="resumoTexto"></p><div class="campos-confirmacao" id="camposConfirmacao" hidden><label for="nomeCliente">Seu nome</label><input type="text" id="nomeCliente" placeholder="Seu nome" autocomplete="name"><label for="telCliente">WhatsApp</label><input type="tel" id="telCliente" placeholder="WhatsApp" autocomplete="tel"></div><p id="perfilReserva" class="perfil-reserva"></p><button type="button" id="btnConfirmar" class="button">Enviar solicitação</button><p id="msgErro" class="erro" role="alert"></p><p id="msgSucesso" class="sucesso" role="status"></p></div></div></section>
 
 <section class="booking" id="agendar"><p class="eyebrow">VAMOS RESERVAR?</p><h2>Seu próximo momento<br>começa com um <em>olá.</em></h2><p>Escolha seu horário diretamente no calendário do site.</p><a class="button light" href="#horarios">Escolher horário no site ↗</a></section>
 
-<section class="suporte"><p class="eyebrow">PRECISA DE AJUDA?</p><h2>Fale com a gente</h2><p>Tem alguma dúvida sobre os serviços, valores ou o espaço? Mande uma mensagem no WhatsApp.</p><a class="button light" data-brand-whatsapp href="https://wa.me/?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Aurora!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Tirar dúvida no WhatsApp ↗</a></section>
+<section class="suporte"><p class="eyebrow">PRECISA DE AJUDA?</p><h2>Fale com a gente</h2><p>Tem alguma dúvida sobre os serviços, valores ou o espaço? Mande uma mensagem no WhatsApp.</p><a class="button light" data-brand-whatsapp href="#" target="_blank" rel="noopener noreferrer" hidden>Tirar dúvida no WhatsApp ↗</a><p class="whatsapp-unavailable" data-brand-whatsapp-unavailable>O contato de WhatsApp ainda não foi configurado.</p></section>
 
 </main>
 <footer id="contato"><a class="brand" href="#inicio"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><span>Um carinho no seu dia.</span><small data-brand-copyright>© 2026 Ateliê Aurora</small></footer>
 <script src="branding.js"></script>
+<script src="schedule-rules.js"></script>
 <script>
 (function(){
   // Config pública do Supabase (apenas URL + chave anon/publishable, nunca service_role).
@@ -52,18 +53,17 @@
   let SERVICOS = [];
   let erroCarregamentoServicos = false;
 
-  // Regras de disponibilidade do calendário (ajustar conforme necessário).
-  // - naoAtendeDomingo: não abre aos domingos
-  // - sabadoAte14h: aos sábados atende somente até as 14h
   const REGRAS = {
-    horaAbre: 9,
-    horaFecha: 18,
+    horaAbre: '09:00',
+    horaFecha: '18:00',
+    horaFechaSabado: '14:00',
     intervaloMinutos: 60,
-    naoAtendeDomingo: true,
-    sabadoAte14h: true,
+    diasAtendimento: new Set([1,2,3,4,5,6]),
   };
 
-  // Horários ocupados vindos do Supabase (data ISO => Set de 'HH:MM').
+  let disponibilidadeCarregada = false;
+  let erroCarregamentoOcupados = false;
+  const datasBloqueadas = new Set();
   const ocupadosMap = new Map();
 
   const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -78,7 +78,10 @@
   const elMes = document.getElementById('mesAtual');
   const elGrid = document.getElementById('calendario');
   const elGrade = document.getElementById('gradeHorarios');
-  const elDiaTexto = document.getElementById('diaTexto');
+  const elRotuloHorarios = document.getElementById('rotuloHorarios');
+  const elStatusCalendario = document.getElementById('calendarAvailabilityMessage');
+  const btnMesAnt = document.getElementById('btnMesAnt');
+  const btnMesProx = document.getElementById('btnMesProx');
   const elResumo = document.getElementById('resumo');
   const elResumoTexto = document.getElementById('resumoTexto');
   const elBtnWa = document.getElementById('btnWhatsApp');
@@ -109,6 +112,43 @@
   function nomeCompletoValido(value){
     const partes = String(value || '').trim().split(/\s+/).filter(Boolean);
     return partes.filter(parte => parte.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, '').length >= 2).length >= 2;
+  }
+
+  function horaParaMinutos(value){
+    const partes = String(value || '').split(':').map(Number);
+    return partes.length >= 2 && partes.every(Number.isFinite) ? partes[0] * 60 + partes[1] : NaN;
+  }
+
+  function minutosParaHora(minutos){
+    return String(Math.floor(minutos / 60)).padStart(2,'0') + ':' + String(minutos % 60).padStart(2,'0');
+  }
+
+  async function carregarDisponibilidade(){
+    try{
+      const [configuracoes, bloqueios] = await Promise.all([
+        supa('/agendamento_configuracoes?select=hora_abertura,hora_fechamento,hora_fechamento_sabado,intervalo_minutos,dias_atendimento&id=eq.site&limit=1'),
+        supa('/agendamento_datas_bloqueadas_publicas?select=data'),
+      ]);
+      if (!configuracoes || !configuracoes.length || !bloqueios){
+        throw new Error('Configuração de expediente indisponível.');
+      }
+      const config = configuracoes[0];
+      REGRAS.horaAbre = String(config.hora_abertura).slice(0,5);
+      REGRAS.horaFecha = String(config.hora_fechamento).slice(0,5);
+      REGRAS.horaFechaSabado = String(config.hora_fechamento_sabado).slice(0,5);
+      REGRAS.intervaloMinutos = Number(config.intervalo_minutos);
+      REGRAS.diasAtendimento = new Set((config.dias_atendimento || []).map(Number));
+      datasBloqueadas.clear();
+      bloqueios.forEach(item=>datasBloqueadas.add(String(item.data)));
+      disponibilidadeCarregada = true;
+      elStatusCalendario.textContent = 'Expediente e folgas atualizados.';
+      renderMes();
+    }catch(error){
+      disponibilidadeCarregada = false;
+      elStatusCalendario.textContent = 'Não foi possível carregar o expediente. Os horários ficam indisponíveis até a configuração ser restaurada.';
+      console.error('Falha ao carregar o expediente e as folgas:', error);
+      renderMes();
+    }
   }
 
   function atualizarContatoReserva(){
@@ -186,27 +226,36 @@
       erroCarregamentoServicos = false;
       renderSelect();
       renderServiceCards();
+      renderHorarios();
     }catch(e){
       console.error('Falha ao carregar serviços do Supabase:', e);
       SERVICOS = [];
       erroCarregamentoServicos = true;
       renderSelect();
       renderServiceCards();
+      renderHorarios();
     }
   }
 
   async function carregarOcupados(){
     try{
-      const rows = await supa('/agendamento_horarios_ocupados?select=data,horario_inicio');
+      const rows = await supa('/agendamento_horarios_ocupados?select=data,horario_inicio,duracao_min');
       ocupadosMap.clear();
       for (const r of rows){
         const d = String(r.data);
-        const h = String(r.horario_inicio).slice(0,5);
-        if (!ocupadosMap.has(d)) ocupadosMap.set(d, new Set());
-        ocupadosMap.get(d).add(h);
+        const inicio = horaParaMinutos(String(r.horario_inicio).slice(0,5));
+        if (!ocupadosMap.has(d)) ocupadosMap.set(d, []);
+        ocupadosMap.get(d).push({ inicio, duracao: Number(r.duracao_min) });
       }
+      erroCarregamentoOcupados = false;
+      renderMes();
+      renderHorarios();
     }catch(e){
-      console.warn('Falha ao carregar horários ocupados do Supabase:', e);
+      erroCarregamentoOcupados = true;
+      console.error('Falha ao carregar horários ocupados do Supabase:', e);
+      elStatusCalendario.textContent = 'Não foi possível verificar os horários já reservados. Novos agendamentos estão temporariamente indisponíveis.';
+      renderMes();
+      renderHorarios();
     }
   }
 
@@ -270,24 +319,28 @@
     });
   }
 
-  function ocupado(isoDia, hora){
-    const set = ocupadosMap.get(isoDia);
-    if (set && set.has(hora)) return true;
-    return false;
+  function ocupado(isoDia, inicio, duracao){
+    const registros = ocupadosMap.get(isoDia) || [];
+    return registros.some(registro=>
+      window.atelieScheduleRules.overlaps(inicio, duracao, registro.inicio, registro.duracao)
+    );
   }
 
   function disponivel(isoDia){
-    if (isoDia < hojeISO()) return false;
+    if (!disponibilidadeCarregada || isoDia < hojeISO() || datasBloqueadas.has(isoDia)) return false;
     const d = new Date(isoDia+'T12:00:00');
-    if (REGRAS.naoAtendeDomingo && d.getDay()===0) return false;
-    return true;
+    const diaSemana = d.getDay() === 0 ? 7 : d.getDay();
+    return REGRAS.diasAtendimento.has(diaSemana);
   }
 
-  function horaDisponivel(isoDia, hora){
-    if (!disponivel(isoDia)) return false;
+  function horaDisponivel(isoDia, inicio, duracao){
+    if (!disponivel(isoDia) || erroCarregamentoOcupados) return false;
     const d = new Date(isoDia+'T12:00:00');
-    if (REGRAS.sabadoAte14h && d.getDay()===6 && parseInt(hora,10)>=14) return false;
-    return !ocupado(isoDia, hora);
+    const inicioExpediente = horaParaMinutos(REGRAS.horaAbre);
+    const fechamento = horaParaMinutos(d.getDay() === 6 ? REGRAS.horaFechaSabado : REGRAS.horaFecha);
+    return window.atelieScheduleRules.isAligned(inicio, inicioExpediente, REGRAS.intervaloMinutos) &&
+      inicio + duracao <= fechamento &&
+      !ocupado(isoDia, inicio, duracao);
   }
 
   function selecionarServico(){
@@ -296,6 +349,7 @@
     elGrade.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
     elResumo.hidden = true;
     limparMensagens();
+    renderHorarios();
   }
 
   function selecionarDia(diaISO){
@@ -304,7 +358,12 @@
     diaSelISO = diaISO;
     horaSel = null;
     elResumo.hidden = true;
-    elGrid.querySelectorAll('button[data-dia]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.dia===diaISO?'true':'false'));
+    elGrid.querySelectorAll('button[data-dia]').forEach(b=>{
+      const selected = b.dataset.dia === diaISO;
+      b.setAttribute('aria-pressed', String(selected));
+      b.classList.toggle('selecionado', selected);
+      b.tabIndex = selected ? 0 : -1;
+    });
     renderHorarios();
     limparMensagens();
   }
@@ -338,6 +397,10 @@
   }
   async function confirmarAgendamento(){
     if (!diaSelISO || !horaSel){ showErro('Escolha um dia e um horário.'); return; }
+    if (!disponibilidadeCarregada || erroCarregamentoOcupados){
+      showErro('Não foi possível confirmar o expediente e a disponibilidade. Atualize a página antes de tentar novamente.');
+      return;
+    }
     if (!SERVICOS.length){ showErro('No momento, não há serviços disponíveis para agendamento.'); return; }
     if (!authUser){
       showErro('Entre ou crie sua conta para enviar a solicitação.');
@@ -378,10 +441,13 @@
       renderHorarios();
     }catch(e){
       const msg = String(e);
-      if (msg.includes('duplicate') || msg.includes('unique') || msg.includes('slot_ativo') || String(e).includes('409')){
-        showErro('Este horário já foi reservado por outra pessoa. Escolha outro dia/horário.');
+      if (msg.includes('23P01') || msg.toLowerCase().includes('overlap') || msg.includes('slot_ativo') || String(e).includes('409')){
+        showErro('Este horário não está mais disponível ou se sobrepõe a outro atendimento. Escolha outro horário.');
+      } else if (msg.includes('fora do expediente') || msg.includes('não atende') || msg.includes('intervalo configurado')){
+        showErro('O expediente ou as folgas foram alterados. Escolha um horário disponível na grade atualizada.');
       } else {
-        showErro('Erro ao gravar: ' + msg);
+        console.error('Falha ao criar agendamento:', e);
+        showErro('Não foi possível enviar a solicitação. Confira a conexão e tente novamente.');
       }
     } finally {
       elBtnConfirmar.disabled = false;
@@ -391,38 +457,90 @@
 
   function renderMes(){
     elMes.textContent = MESES[mes]+' '+ano;
+    btnMesAnt.setAttribute('aria-label', 'Mês anterior: ' + MESES[(mes + 11) % 12] + (mes === 0 ? ' ' + (ano - 1) : ' ' + ano));
+    btnMesProx.setAttribute('aria-label', 'Próximo mês: ' + MESES[(mes + 1) % 12] + (mes === 11 ? ' ' + (ano + 1) : ' ' + ano));
     const primeiro = new Date(ano, mes, 1);
     const inicio = ((primeiro.getDay()+6)%7);
-    const ultimoDia = new Date(ano, mes+1, 0).getDate();
-    let html = '<div class="cabecalho-row">';
-    ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(d=>html+='<div class="cabecalho">'+d+'</div>');
-    html += '</div>';
-    let dia = 1 - inicio;
-    for (let i=0;i<42;i++){
-      const d = new Date(ano, mes, dia);
-      const dISO = iso(d);
-      const noMes = d.getMonth()===mes;
-      const disp = noMes && disponivel(dISO);
-      const selecionado = dISO===diaSelISO;
-      const ehHoje = dISO===hojeISO();
-      let aria = '';
-      if (!noMes) aria='aria-hidden="true" disabled';
-      else aria='aria-label="'+d.getDate()+' de '+MESES[mes]+' de '+d.getFullYear()+(disp?' disponível':' indisponível')+'" aria-pressed="'+(selecionado?'true':'false')+'"';
-      html += '<button type="button" role="gridcell" '+aria+' data-dia="'+dISO+'" '+(disp?'':'aria-disabled="true" disabled')+' class="'+(selecionado?'selecionado':'')+(ehHoje?' hoje':'')+'"><span class="numero">'+(noMes?d.getDate():'')+'</span></button>';
-      dia++;
-    }
-    elGrid.innerHTML = html;
-    elGrid.querySelectorAll('button[data-dia]').forEach(b=>{
-      if (b.hasAttribute('disabled')) return;
-      b.addEventListener('click',()=>selecionarDia(b.dataset.dia));
+    const weekdays = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+    const header = document.createElement('div');
+    header.className = 'cabecalho-row';
+    header.setAttribute('role','row');
+    weekdays.forEach(name=>{
+      const cell = document.createElement('div');
+      cell.className = 'cabecalho';
+      cell.setAttribute('role','columnheader');
+      cell.textContent = name;
+      header.appendChild(cell);
     });
+    elGrid.replaceChildren(header);
+    let firstAvailable = null;
+    const selectedDay = diaSelISO && new Date(diaSelISO + 'T12:00:00').getMonth() === mes
+      ? diaSelISO
+      : null;
+    for (let week=0; week<6; week++){
+      const row = document.createElement('div');
+      row.className = 'calendario-row';
+      row.setAttribute('role','row');
+      for (let weekday=0; weekday<7; weekday++){
+        const index = week * 7 + weekday;
+        const dayNumber = index - inicio + 1;
+        const date = new Date(ano, mes, dayNumber);
+        const cellIndex = document.createElement(date.getMonth() === mes ? 'button' : 'div');
+        cellIndex.dataset.calendarIndex = String(index);
+        cellIndex.setAttribute('role','gridcell');
+        if (date.getMonth() !== mes){
+          cellIndex.setAttribute('aria-hidden','true');
+          cellIndex.disabled = true;
+          cellIndex.textContent = '';
+          row.appendChild(cellIndex);
+          continue;
+        }
+        const dayISO = iso(date);
+        const isAvailable = disponivel(dayISO);
+        const isSelected = dayISO === selectedDay;
+        cellIndex.type = 'button';
+        cellIndex.dataset.dia = dayISO;
+        cellIndex.setAttribute('aria-label', formatarDia(dayISO, true) + (isAvailable ? ', disponível' : ', indisponível'));
+        cellIndex.setAttribute('aria-pressed', String(isSelected));
+        if (dayISO === hojeISO()) cellIndex.setAttribute('aria-current','date');
+        if (!isAvailable){
+          cellIndex.disabled = true;
+          cellIndex.setAttribute('aria-disabled','true');
+        }else if (!firstAvailable){
+          firstAvailable = cellIndex;
+        }
+        cellIndex.tabIndex = isSelected ? 0 : -1;
+        cellIndex.className = (isSelected ? 'selecionado ' : '') + (dayISO === hojeISO() ? 'hoje' : '');
+        const number = document.createElement('span');
+        number.className = 'numero';
+        number.textContent = String(date.getDate());
+        cellIndex.appendChild(number);
+        cellIndex.addEventListener('click',()=>selecionarDia(dayISO));
+        row.appendChild(cellIndex);
+      }
+      elGrid.appendChild(row);
+    }
+    if (!selectedDay && firstAvailable) firstAvailable.tabIndex = 0;
+    else if (selectedDay){
+      const selectedButton = elGrid.querySelector('button[data-dia="' + selectedDay + '"]');
+      if (selectedButton && selectedButton.disabled && firstAvailable){
+        firstAvailable.tabIndex = 0;
+        selectedButton.tabIndex = -1;
+      }
+    }
     renderHorarios();
   }
 
   function renderHorarios(){
     elGrade.innerHTML = '';
-    elDiaTexto.textContent = diaSelISO ? formatarDia(diaSelISO) : '';
-    if (!diaSelISO) return;
+    if (!diaSelISO){
+      elRotuloHorarios.textContent = 'Escolha um dia disponível.';
+      return;
+    }
+    if (!disponibilidadeCarregada){
+      elRotuloHorarios.textContent = 'Os horários de funcionamento ainda não foram carregados.';
+      return;
+    }
     if (!SERVICOS.length){
       const mensagem = document.createElement('p');
       mensagem.className = 'service-empty';
@@ -430,33 +548,111 @@
         ? 'Não foi possível carregar os serviços agora. Tente recarregar a página.'
         : 'No momento, não há serviços disponíveis para agendamento.';
       elGrade.appendChild(mensagem);
+      elRotuloHorarios.textContent = 'Nenhum horário disponível.';
+      return;
+    }
+    if (erroCarregamentoOcupados){
+      elRotuloHorarios.textContent = 'A disponibilidade não pode ser verificada. Novos agendamentos estão temporariamente indisponíveis.';
       return;
     }
     const d = new Date(diaSelISO+'T12:00:00');
-    let h = REGRAS.horaAbre;
-    const fim = (d.getDay()===6 && REGRAS.sabadoAte14h) ? 14 : REGRAS.horaFecha;
-    while (h < fim){
-      const hora = String(h).padStart(2,'0')+':00';
-      const disp = horaDisponivel(diaSelISO, hora);
+    const servico = SERVICOS.find(item=>item.id===elSelect.value) || SERVICOS[0];
+    const abertura = horaParaMinutos(REGRAS.horaAbre);
+    const fechamento = horaParaMinutos(d.getDay() === 6 ? REGRAS.horaFechaSabado : REGRAS.horaFecha);
+    const inicios = window.atelieScheduleRules.generateStarts(
+      abertura,
+      fechamento,
+      Number(servico.duracao_min),
+      REGRAS.intervaloMinutos
+    );
+    let disponiveis = 0;
+    inicios.forEach(inicio=>{
+      const hora = minutosParaHora(inicio);
+      const disp = horaDisponivel(diaSelISO, inicio, Number(servico.duracao_min));
       const btn = document.createElement('button');
       btn.type='button';
       btn.textContent = hora;
+      btn.setAttribute('aria-label', hora + ', duração de ' + servico.duracao_min + ' minutos');
       btn.setAttribute('aria-pressed','false');
       if (!disp){ btn.setAttribute('aria-disabled','true'); btn.disabled=true; }
-      else btn.addEventListener('click',()=>selecionarHora(hora));
+      else{
+        disponiveis++;
+        btn.addEventListener('click',()=>selecionarHora(hora));
+      }
       elGrade.appendChild(btn);
-      h++;
+    });
+    elRotuloHorarios.textContent = 'Horários para ' + formatarDia(diaSelISO, true) + ': ' +
+      disponiveis + (disponiveis === 1 ? ' horário disponível.' : ' horários disponíveis.');
+    if (!inicios.length || !disponiveis){
+      const mensagem = document.createElement('p');
+      mensagem.className = 'service-empty';
+      mensagem.textContent = inicios.length
+        ? 'Não há horários livres para este serviço neste dia.'
+        : 'O expediente não comporta este serviço nesta data.';
+      elGrade.appendChild(mensagem);
     }
   }
 
-  document.getElementById('btnMesAnt').addEventListener('click',()=>{ mes--; if (mes<0){ mes=11; ano--; } renderMes(); });
-  document.getElementById('btnMesProx').addEventListener('click',()=>{ mes++; if (mes>11){ mes=0; ano++; } renderMes(); });
+  function mudarMes(diferenca, focarDia){
+    mes += diferenca;
+    if (mes < 0){ mes = 11; ano--; }
+    if (mes > 11){ mes = 0; ano++; }
+    diaSelISO = null;
+    horaSel = null;
+    elResumo.hidden = true;
+    renderMes();
+    if (focarDia){
+      const primeiroDisponivel = elGrid.querySelector('button[data-dia]:not(:disabled)');
+      if (primeiroDisponivel) primeiroDisponivel.focus();
+    }
+  }
+
+  btnMesAnt.addEventListener('click',()=>mudarMes(-1, false));
+  btnMesProx.addEventListener('click',()=>mudarMes(1, false));
+  elGrid.addEventListener('focusin', event=>{
+    const focused = event.target.closest('button[data-dia]');
+    if (!focused) return;
+    elGrid.querySelectorAll('button[data-dia]').forEach(button=>{
+      button.tabIndex = button === focused ? 0 : -1;
+    });
+  });
+  elGrid.addEventListener('keydown', event=>{
+    const current = event.target.closest('button[data-calendar-index]');
+    if (!current) return;
+    const index = Number(current.dataset.calendarIndex);
+    const rowStart = Math.floor(index / 7) * 7;
+    const rowEnd = rowStart + 6;
+    let direction = 0;
+    if (event.key === 'ArrowLeft') direction = -1;
+    else if (event.key === 'ArrowRight') direction = 1;
+    else if (event.key === 'ArrowUp') direction = -7;
+    else if (event.key === 'ArrowDown') direction = 7;
+    else if (event.key === 'Home') direction = rowStart - index;
+    else if (event.key === 'End') direction = rowEnd - index;
+    else if (event.key === 'PageUp'){ event.preventDefault(); mudarMes(-1, true); return; }
+    else if (event.key === 'PageDown'){ event.preventDefault(); mudarMes(1, true); return; }
+    else return;
+    event.preventDefault();
+    let targetIndex = index + direction;
+    const step = Math.sign(direction);
+    while (targetIndex >= 0 && targetIndex < 42){
+      if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') &&
+          (targetIndex < rowStart || targetIndex > rowEnd)) break;
+      const target = elGrid.querySelector('[data-calendar-index="' + targetIndex + '"]');
+      if (target && target.matches('button') && !target.disabled){
+        target.focus();
+        return;
+      }
+      targetIndex += step;
+    }
+  });
   elSelect.addEventListener('change',selecionarServico);
   elBtnConfirmar.addEventListener('click',confirmarAgendamento);
   renderSelect();
   renderServiceCards();
   carregarServicos();
   carregarOcupados();
+  carregarDisponibilidade();
   renderMes();
   inicializarConta();
 })();
