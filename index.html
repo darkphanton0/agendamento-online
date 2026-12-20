@@ -6,21 +6,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><nav><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#contato">Contato</a><a class="nav-cta nav-account" href="login.html">Entrar / Minha conta</a><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
+<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><nav><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#contato">Contato</a><a id="navAccountLink" class="nav-cta nav-account" href="login.html">Entrar / Minha conta</a><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
 <main><section class="hero" id="inicio"><div class="hero-copy"><p class="eyebrow">SEU TEMPO, SEU RITUAL</p><h1>Um momento só<br>seu merece <em>ser especial.</em></h1><p class="lead">Cuidado pensado nos detalhes, em um espaço acolhedor feito para você desacelerar e se sentir bem.</p><a class="button" href="#horarios">Escolher horário no site <span>↗</span></a><div class="note">✦ Atendimento com hora marcada</div></div><div class="hero-art" role="img" aria-label="Composição floral em tons rosados"><div class="arch"><div class="sun"></div><div class="flower f1">✿</div><div class="flower f2">✽</div><div class="vase"></div></div><span class="art-caption">BELEZA EM CADA DETALHE</span></div></section>
-<section class="services" id="servicos"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU CUIDADO</p><h2>Serviços pensados <em>para você</em></h2></div><p>Um atendimento gentil, personalizado e sem pressa.</p></div><div class="cards"><article class="card"><span class="icon">✧</span><h3>Design de sobrancelhas</h3><p>Realce natural com desenho personalizado para o seu rosto.</p><div class="card-bottom"><span>45 min</span><a href="#horarios" aria-label="Agendar design de sobrancelhas">Escolher horário ↗</a></div></article><article class="card blush"><span class="icon">✿</span><h3>Cuidados faciais</h3><p>Uma pausa revigorante para devolver viço e luminosidade.</p><div class="card-bottom"><span>60 min</span><a href="#horarios" aria-label="Agendar cuidados faciais">Escolher horário ↗</a></div></article><article class="card"><span class="icon">⌁</span><h3>Ritual de relaxamento</h3><p>Toques delicados e aromas suaves para renovar as energias.</p><div class="card-bottom"><span>50 min</span><a href="#horarios" aria-label="Agendar ritual de relaxamento">Escolher horário ↗</a></div></article></div></section>
+<section class="services" id="servicos"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU CUIDADO</p><h2>Serviços pensados <em>para você</em></h2></div><p>Um atendimento gentil, personalizado e sem pressa.</p></div><div class="cards" id="serviceCards"></div></section>
 <section class="gallery" id="sobre"><div><p class="eyebrow">UM ESPAÇO PARA RESPIRAR</p><h2>Leveza que você<br><em>sente ao chegar.</em></h2><p>Luz natural, detalhes delicados e uma equipe que cuida de você com carinho. Seu próximo intervalo favorito começa aqui.</p></div><div class="gallery-art" aria-label="Galeria do espaço" role="img"><span>✿</span><small>calma · cuidado · presença</small></div></section>
 
 <section class="calendar" id="horarios"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU HORÁRIO</p><h2>Dias e horários disponíveis</h2></div></div><div class="calendar-body"><div class="picker"><label for="servico">Serviço</label><select id="servico" name="servico"></select></div><div class="nav-mes"><button type="button" id="btnMesAnt" aria-label="Mês anterior">‹</button><span id="mesAtual"></span><button type="button" id="btnMesProx" aria-label="Próximo mês">›</button></div><div class="calendario" id="calendario"></div><div class="horarios-wrap"><p class="rotulo-horarios" id="rotuloHorarios">Horários para <span id="diaTexto"></span></p><div class="grade-horarios" id="gradeHorarios"></div></div><div class="resumo" id="resumo" hidden><p id="resumoTexto"></p><div class="campos-confirmacao" id="camposConfirmacao" hidden><label for="nomeCliente">Seu nome</label><input type="text" id="nomeCliente" placeholder="Seu nome" autocomplete="name"><label for="telCliente">WhatsApp</label><input type="tel" id="telCliente" placeholder="WhatsApp" autocomplete="tel"></div><p id="perfilReserva" class="perfil-reserva"></p><button type="button" id="btnConfirmar" class="button">Enviar solicitação</button><p id="msgErro" class="erro" role="alert"></p><p id="msgSucesso" class="sucesso" role="status"></p></div></div></section>
 
 <section class="booking" id="agendar"><p class="eyebrow">VAMOS RESERVAR?</p><h2>Seu próximo momento<br>começa com um <em>olá.</em></h2><p>Escolha seu horário diretamente no calendário do site.</p><a class="button light" href="#horarios">Escolher horário no site ↗</a></section>
 
-<section class="customer-account" id="conta"><p class="eyebrow">ÁREA DO CLIENTE</p><h2 id="tituloConta">Acesse sua conta</h2><div id="contaPublica" class="account-card"><p>Entre ou crie sua conta para solicitar horários e acompanhar seus agendamentos.</p><a class="button" href="login.html">Entrar ou criar conta</a><p id="msgConta" class="account-message" role="status"></p></div><div id="contaPrivada" class="account-card" hidden><div class="account-header"><p id="identidadeConta"></p><button type="button" id="sairConta" class="button light">Sair</button></div><form id="formPerfil" class="account-form"><h3>Seus dados para os próximos pedidos</h3><label for="perfilNome">Nome</label><input id="perfilNome" autocomplete="name" required><label for="perfilEmail">E-mail da conta</label><input id="perfilEmail" type="email" autocomplete="email" readonly><label for="perfilTelefone">WhatsApp</label><input id="perfilTelefone" type="tel" autocomplete="tel" required><button type="submit" class="button">Salvar meus dados</button><p id="msgPerfil" class="account-message" role="status"></p></form><div class="account-bookings"><h3>Seus pedidos</h3><div id="listaMeusAgendamentos" aria-live="polite"></div></div><form id="formVincular" class="account-form"><h3>Vincular um pedido antigo</h3><p>Use o código de acompanhamento recebido naquele pedido. Nenhum pedido antigo é associado automaticamente.</p><label for="codigoVincular">Código de acompanhamento</label><input id="codigoVincular" autocomplete="off" required><button type="submit" class="button light">Vincular pedido</button><p id="msgVincular" class="account-message" role="status"></p></form></div></section>
-
-<section class="suporte"><p class="eyebrow">PRECISA DE AJUDA?</p><h2>Fale com a gente</h2><p>Tem alguma dúvida sobre os serviços, valores ou o espaço? Mande uma mensagem no WhatsApp.</p><a class="button light" href="https://wa.me/?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Aurora!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Tirar dúvida no WhatsApp ↗</a></section>
+<section class="suporte"><p class="eyebrow">PRECISA DE AJUDA?</p><h2>Fale com a gente</h2><p>Tem alguma dúvida sobre os serviços, valores ou o espaço? Mande uma mensagem no WhatsApp.</p><a class="button light" data-brand-whatsapp href="https://wa.me/?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Aurora!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Tirar dúvida no WhatsApp ↗</a></section>
 
 </main>
-<footer id="contato"><a class="brand" href="#inicio"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><span>Um carinho no seu dia.</span><small>© 2026 Ateliê Aurora</small></footer>
+<footer id="contato"><a class="brand" href="#inicio"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><span>Um carinho no seu dia.</span><small data-brand-copyright>© 2026 Ateliê Aurora</small></footer>
+<script src="branding.js"></script>
 <script>
 (function(){
   // Config pública do Supabase (apenas URL + chave anon/publishable, nunca service_role).
@@ -49,13 +48,9 @@
     try { return JSON.parse(texto); } catch { return null; }
   }
 
-  // Serviços (carrega do Supabase; fallback para valores fixos se falhar).
-  const SERVICOS_FIXOS = [
-    { id: 'design-sobrancelhas', nome: 'Design de sobrancelhas', duracao: '45 min', duracao_min: 45 },
-    { id: 'cuidados-faciais', nome: 'Cuidados faciais', duracao: '60 min', duracao_min: 60 },
-    { id: 'ritual-relaxamento', nome: 'Ritual de relaxamento', duracao: '50 min', duracao_min: 50 },
-  ];
-  let SERVICOS = SERVICOS_FIXOS.slice();
+  // O catálogo do banco controla quais serviços podem ser agendados.
+  let SERVICOS = [];
+  let erroCarregamentoServicos = false;
 
   // Regras de disponibilidade do calendário (ajustar conforme necessário).
   // - naoAtendeDomingo: não abre aos domingos
@@ -79,6 +74,7 @@
   let horaSel = null;
 
   const elSelect = document.getElementById('servico');
+  const elServiceCards = document.getElementById('serviceCards');
   const elMes = document.getElementById('mesAtual');
   const elGrid = document.getElementById('calendario');
   const elGrade = document.getElementById('gradeHorarios');
@@ -93,26 +89,26 @@
   const elTel = document.getElementById('telCliente');
   const elMsgErro = document.getElementById('msgErro');
   const elMsgSucesso = document.getElementById('msgSucesso');
-  const contaPublica = document.getElementById('contaPublica');
-  const contaPrivada = document.getElementById('contaPrivada');
-  const msgConta = document.getElementById('msgConta');
-  const tituloConta = document.getElementById('tituloConta');
-  const identidadeConta = document.getElementById('identidadeConta');
-  const perfilNome = document.getElementById('perfilNome');
-  const perfilEmail = document.getElementById('perfilEmail');
-  const perfilTelefone = document.getElementById('perfilTelefone');
-  const msgPerfil = document.getElementById('msgPerfil');
-  const msgVincular = document.getElementById('msgVincular');
-  const listaMeusAgendamentos = document.getElementById('listaMeusAgendamentos');
+  const navAccountLink = document.getElementById('navAccountLink');
 
-  function setAccountMessage(element, message, isError){
-    element.textContent = message || '';
-    element.classList.toggle('error', Boolean(isError));
+  function atualizarLinkConta(){
+    if (authUser){
+      const email = authUser.email || 'Minha conta';
+      navAccountLink.href = 'minha-conta.html';
+      navAccountLink.textContent = 'Conta: ' + email;
+      navAccountLink.title = 'Conta conectada: ' + email;
+      navAccountLink.setAttribute('aria-label', 'Conta conectada: ' + email);
+      return;
+    }
+    navAccountLink.href = 'login.html';
+    navAccountLink.textContent = 'Entrar / Minha conta';
+    navAccountLink.removeAttribute('title');
+    navAccountLink.setAttribute('aria-label', 'Entrar ou acessar minha conta');
   }
 
-  function nomeConta(){
-    const metadata = authUser && authUser.user_metadata ? authUser.user_metadata : {};
-    return String(metadata.full_name || metadata.name || metadata.display_name || '').trim();
+  function nomeCompletoValido(value){
+    const partes = String(value || '').trim().split(/\s+/).filter(Boolean);
+    return partes.filter(parte => parte.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, '').length >= 2).length >= 2;
   }
 
   function atualizarContatoReserva(){
@@ -121,8 +117,8 @@
       elPerfilReserva.innerHTML = 'Para enviar uma solicitação, <a href="login.html">entre ou crie sua conta</a>.';
       return;
     }
-    if (!clientePerfil || !clientePerfil.telefone){
-      elPerfilReserva.innerHTML = 'Complete seu nome e WhatsApp em <a href="#conta">Meus agendamentos</a> para continuar.';
+    if (!clientePerfil || !nomeCompletoValido(clientePerfil.nome) || !clientePerfil.telefone){
+      elPerfilReserva.innerHTML = 'Complete seu nome completo e WhatsApp em <a href="minha-conta.html">Minha conta</a> para continuar.';
       return;
     }
     elNome.value = clientePerfil.nome;
@@ -130,61 +126,17 @@
     elPerfilReserva.textContent = 'Usaremos o nome e o WhatsApp salvos no seu perfil.';
   }
 
-  function escaparHtml(value){
-    return String(value == null ? '' : value)
-      .replace(/&/g,'&amp;')
-      .replace(/</g,'&lt;')
-      .replace(/>/g,'&gt;')
-      .replace(/"/g,'&quot;')
-      .replace(/'/g,'&#39;');
-  }
-
-  async function carregarMeusAgendamentos(){
-    if (!authUser) return;
-    const userId = authUser.id;
-    listaMeusAgendamentos.innerHTML = '<p>Carregando seus pedidos…</p>';
-    const rows = await supa('/agendamento_agendamentos?select=id,servico_nome,data,horario_inicio,duracao_min,status,created_at&cliente_auth_id=eq.' + encodeURIComponent(userId) + '&order=data.desc,horario_inicio.desc');
-    if (!authUser || authUser.id !== userId) return;
-    const statusLabels = { pendente:'Aguardando aprovação', confirmado:'Confirmado', agendado:'Confirmado', concluido:'Concluído', cancelado:'Cancelado' };
-    if (!rows || !rows.length){
-      listaMeusAgendamentos.innerHTML = '<p>Ainda não há pedidos vinculados a esta conta. Você também pode vincular um pedido antigo pelo código.</p>';
-      return;
-    }
-    listaMeusAgendamentos.innerHTML = rows.map(item => {
-      const status = statusLabels[item.status] || item.status;
-      return '<article class="account-booking"><strong>' + escaparHtml(item.servico_nome) + '</strong><p>' +
-        escaparHtml(formatarDia(String(item.data), true)) + ' · ' + escaparHtml(String(item.horario_inicio).slice(0,5)) +
-        ' · ' + escaparHtml(item.duracao_min) + ' min · ' + escaparHtml(status) +
-        '</p></article>';
-    }).join('');
-  }
-
-  async function carregarConta(){
+  async function carregarPerfilCliente(){
     if (!authUser){
       clientePerfil = null;
-      tituloConta.textContent = 'Acesse sua conta';
-      contaPublica.hidden = false;
-      contaPrivada.hidden = true;
-      msgConta.textContent = '';
       atualizarContatoReserva();
-      listaMeusAgendamentos.textContent = '';
       return;
     }
-    tituloConta.textContent = 'Seus agendamentos';
-    contaPublica.hidden = true;
-    contaPrivada.hidden = false;
     const userId = authUser.id;
-    const email = authUser.email || '';
-    identidadeConta.textContent = 'Conta: ' + (nomeConta() || email);
     const perfilRows = await supa('/agendamento_cliente_perfis?select=user_id,nome,email,telefone&user_id=eq.' + encodeURIComponent(userId) + '&limit=1');
     if (!authUser || authUser.id !== userId) return;
     clientePerfil = perfilRows && perfilRows.length ? perfilRows[0] : null;
-    perfilNome.value = clientePerfil ? clientePerfil.nome : nomeConta();
-    perfilEmail.value = email;
-    perfilTelefone.value = clientePerfil ? clientePerfil.telefone : '';
     atualizarContatoReserva();
-    setAccountMessage(msgPerfil, clientePerfil ? 'WhatsApp salvo para os próximos pedidos.' : 'Salve seu WhatsApp uma vez para agilizar novos pedidos.', false);
-    await carregarMeusAgendamentos();
   }
 
   async function inicializarConta(){
@@ -200,19 +152,21 @@
       authClient.auth.onAuthStateChange((_event, session) => {
         authSession = session;
         authUser = session ? session.user : null;
-        window.setTimeout(() => carregarConta().catch(error => {
-          console.error('Falha ao carregar os dados da conta:', error);
-          setAccountMessage(authUser ? msgPerfil : msgConta, 'Não foi possível carregar a conta. Confira a migração de autenticação e tente novamente.', true);
+        atualizarLinkConta();
+        window.setTimeout(() => carregarPerfilCliente().catch(error => {
+          console.error('Falha ao carregar o perfil do cliente:', error);
+          elPerfilReserva.textContent = 'Não foi possível carregar seu perfil agora. Acesse sua conta e tente novamente.';
         }), 0);
       });
       const { data, error } = await authClient.auth.getSession();
       if (error) throw error;
       authSession = data.session;
       authUser = authSession ? authSession.user : null;
-      await carregarConta();
+      atualizarLinkConta();
+      await carregarPerfilCliente();
     }catch(error){
       console.error('Falha ao iniciar a área do cliente:', error);
-      setAccountMessage(msgConta, 'O acesso à conta está indisponível agora. O calendário continua disponível.', true);
+      elPerfilReserva.textContent = 'Não foi possível validar sua conta agora. Tente recarregar a página.';
     }
   }
 
@@ -221,13 +175,23 @@
 
   async function carregarServicos(){
     try{
-      const rows = await supa('/agendamento_servicos?select=id,nome,duracao_min&ativo=eq.true&order=nome.asc');
-      if (rows && rows.length){
-        SERVICOS = rows.map(r=>({ id: r.id, nome: r.nome, duracao: r.duracao_min+' min', duracao_min: r.duracao_min }));
-        renderSelect();
-      }
+      const rows = await supa('/agendamento_servicos?select=id,nome,descricao,duracao_min&ativo=eq.true&order=nome.asc');
+      SERVICOS = (rows || []).map(r=>({
+        id: r.id,
+        nome: r.nome,
+        descricao: r.descricao || '',
+        duracao: r.duracao_min + ' min',
+        duracao_min: r.duracao_min,
+      }));
+      erroCarregamentoServicos = false;
+      renderSelect();
+      renderServiceCards();
     }catch(e){
-      console.warn('Falha ao carregar serviços do Supabase, usando fallback:', e);
+      console.error('Falha ao carregar serviços do Supabase:', e);
+      SERVICOS = [];
+      erroCarregamentoServicos = true;
+      renderSelect();
+      renderServiceCards();
     }
   }
 
@@ -248,11 +212,61 @@
 
   function renderSelect(){
     elSelect.innerHTML = '';
+    elSelect.disabled = SERVICOS.length === 0;
+    if (!SERVICOS.length){
+      const option = document.createElement('option');
+      option.value = '';
+      option.textContent = erroCarregamentoServicos ? 'Não foi possível carregar os serviços' : 'Nenhum serviço disponível';
+      option.disabled = true;
+      option.selected = true;
+      elSelect.appendChild(option);
+      return;
+    }
     SERVICOS.forEach(s=>{
       const o = document.createElement('option');
       o.value = s.id;
       o.textContent = s.nome + ' · ' + s.duracao;
       elSelect.appendChild(o);
+    });
+  }
+
+  function renderServiceCards(){
+    elServiceCards.innerHTML = '';
+    if (!SERVICOS.length){
+      const mensagem = document.createElement('p');
+      mensagem.className = 'service-empty';
+      mensagem.textContent = erroCarregamentoServicos
+        ? 'Não foi possível carregar os serviços agora. Tente recarregar a página.'
+        : 'No momento, não há serviços disponíveis para agendamento.';
+      elServiceCards.appendChild(mensagem);
+      return;
+    }
+    const icones = ['✧','✿','⌁'];
+    SERVICOS.forEach((servico, indice)=>{
+      const card = document.createElement('article');
+      card.className = 'card' + (indice % 2 === 1 ? ' blush' : '');
+      const icon = document.createElement('span');
+      icon.className = 'icon';
+      icon.textContent = icones[indice % icones.length];
+      const nome = document.createElement('h3');
+      nome.textContent = servico.nome;
+      const descricao = document.createElement('p');
+      descricao.textContent = servico.descricao || 'Agende seu atendimento personalizado.';
+      const rodape = document.createElement('div');
+      rodape.className = 'card-bottom';
+      const duracao = document.createElement('span');
+      duracao.textContent = servico.duracao;
+      const agendar = document.createElement('a');
+      agendar.href = '#horarios';
+      agendar.textContent = 'Escolher horário ↗';
+      agendar.setAttribute('aria-label', 'Agendar ' + servico.nome);
+      agendar.addEventListener('click', ()=>{
+        elSelect.value = servico.id;
+        selecionarServico();
+      });
+      rodape.append(duracao, agendar);
+      card.append(icon, nome, descricao, rodape);
+      elServiceCards.appendChild(card);
     });
   }
 
@@ -296,6 +310,7 @@
   }
 
   function selecionarHora(hora){
+    if (!SERVICOS.length) return;
     resetarConfirmacao();
     horaSel = hora;
     elGrade.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===hora?'true':'false'));
@@ -323,14 +338,15 @@
   }
   async function confirmarAgendamento(){
     if (!diaSelISO || !horaSel){ showErro('Escolha um dia e um horário.'); return; }
+    if (!SERVICOS.length){ showErro('No momento, não há serviços disponíveis para agendamento.'); return; }
     if (!authUser){
       showErro('Entre ou crie sua conta para enviar a solicitação.');
-      document.getElementById('conta').scrollIntoView({ behavior:'smooth' });
+      elPerfilReserva.scrollIntoView({ behavior:'smooth', block:'center' });
       return;
     }
-    if (!clientePerfil || !clientePerfil.telefone){
-      showErro('Complete seu nome e WhatsApp no perfil para enviar a solicitação.');
-      document.getElementById('conta').scrollIntoView({ behavior:'smooth' });
+    if (!clientePerfil || !nomeCompletoValido(clientePerfil.nome) || !clientePerfil.telefone){
+      showErro('Complete seu nome completo e WhatsApp no perfil para enviar a solicitação.');
+      elPerfilReserva.scrollIntoView({ behavior:'smooth', block:'center' });
       return;
     }
     const nome = clientePerfil.nome;
@@ -360,7 +376,6 @@
       elBtnConfirmar.hidden = true;
       await carregarOcupados();
       renderHorarios();
-      if (authUser) await carregarMeusAgendamentos();
     }catch(e){
       const msg = String(e);
       if (msg.includes('duplicate') || msg.includes('unique') || msg.includes('slot_ativo') || String(e).includes('409')){
@@ -408,6 +423,15 @@
     elGrade.innerHTML = '';
     elDiaTexto.textContent = diaSelISO ? formatarDia(diaSelISO) : '';
     if (!diaSelISO) return;
+    if (!SERVICOS.length){
+      const mensagem = document.createElement('p');
+      mensagem.className = 'service-empty';
+      mensagem.textContent = erroCarregamentoServicos
+        ? 'Não foi possível carregar os serviços agora. Tente recarregar a página.'
+        : 'No momento, não há serviços disponíveis para agendamento.';
+      elGrade.appendChild(mensagem);
+      return;
+    }
     const d = new Date(diaSelISO+'T12:00:00');
     let h = REGRAS.horaAbre;
     const fim = (d.getDay()===6 && REGRAS.sabadoAte14h) ? 14 : REGRAS.horaFecha;
@@ -425,85 +449,12 @@
     }
   }
 
-  document.getElementById('sairConta').addEventListener('click', async () => {
-    if (!authClient) return;
-    try{
-      const { error } = await authClient.auth.signOut();
-      if (error) throw error;
-    }catch(error){
-      console.error('Falha ao sair da conta:', error);
-      setAccountMessage(msgPerfil, 'Não foi possível encerrar a sessão. Tente novamente.', true);
-    }
-  });
-
-  document.getElementById('formPerfil').addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!authUser) return;
-    const button = event.currentTarget.querySelector('button[type="submit"]');
-    const payload = {
-      user_id: authUser.id,
-      nome: perfilNome.value.trim(),
-      email: authUser.email || '',
-      telefone: perfilTelefone.value.trim(),
-    };
-    if (!payload.nome || !payload.telefone){
-      setAccountMessage(msgPerfil, 'Preencha seu nome e WhatsApp.', true);
-      return;
-    }
-    button.disabled = true;
-    try{
-      const rows = await supa('/agendamento_cliente_perfis?on_conflict=user_id', {
-        method: 'POST',
-        headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
-        body: JSON.stringify(payload),
-      });
-      clientePerfil = rows && rows.length ? rows[0] : payload;
-      atualizarContatoReserva();
-      setAccountMessage(msgPerfil, 'Dados salvos. Seu WhatsApp será reutilizado nos próximos pedidos.', false);
-      await carregarMeusAgendamentos();
-    }catch(error){
-      console.error('Falha ao salvar o perfil do cliente:', error);
-      setAccountMessage(msgPerfil, 'Não foi possível salvar. Confira se a migração de conta foi aplicada e tente de novo.', true);
-    }finally{
-      button.disabled = false;
-    }
-  });
-
-  document.getElementById('formVincular').addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!authUser) return;
-    const codigo = document.getElementById('codigoVincular').value.trim();
-    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    if (!uuidRegex.test(codigo)){
-      setAccountMessage(msgVincular, 'Confira o código de acompanhamento e tente novamente.', true);
-      return;
-    }
-    const button = event.currentTarget.querySelector('button[type="submit"]');
-    button.disabled = true;
-    try{
-      const vinculado = await supa('/rpc/vincular_agendamento_por_codigo', {
-        method: 'POST',
-        body: JSON.stringify({ p_codigo_acompanhamento: codigo }),
-      });
-      if (vinculado !== true){
-        setAccountMessage(msgVincular, 'Código não encontrado ou pedido já vinculado a outra conta.', true);
-        return;
-      }
-      document.getElementById('codigoVincular').value = '';
-      setAccountMessage(msgVincular, 'Pedido vinculado à sua conta.', false);
-      await carregarMeusAgendamentos();
-    }catch(error){
-      console.error('Falha ao vincular pedido antigo:', error);
-      setAccountMessage(msgVincular, 'Não foi possível vincular agora. Confira se a migração de conta foi aplicada.', true);
-    }finally{
-      button.disabled = false;
-    }
-  });
-
   document.getElementById('btnMesAnt').addEventListener('click',()=>{ mes--; if (mes<0){ mes=11; ano--; } renderMes(); });
   document.getElementById('btnMesProx').addEventListener('click',()=>{ mes++; if (mes>11){ mes=0; ano++; } renderMes(); });
   elSelect.addEventListener('change',selecionarServico);
   elBtnConfirmar.addEventListener('click',confirmarAgendamento);
+  renderSelect();
+  renderServiceCards();
   carregarServicos();
   carregarOcupados();
   renderMes();

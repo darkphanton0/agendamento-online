@@ -21,14 +21,15 @@
   .button.danger:hover{background:#8a2b2b}
   .button:focus-visible{outline:3px solid rgba(183,139,81,.35);outline-offset:2px}
   .button.small{padding:6px 10px;font-size:12px}
-  .container{max-width:1100px;margin:0 auto;padding:40px 22px}
+  .container{max-width:none;margin:0 auto;padding:40px 22px}
   .eyebrow{color:var(--gold);letter-spacing:.2em;font-size:10px;font-weight:600;text-transform:uppercase}
   h1,h2{font:600 clamp(28px,4vw,40px)/1.2 "Playfair Display",Georgia,serif;color:var(--wine);margin:0 0 10px}
   h2{font-size:clamp(24px,3vw,34px)}
   .card{background:var(--paper);border:1px solid #e9dfd8;border-radius:10px;padding:22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
   .form-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
-  input,select{font:500 14px "DM Sans",Arial,sans-serif;padding:10px 12px;border:1px solid #eadfd7;border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
-  input:focus,select:focus{border-color:var(--gold);outline:3px solid rgba(183,139,81,.35)}
+  input,select,textarea{font:500 14px "DM Sans",Arial,sans-serif;padding:10px 12px;border:1px solid #eadfd7;border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:3px solid rgba(183,139,81,.35)}
+  textarea{min-height:88px;resize:vertical}
   label{font-size:12px;letter-spacing:.15em;color:var(--gold);font-weight:600;text-transform:uppercase;display:block;margin-bottom:4px}
   .login-box{max-width:400px;margin:60px auto}
   .login-box .card{padding:28px}
@@ -56,7 +57,55 @@
   .acoes{display:flex;gap:6px}
   .ativo{font-weight:600;color:var(--wine)}
   .vazio{text-align:center;padding:40px;color:var(--muted)}
-  @media(max-width:760px){.top{padding:14px 20px}nav a{font-size:12px} .container{padding:20px 16px} .stats{flex-direction:column} table{font-size:12px} th,td{padding:8px 6px} .acoes{flex-direction:column}}
+  .service-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .service-heading h2{margin-bottom:4px}
+  .service-heading p:last-child{margin:0;color:var(--muted);font-size:13px}
+  .service-form{margin:20px 0;padding:18px;background:#faf6f1;border:1px solid #e9dfd8;border-radius:8px}
+  .service-form-grid{display:grid;grid-template-columns:minmax(180px,1fr) minmax(240px,2fr) 150px;gap:14px;align-items:start}
+  .service-field label{margin-bottom:6px}
+  .service-active{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:13px;font-weight:400;letter-spacing:normal;text-transform:none;color:var(--ink)}
+  .service-active input{width:auto;padding:0;accent-color:var(--wine)}
+  .service-form-actions,.service-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .service-list{display:grid;gap:10px}
+  .service-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #e9dfd8}
+  .service-details{min-width:0}
+  .service-details strong{display:block;color:var(--wine)}
+  .service-details p{margin:4px 0;color:var(--muted);font-size:13px}
+  .service-meta{font-size:12px;color:var(--muted)}
+  .service-state{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .service-state.inactive{color:#a33}
+  .service-actions{flex-shrink:0}
+  .admin-user-list{display:grid;gap:8px}
+  .admin-user-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #e9dfd8}
+  .admin-user-details strong{display:block;color:var(--wine);overflow-wrap:anywhere}
+  .admin-user-details p{margin:4px 0;color:var(--muted);font-size:12px}
+  .admin-user-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+  .admin-user-form{padding:18px;background:#faf6f1;border:1px solid #e9dfd8;border-radius:8px}
+  .admin-user-form h3{margin:0 0 8px;color:var(--wine);font:500 20px "Playfair Display",Georgia,serif}
+  .admin-user-form p{margin:0 0 14px;color:var(--muted);font-size:12px}
+  .admin-user-form label{margin-bottom:6px}
+  .admin-user-form .button{margin-top:12px}
+  .admin-user-note{color:var(--muted);font-size:12px}
+  #msgAdministradores{margin:12px 0 0}
+  .brand.has-logo .seal{width:auto;height:40px;border:0;border-radius:0}
+  .brand-logo{display:block;width:auto;max-width:100px;height:auto;max-height:40px;object-fit:contain}
+  .admin-sidebar{position:fixed;z-index:5;top:82px;bottom:0;left:0;width:230px;overflow-y:auto;padding:22px 12px;background:var(--paper);border:1px solid #e9dfd8;border-left:0;border-radius:0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .admin-sidebar .eyebrow{margin:0 10px 12px}
+  .admin-nav-link{display:block;padding:10px;border-radius:7px;color:var(--ink);font-size:13px;text-decoration:none}
+  .admin-nav-link:hover,.admin-nav-link:focus-visible,.admin-nav-link[aria-current="page"]{background:#f4e6d7;color:var(--wine);outline:none}
+  .admin-content{min-width:0;max-width:1500px;margin-left:250px}
+  .admin-page-section[hidden],.admin-page-bookings[hidden]{display:none}
+  #identidade,#servicos,#administradores,#agendamentos{scroll-margin-top:24px}
+  .identity-form{display:grid;grid-template-columns:minmax(220px,1fr) minmax(240px,1fr);gap:16px;align-items:start;margin-top:18px}
+  .identity-field label{margin-bottom:6px}
+  .identity-logo{display:flex;align-items:center;gap:14px;min-height:64px;margin:10px 0}
+  .identity-preview{display:grid;place-items:center;width:120px;height:64px;padding:8px;border:1px dashed #d8c8bb;border-radius:8px;background:#fff}
+  .identity-preview img{max-width:100%;max-height:100%;object-fit:contain}
+  .identity-preview span{color:var(--gold);font:italic 24px Georgia,serif}
+  .identity-note{color:var(--muted);font-size:12px}
+  .identity-actions{grid-column:1/-1}
+  #msgServico{margin:12px 0 0}
+  @media(max-width:760px){.top{padding:14px 20px}nav a{font-size:12px}.container{padding:20px 16px}.admin-sidebar{position:static;display:flex;align-items:center;gap:4px;width:auto;margin:-20px -16px 0;padding:8px 16px;overflow-x:auto;white-space:nowrap;border-right:0;border-radius:0}.admin-sidebar .eyebrow{display:none}.admin-nav-link{flex:0 0 auto;padding:8px 10px}.admin-content{margin-left:0}.stats{flex-direction:column}table{font-size:12px}th,td{padding:8px 6px}.acoes{flex-direction:column}.service-form-grid,.identity-form,.admin-user-forms{grid-template-columns:1fr}.service-row,.admin-user-row{align-items:flex-start;flex-direction:column}.service-actions{width:100%}.identity-actions{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -66,32 +115,122 @@
   <!-- Login -->
   <section id="telaLogin" class="card login-box">
     <p class="eyebrow">Acesso restrito</p>
-    <h1>Painel admin</h1>
-    <p>Entre com o usuário e a senha para gerenciar agendamentos.</p>
-    <div class="form-grid">
-      <label for="adminEmail">Usuário</label><input type="text" id="adminEmail" placeholder="admin" autocomplete="username">
-      <label for="adminSenha">Senha</label><input type="password" id="adminSenha" placeholder="••••••••" autocomplete="current-password">
-    </div>
-    <button id="btnEntrar" class="button">Entrar</button>
-    <p id="msgLogin" class="msg erro hidden"></p>
+    <h1>Verificando acesso</h1>
+    <p id="msgLogin">Entre pela tela única da sua conta para acessar o painel.</p>
+    <a id="linkLoginAdmin" href="login.html" class="button">Entrar na minha conta</a>
   </section>
 
   <!-- Admin -->
   <section id="telaAdmin" class="hidden">
+    <aside class="admin-sidebar" aria-label="Navegação do painel">
+      <p class="eyebrow">Menu admin</p>
+      <a class="admin-nav-link" data-admin-page="identidade" href="admin.html?page=identidade">Nome e logo</a>
+      <a class="admin-nav-link" data-admin-page="servicos" href="admin.html?page=servicos">Serviços</a>
+      <a class="admin-nav-link" data-admin-page="administradores" href="admin.html?page=administradores">Administradores</a>
+      <a class="admin-nav-link" data-admin-page="agendamentos" href="admin.html?page=agendamentos">Agendamentos</a>
+    </aside>
+    <main class="admin-content">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
       <div>
-        <p class="eyebrow">Agendamentos</p>
-        <h1>Gerenciar reservas</h1>
+        <p id="adminPageEyebrow" class="eyebrow">Agendamentos</p>
+        <h1 id="adminPageTitle">Gerenciar reservas</h1>
       </div>
       <div style="display:flex;gap:8px">
         <button id="btnRecarregar" class="button light small">Atualizar</button>
-        <button id="btnExportar" class="button secondary small">CSV</button>
+        <button id="btnExportar" class="button secondary small admin-page-bookings">CSV</button>
       </div>
     </div>
 
-    <div class="stats" id="stats"></div>
+    <div class="stats admin-page-bookings" id="stats"></div>
 
-    <div class="card">
+    <section class="card admin-page-section" id="identidade" aria-labelledby="tituloIdentidade">
+      <p class="eyebrow">Marca</p>
+      <h2 id="tituloIdentidade">Nome e logo do ateliê</h2>
+      <p>Essa identidade aparece no cabeçalho do site, no login e na área da conta.</p>
+      <form id="formIdentidade" class="identity-form">
+        <div class="identity-field">
+          <label for="nomeAtelie">Nome do ateliê</label>
+          <input id="nomeAtelie" maxlength="80" required>
+        </div>
+        <div class="identity-field">
+          <label for="arquivoLogo">Logo</label>
+          <input id="arquivoLogo" type="file" accept="image/png,image/jpeg,image/webp">
+          <div class="identity-logo">
+            <div id="previewLogo" class="identity-preview"><span>A</span></div>
+            <div>
+              <p class="identity-note">PNG, JPG ou WebP. A imagem é reduzida para caber no site.</p>
+              <label class="service-active"><input id="removerLogo" type="checkbox"> Remover logo e mostrar a inicial</label>
+            </div>
+          </div>
+        </div>
+        <div class="identity-actions">
+          <button id="btnSalvarIdentidade" type="submit" class="button small">Salvar identidade</button>
+          <p id="msgIdentidade" class="msg hidden" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="card admin-page-section" id="servicos" aria-labelledby="tituloServicos">
+      <div class="service-heading">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2 id="tituloServicos">Serviços</h2>
+          <p>Cadastre, edite e escolha quais serviços aparecem para agendamento.</p>
+        </div>
+        <button id="btnNovoServico" type="button" class="button light small">Novo serviço</button>
+      </div>
+      <form id="formServico" class="service-form">
+        <input id="servicoId" type="hidden">
+        <div class="service-form-grid">
+          <div class="service-field">
+            <label for="servicoNome">Nome do serviço</label>
+            <input id="servicoNome" maxlength="100" required>
+          </div>
+          <div class="service-field">
+            <label for="servicoDescricao">Descrição</label>
+            <textarea id="servicoDescricao" maxlength="500" required></textarea>
+          </div>
+          <div class="service-field">
+            <label for="servicoDuracao">Duração (minutos)</label>
+            <input id="servicoDuracao" type="number" min="5" max="480" step="5" required>
+          </div>
+        </div>
+        <label class="service-active"><input id="servicoAtivo" type="checkbox" checked> Disponível para agendamento</label>
+        <div class="service-form-actions">
+          <button id="btnSalvarServico" type="submit" class="button small">Adicionar serviço</button>
+          <button id="btnCancelarEdicao" type="button" class="button light small hidden">Cancelar edição</button>
+        </div>
+        <p id="msgServico" class="msg hidden" role="status" aria-live="polite"></p>
+      </form>
+      <div id="listaServicos" class="service-list" aria-live="polite"></div>
+    </section>
+
+    <section class="card admin-page-section" id="administradores" aria-labelledby="tituloAdministradores">
+      <p class="eyebrow">Acessos</p>
+      <h2 id="tituloAdministradores">Administradores</h2>
+      <p>Adicione contas existentes, convide novos administradores ou remova o acesso ao painel. A conta continuará existindo ao remover a permissão.</p>
+      <div class="admin-user-forms">
+        <form id="formAdminExistente" class="admin-user-form">
+          <h3>Adicionar conta existente</h3>
+          <p>A pessoa já precisa ter uma conta no site. Isso concede acesso completo ao painel.</p>
+          <label for="emailAdminExistente">E-mail da conta</label>
+          <input id="emailAdminExistente" type="email" autocomplete="email" required>
+          <button type="submit" class="button small">Conceder acesso admin</button>
+        </form>
+        <form id="formConvidarAdmin" class="admin-user-form">
+          <h3>Convidar novo administrador</h3>
+          <p>Enviaremos um convite por e-mail. A conta receberá acesso ao painel.</p>
+          <label for="emailNovoAdmin">E-mail do convite</label>
+          <input id="emailNovoAdmin" type="email" autocomplete="email" required>
+          <button id="btnConvidarAdmin" type="submit" class="button small">Enviar convite</button>
+        </form>
+      </div>
+      <p class="admin-user-note">Por segurança, o último administrador não pode ser removido.</p>
+      <div id="listaAdministradores" class="admin-user-list" aria-live="polite"></div>
+      <p id="msgAdministradores" class="msg hidden" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card admin-page-section" id="agendamentos" aria-label="Agendamentos">
       <div class="toolbar">
         <label>Período</label>
         <select id="filtroPeriodo"><option value="todos">Todos</option><option value="hoje">Hoje</option><option value="proximos">Próximos 7 dias</option><option value="personalizado">Personalizado</option></select>
@@ -107,16 +246,19 @@
         <tbody id="corpoTabela"></tbody>
       </table>
       <p id="msgVazia" class="vazio hidden">Nenhum agendamento encontrado.</p>
-    </div>
+    </section>
+    </main>
   </section>
 </div>
 
+<script src="branding.js"></script>
 <script>
 (function(){
   const SUPABASE_URL = 'https://zfsyercnjiaieofypazx.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmc3llcmNuamlhaWVvZnlwYXp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODY5MTQsImV4cCI6MjExMzM2MjkxNH0.WhXOxau_rOygAJ_OGNf3iixGzY2dbIbYG-DoT86gwFU';
 
-  let token = sessionStorage.getItem('sb_token') || null;
+  let token = null;
+  let authClient = null;
 
   function headers(extra){
     const bearer = (extra && extra.token) || token || SUPABASE_ANON_KEY;
@@ -129,8 +271,8 @@
     delete req.token;
     const res = await fetch(SUPABASE_URL + path, req);
     if (res.status === 401 || res.status === 403){
-      token = null; sessionStorage.removeItem('sb_token');
-      mostrarLogin('Sessão expirada. Faça login novamente.');
+      token = null;
+      window.location.replace('login.html');
       return null;
     }
     if (!res.ok) throw new Error('Supabase ' + res.status + ' ' + await res.text().catch(()=>''));
@@ -142,11 +284,69 @@
   const elLogin = document.getElementById('telaLogin');
   const elAdmin = document.getElementById('telaAdmin');
   const elMsgLogin = document.getElementById('msgLogin');
+  const formServico = document.getElementById('formServico');
+  const listaServicos = document.getElementById('listaServicos');
+  const msgServico = document.getElementById('msgServico');
+  const campoServicoId = document.getElementById('servicoId');
+  const campoServicoNome = document.getElementById('servicoNome');
+  const campoServicoDescricao = document.getElementById('servicoDescricao');
+  const campoServicoDuracao = document.getElementById('servicoDuracao');
+  const campoServicoAtivo = document.getElementById('servicoAtivo');
+  const btnSalvarServico = document.getElementById('btnSalvarServico');
+  const btnCancelarEdicao = document.getElementById('btnCancelarEdicao');
+  const formIdentidade = document.getElementById('formIdentidade');
+  const campoNomeAtelie = document.getElementById('nomeAtelie');
+  const campoArquivoLogo = document.getElementById('arquivoLogo');
+  const campoRemoverLogo = document.getElementById('removerLogo');
+  const previewLogo = document.getElementById('previewLogo');
+  const btnSalvarIdentidade = document.getElementById('btnSalvarIdentidade');
+  const msgIdentidade = document.getElementById('msgIdentidade');
+  const listaAdministradores = document.getElementById('listaAdministradores');
+  const msgAdministradores = document.getElementById('msgAdministradores');
+  const emailAdminExistente = document.getElementById('emailAdminExistente');
+  const emailNovoAdmin = document.getElementById('emailNovoAdmin');
+  const btnConvidarAdmin = document.getElementById('btnConvidarAdmin');
+  const paginaSolicitada = new URLSearchParams(location.search).get('page');
+  const paginaAtual = ['identidade','servicos','administradores','agendamentos'].includes(paginaSolicitada)
+    ? paginaSolicitada
+    : 'agendamentos';
+  const paginasAdmin = {
+    identidade: { section:'identidade', eyebrow:'Marca', title:'Nome e logo do ateliê' },
+    servicos: { section:'servicos', eyebrow:'Catálogo', title:'Serviços' },
+    administradores: { section:'administradores', eyebrow:'Acessos', title:'Administradores' },
+    agendamentos: { section:'agendamentos', eyebrow:'Agendamentos', title:'Gerenciar reservas' },
+  };
+  let servicos = [];
+  let administradores = [];
+  let adminUserId = null;
+  let identidade = { id:'site', nome_atelie:'Ateliê Aurora', logo_data_url:'' };
+  let logoSelecionado = '';
 
-  function mostrarLogin(m){
+  function selecionarPaginaAdmin(){
+    const pagina = paginasAdmin[paginaAtual];
+    document.getElementById('adminPageEyebrow').textContent = pagina.eyebrow;
+    document.getElementById('adminPageTitle').textContent = pagina.title;
+    document.querySelectorAll('.admin-page-section').forEach(section=>{
+      section.hidden = section.id !== pagina.section;
+    });
+    document.querySelectorAll('.admin-page-bookings').forEach(element=>{
+      element.hidden = paginaAtual !== 'agendamentos';
+    });
+    document.querySelectorAll('.admin-nav-link').forEach(link=>{
+      if (link.dataset.adminPage === paginaAtual){
+        link.setAttribute('aria-current','page');
+      }else{
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function mostrarErroAcesso(m){
     elLogin.classList.remove('hidden');
     elAdmin.classList.add('hidden');
-    if (m){ elMsgLogin.textContent = m; elMsgLogin.classList.remove('hidden'); }
+    elMsgLogin.textContent = m;
+    document.getElementById('linkLoginAdmin').textContent = 'Voltar para minha conta';
+    document.getElementById('linkLoginAdmin').href = 'minha-conta.html';
   }
 
   async function abrirPainelSeAdmin(){
@@ -158,68 +358,64 @@
       });
       if (permitido !== true){
         token = null;
-        sessionStorage.removeItem('sb_token');
-        mostrarLogin('Esta conta não tem acesso administrativo.');
+        window.location.replace('minha-conta.html');
         return;
       }
       elLogin.classList.add('hidden');
       elAdmin.classList.remove('hidden');
       document.getElementById('btnSair').classList.remove('hidden');
-      carregar();
+      carregarPainel();
     }catch(e){
       token = null;
-      sessionStorage.removeItem('sb_token');
-      mostrarLogin('Não foi possível validar o acesso. Aplique a migração de autenticação e tente novamente.');
+      mostrarErroAcesso('Não foi possível verificar o acesso administrativo. Tente novamente pela sua conta.');
     }
   }
 
   async function verificarSessao(){
-    if (!token){ mostrarLogin(); return; }
     try{
-      const user = await api('/auth/v1/user');
-      if (user && user.email){
-        token = sessionStorage.getItem('sb_token');
-        await abrirPainelSeAdmin();
-      } else {
-        mostrarLogin();
+      const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+      authClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true,
+        },
+      });
+      authClient.auth.onAuthStateChange((_event, session) => {
+        token = session ? session.access_token : null;
+      });
+      const { data, error } = await authClient.auth.getSession();
+      if (error) throw error;
+      if (!data.session){
+        window.location.replace('login.html');
+        return;
       }
+      token = data.session.access_token;
+      adminUserId = data.session.user.id;
+      await abrirPainelSeAdmin();
     }catch(e){
-      mostrarLogin();
+      console.error('Falha ao iniciar a sessão administrativa:', e);
+      mostrarErroAcesso('Não foi possível validar sua sessão. Entre novamente pela sua conta.');
     }
   }
 
-  document.getElementById('btnEntrar').addEventListener('click', async ()=>{
-    const informado = document.getElementById('adminEmail').value.trim();
-    const senha = document.getElementById('adminSenha').value;
-    const email = informado.includes('@') ? informado : (informado.toLowerCase() + '@atelieaurora.com');
-    if (!informado || !senha){ elMsgLogin.textContent='Preencha usuário e senha.'; elMsgLogin.classList.remove('hidden'); return; }
+  document.getElementById('btnSair').addEventListener('click', async ()=>{
+    const button = document.getElementById('btnSair');
+    button.disabled = true;
     try{
-      const data = await api('/auth/v1/token?grant_type=password', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ email, password: senha }),
-      });
-      if (data && data.access_token){
-        token = data.access_token;
-        sessionStorage.setItem('sb_token', token);
-        elMsgLogin.classList.add('hidden');
-        await abrirPainelSeAdmin();
-      } else {
-        elMsgLogin.textContent='Credenciais inválidas.'; elMsgLogin.classList.remove('hidden');
-      }
+      if (!authClient) throw new Error('A sessão não está pronta.');
+      const { error } = await authClient.auth.signOut();
+      if (error) throw error;
+      token = null;
+      window.location.replace('login.html');
     }catch(e){
-      elMsgLogin.textContent='Erro ao entrar: ' + (e.message||'verifique os dados'); elMsgLogin.classList.remove('hidden');
+      console.error('Falha ao encerrar a sessão:', e);
+      button.disabled = false;
+      alert('Não foi possível sair agora. Tente novamente.');
     }
   });
 
-  document.getElementById('btnSair').addEventListener('click', async ()=>{
-    try{ await api('/auth/v1/logout', { method:'POST' }); }catch(e){}
-    token = null; sessionStorage.removeItem('sb_token');
-    document.getElementById('btnSair').classList.add('hidden');
-    document.getElementById('adminEmail').value=''; document.getElementById('adminSenha').value='';
-    mostrarLogin();
-  });
-
-  document.getElementById('btnRecarregar').addEventListener('click', carregar);
+  document.getElementById('btnRecarregar').addEventListener('click', carregarPainel);
 
   // Filtros
   const filtroPeriodo = document.getElementById('filtroPeriodo');
@@ -244,6 +440,424 @@
     agendamentos = rows;
     renderizar();
   }
+
+  async function carregarPainel(){
+    const carregarPagina = {
+      identidade: carregarIdentidade,
+      servicos: carregarServicos,
+      administradores: carregarAdministradores,
+      agendamentos: carregar,
+    };
+    await carregarPagina[paginaAtual]();
+  }
+
+  function mostrarMensagemAdministradores(texto, sucesso){
+    msgAdministradores.textContent = texto;
+    msgAdministradores.classList.remove('hidden', 'erro', 'sucesso');
+    msgAdministradores.classList.add(sucesso ? 'sucesso' : 'erro');
+  }
+
+  async function carregarAdministradores(){
+    try{
+      administradores = await api('/rest/v1/rpc/agendamento_admin_list', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:'{}',
+      });
+      if (!administradores) return;
+      renderizarAdministradores();
+    }catch(e){
+      mostrarMensagemAdministradores('Não foi possível carregar os administradores: ' + (e.message||''), false);
+    }
+  }
+
+  function renderizarAdministradores(){
+    listaAdministradores.replaceChildren();
+    if (!administradores.length){
+      const vazio = document.createElement('p');
+      vazio.className = 'admin-user-note';
+      vazio.textContent = 'Nenhum administrador encontrado.';
+      listaAdministradores.appendChild(vazio);
+      return;
+    }
+    administradores.forEach(administrador=>{
+      const linha = document.createElement('div');
+      linha.className = 'admin-user-row';
+      const detalhes = document.createElement('div');
+      detalhes.className = 'admin-user-details';
+      const email = document.createElement('strong');
+      email.textContent = administrador.email || 'E-mail indisponível';
+      const data = document.createElement('p');
+      data.textContent = 'Acesso concedido em ' + new Date(administrador.created_at).toLocaleDateString('pt-BR');
+      detalhes.append(email, data);
+      const botao = document.createElement('button');
+      botao.className = 'button small secondary';
+      botao.type = 'button';
+      botao.textContent = 'Remover acesso';
+      botao.disabled = administradores.length <= 1;
+      botao.title = botao.disabled ? 'O último administrador não pode ser removido.' : '';
+      botao.addEventListener('click', ()=>revogarAdministrador(administrador));
+      linha.append(detalhes, botao);
+      listaAdministradores.appendChild(linha);
+    });
+  }
+
+  async function adicionarAdminExistente(email){
+    const userId = await api('/rest/v1/rpc/agendamento_admin_grant_by_email', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({p_email:email}),
+    });
+    if (!userId) return;
+    emailAdminExistente.value = '';
+    mostrarMensagemAdministradores('Acesso administrativo concedido para ' + email + '.', true);
+    await carregarAdministradores();
+  }
+
+  async function convidarAdministrador(email){
+    const resposta = await fetch(SUPABASE_URL + '/functions/v1/invite-admin', {
+      method:'POST',
+      headers:{
+        apikey:SUPABASE_ANON_KEY,
+        Authorization:'Bearer ' + token,
+        'Content-Type':'application/json',
+      },
+      body:JSON.stringify({email}),
+    });
+    let resultado;
+    try{
+      resultado = await resposta.json();
+    }catch(e){
+      throw new Error('O serviço de convites retornou uma resposta inválida.');
+    }
+    if (!resposta.ok) throw new Error(resultado.error || 'Não foi possível enviar o convite.');
+    emailNovoAdmin.value = '';
+    mostrarMensagemAdministradores('Convite enviado para ' + email + ' e acesso administrativo concedido.', true);
+    await carregarAdministradores();
+  }
+
+  async function revogarAdministrador(administrador){
+    if (!confirm('Remover o acesso administrativo de ' + administrador.email + '? A conta e os dados da pessoa serão mantidos.')) return;
+    try{
+      await api('/rest/v1/rpc/agendamento_admin_revoke', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({p_user_id:administrador.user_id}),
+      });
+      if (administrador.user_id === adminUserId){
+        window.location.replace('minha-conta.html');
+        return;
+      }
+      mostrarMensagemAdministradores('Acesso administrativo removido.', true);
+      await carregarAdministradores();
+    }catch(e){
+      mostrarMensagemAdministradores('Não foi possível remover o acesso: ' + (e.message||''), false);
+    }
+  }
+
+  document.getElementById('formAdminExistente').addEventListener('submit', async event=>{
+    event.preventDefault();
+    const email = emailAdminExistente.value.trim();
+    if (!confirm('Conceder acesso completo ao painel administrativo para ' + email + '?')) return;
+    try{
+      await adicionarAdminExistente(email);
+    }catch(e){
+      mostrarMensagemAdministradores('Não foi possível conceder o acesso: ' + (e.message||''), false);
+    }
+  });
+
+  document.getElementById('formConvidarAdmin').addEventListener('submit', async event=>{
+    event.preventDefault();
+    const email = emailNovoAdmin.value.trim();
+    if (!confirm('Enviar um convite por e-mail para ' + email + ' e conceder acesso administrativo ao painel?')) return;
+    btnConvidarAdmin.disabled = true;
+    try{
+      await convidarAdministrador(email);
+    }catch(e){
+      mostrarMensagemAdministradores('Não foi possível concluir o convite: ' + (e.message||''), false);
+    }finally{
+      btnConvidarAdmin.disabled = false;
+    }
+  });
+
+  function mostrarMensagemIdentidade(texto, sucesso){
+    msgIdentidade.textContent = texto;
+    msgIdentidade.classList.remove('hidden', 'erro', 'sucesso');
+    msgIdentidade.classList.add(sucesso ? 'sucesso' : 'erro');
+  }
+
+  function atualizarPreviewLogo(src){
+    previewLogo.replaceChildren();
+    if (src){
+      const imagem = document.createElement('img');
+      imagem.src = src;
+      imagem.alt = 'Prévia da logo';
+      previewLogo.appendChild(imagem);
+      return;
+    }
+    const inicial = document.createElement('span');
+    inicial.textContent = (campoNomeAtelie.value.trim() || identidade.nome_atelie || 'A').charAt(0).toUpperCase();
+    previewLogo.appendChild(inicial);
+  }
+
+  function comprimirLogo(file){
+    return new Promise((resolve, reject)=>{
+      if (!file.type || !['image/png','image/jpeg','image/webp'].includes(file.type)){
+        reject(new Error('Escolha uma imagem PNG, JPG ou WebP.'));
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024){
+        reject(new Error('A imagem original deve ter até 8 MB.'));
+        return;
+      }
+      const leitor = new FileReader();
+      leitor.onerror = ()=>reject(new Error('Não foi possível ler a imagem.'));
+      leitor.onload = ()=>{
+        const imagem = new Image();
+        imagem.onerror = ()=>reject(new Error('O arquivo escolhido não é uma imagem válida.'));
+        imagem.onload = ()=>{
+          const escala = Math.min(1, 512 / Math.max(imagem.naturalWidth, imagem.naturalHeight));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(imagem.naturalWidth * escala));
+          canvas.height = Math.max(1, Math.round(imagem.naturalHeight * escala));
+          const contexto = canvas.getContext('2d');
+          if (!contexto){
+            reject(new Error('Não foi possível processar a imagem neste navegador.'));
+            return;
+          }
+          contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+          const tipo = canvas.toDataURL('image/webp', 0.82).startsWith('data:image/webp,') ? 'image/webp' : 'image/png';
+          const comprimida = canvas.toDataURL(tipo, 0.82);
+          if (comprimida.length > 220 * 1024){
+            reject(new Error('A logo ainda ficou muito grande. Escolha uma imagem mais simples.'));
+            return;
+          }
+          resolve(comprimida);
+        };
+        imagem.src = String(leitor.result);
+      };
+      leitor.readAsDataURL(file);
+    });
+  }
+
+  async function carregarIdentidade(){
+    try{
+      const rows = await api('/rest/v1/agendamento_configuracoes?select=id,nome_atelie,logo_data_url&id=eq.site&limit=1');
+      if (!rows || !rows.length) throw new Error('Configuração da marca não encontrada.');
+      identidade = rows[0];
+      campoNomeAtelie.value = identidade.nome_atelie;
+      atualizarPreviewLogo(identidade.logo_data_url);
+      if (window.atelieBranding) window.atelieBranding.apply(identidade);
+    }catch(e){
+      mostrarMensagemIdentidade('Não foi possível carregar a identidade do site: ' + (e.message||''), false);
+    }
+  }
+
+  campoArquivoLogo.addEventListener('change', async ()=>{
+    const arquivo = campoArquivoLogo.files && campoArquivoLogo.files[0];
+    if (!arquivo){
+      logoSelecionado = '';
+      atualizarPreviewLogo(identidade.logo_data_url);
+      return;
+    }
+    btnSalvarIdentidade.disabled = true;
+    try{
+      logoSelecionado = await comprimirLogo(arquivo);
+      campoRemoverLogo.checked = false;
+      atualizarPreviewLogo(logoSelecionado);
+      msgIdentidade.classList.add('hidden');
+    }catch(e){
+      logoSelecionado = '';
+      campoArquivoLogo.value = '';
+      atualizarPreviewLogo(identidade.logo_data_url);
+      mostrarMensagemIdentidade(e.message, false);
+    }finally{
+      btnSalvarIdentidade.disabled = false;
+    }
+  });
+
+  campoNomeAtelie.addEventListener('input', ()=>{
+    if (!logoSelecionado && !identidade.logo_data_url) atualizarPreviewLogo('');
+  });
+  campoRemoverLogo.addEventListener('change', ()=>{
+    if (campoRemoverLogo.checked){
+      logoSelecionado = '';
+      campoArquivoLogo.value = '';
+      atualizarPreviewLogo('');
+    }else{
+      atualizarPreviewLogo(logoSelecionado || identidade.logo_data_url);
+    }
+  });
+
+  formIdentidade.addEventListener('submit', async event=>{
+    event.preventDefault();
+    const nome = campoNomeAtelie.value.trim();
+    if (!nome){
+      mostrarMensagemIdentidade('Informe o nome do ateliê.', false);
+      return;
+    }
+    btnSalvarIdentidade.disabled = true;
+    const novaIdentidade = {
+      nome_atelie: nome,
+      logo_data_url: campoRemoverLogo.checked ? '' : (logoSelecionado || identidade.logo_data_url || ''),
+    };
+    try{
+      const rows = await api('/rest/v1/agendamento_configuracoes?id=eq.site', {
+        method:'PATCH',
+        headers:{'Content-Type':'application/json','Prefer':'return=representation'},
+        body:JSON.stringify(novaIdentidade),
+      });
+      if (!rows || !rows.length) throw new Error('A identidade não foi atualizada.');
+      identidade = rows[0];
+      logoSelecionado = '';
+      campoArquivoLogo.value = '';
+      campoRemoverLogo.checked = false;
+      atualizarPreviewLogo(identidade.logo_data_url);
+      if (window.atelieBranding) window.atelieBranding.apply(identidade);
+      mostrarMensagemIdentidade('Nome e logo atualizados no site.', true);
+    }catch(e){
+      mostrarMensagemIdentidade('Não foi possível salvar a identidade: ' + (e.message||''), false);
+    }finally{
+      btnSalvarIdentidade.disabled = false;
+    }
+  });
+
+  function mostrarMensagemServico(texto, sucesso){
+    msgServico.textContent = texto;
+    msgServico.classList.remove('hidden', 'erro', 'sucesso');
+    msgServico.classList.add(sucesso ? 'sucesso' : 'erro');
+  }
+
+  async function carregarServicos(){
+    try{
+      const rows = await api('/rest/v1/agendamento_servicos?select=id,nome,descricao,duracao_min,ativo&order=nome.asc');
+      if (!rows) return false;
+      servicos = rows;
+      renderizarServicos();
+      return true;
+    }catch(e){
+      mostrarMensagemServico('Não foi possível carregar os serviços: ' + (e.message||'verifique a conexão.'), false);
+      return false;
+    }
+  }
+
+  function renderizarServicos(){
+    listaServicos.innerHTML = '';
+    if (!servicos.length){
+      const vazio = document.createElement('p');
+      vazio.className = 'vazio';
+      vazio.textContent = 'Nenhum serviço cadastrado.';
+      listaServicos.appendChild(vazio);
+      return;
+    }
+    servicos.forEach(servico=>{
+      const linha = document.createElement('article');
+      linha.className = 'service-row';
+      const detalhes = document.createElement('div');
+      detalhes.className = 'service-details';
+      const nome = document.createElement('strong');
+      nome.textContent = servico.nome;
+      const descricao = document.createElement('p');
+      descricao.textContent = servico.descricao || '';
+      const meta = document.createElement('span');
+      meta.className = 'service-meta';
+      meta.textContent = servico.duracao_min + ' min · ';
+      const estado = document.createElement('span');
+      estado.className = 'service-state' + (servico.ativo ? '' : ' inactive');
+      estado.textContent = servico.ativo ? 'Disponível no site' : 'Oculto no site';
+      detalhes.append(nome, descricao, meta, estado);
+
+      const acoes = document.createElement('div');
+      acoes.className = 'service-actions';
+      const editar = document.createElement('button');
+      editar.type = 'button';
+      editar.className = 'button light small';
+      editar.textContent = 'Editar';
+      editar.setAttribute('aria-label', 'Editar serviço ' + servico.nome);
+      editar.addEventListener('click', ()=>editarServico(servico));
+      const alternar = document.createElement('button');
+      alternar.type = 'button';
+      alternar.className = 'button secondary small';
+      alternar.textContent = servico.ativo ? 'Desativar' : 'Ativar';
+      alternar.setAttribute('aria-label', (servico.ativo ? 'Desativar' : 'Ativar') + ' serviço ' + servico.nome);
+      alternar.addEventListener('click', ()=>alternarServico(servico));
+      acoes.append(editar, alternar);
+      linha.append(detalhes, acoes);
+      listaServicos.appendChild(linha);
+    });
+  }
+
+  function limparFormServico(){
+    formServico.reset();
+    campoServicoId.value = '';
+    campoServicoAtivo.checked = true;
+    btnSalvarServico.textContent = 'Adicionar serviço';
+    btnCancelarEdicao.classList.add('hidden');
+  }
+
+  function editarServico(servico){
+    campoServicoId.value = servico.id;
+    campoServicoNome.value = servico.nome || '';
+    campoServicoDescricao.value = servico.descricao || '';
+    campoServicoDuracao.value = String(servico.duracao_min || '');
+    campoServicoAtivo.checked = Boolean(servico.ativo);
+    btnSalvarServico.textContent = 'Salvar alterações';
+    btnCancelarEdicao.classList.remove('hidden');
+    msgServico.classList.add('hidden');
+    formServico.scrollIntoView({ behavior:'smooth', block:'center' });
+    campoServicoNome.focus();
+  }
+
+  formServico.addEventListener('submit', async event=>{
+    event.preventDefault();
+    const nome = campoServicoNome.value.trim();
+    const descricao = campoServicoDescricao.value.trim();
+    const duracao = Number(campoServicoDuracao.value);
+    if (!nome || !descricao || !Number.isInteger(duracao) || duracao < 5 || duracao > 480){
+      mostrarMensagemServico('Informe nome, descrição e uma duração entre 5 e 480 minutos.', false);
+      return;
+    }
+    const id = campoServicoId.value;
+    const payload = { nome, descricao, duracao_min: duracao, ativo: campoServicoAtivo.checked };
+    const endpoint = '/rest/v1/agendamento_servicos' + (id ? '?id=eq.' + encodeURIComponent(id) : '');
+    try{
+      const salvo = await api(endpoint, {
+        method: id ? 'PATCH' : 'POST',
+        headers: { 'Content-Type':'application/json', 'Prefer':'return=representation' },
+        body: JSON.stringify(payload),
+      });
+      if (!salvo) return;
+      limparFormServico();
+      if (await carregarServicos()){
+        mostrarMensagemServico(id ? 'Serviço atualizado.' : 'Serviço cadastrado.', true);
+      }
+    }catch(e){
+      mostrarMensagemServico('Não foi possível salvar o serviço: ' + (e.message||'verifique os dados.'), false);
+    }
+  });
+
+  async function alternarServico(servico){
+    try{
+      const atualizado = await api('/rest/v1/agendamento_servicos?id=eq.' + encodeURIComponent(servico.id), {
+        method:'PATCH',
+        headers:{'Content-Type':'application/json','Prefer':'return=representation'},
+        body:JSON.stringify({ ativo: !servico.ativo }),
+      });
+      if (!atualizado) return;
+      if (await carregarServicos()){
+        mostrarMensagemServico(servico.ativo ? 'Serviço ocultado do site.' : 'Serviço disponível no site.', true);
+      }
+    }catch(e){
+      mostrarMensagemServico('Não foi possível alterar a disponibilidade: ' + (e.message||''), false);
+    }
+  }
+
+  document.getElementById('btnNovoServico').addEventListener('click', ()=>{
+    limparFormServico();
+    campoServicoNome.focus();
+    msgServico.classList.add('hidden');
+  });
+  btnCancelarEdicao.addEventListener('click', limparFormServico);
 
   function agoraISO(){ const d=new Date(); d.setHours(0,0,0,0); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 
@@ -374,6 +988,7 @@
     URL.revokeObjectURL(url);
   });
 
+  selecionarPaginaAdmin();
   verificarSessao();
 })();
 </script>

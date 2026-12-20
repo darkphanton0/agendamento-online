@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Acompanhe seus agendamentos no Ateliê Aurora.">
+<title>Minha conta | Ateliê Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a>
+  <nav><a href="index.html#horarios">Agendar</a><a id="abrirPainelAdmin" class="nav-cta" href="admin.html" hidden>Painel admin</a><button type="button" id="sairConta" class="nav-cta" hidden>Sair</button></nav>
+</header>
+<p id="carregandoConta" class="account-loading" role="status">Carregando sua conta…</p>
+<main id="accountMain" class="account-dashboard" hidden>
+  <header class="account-dashboard-header">
+    <p class="eyebrow">ÁREA DO CLIENTE</p>
+    <h1>Meus agendamentos</h1>
+    <p id="identidadeConta" class="account-identity"></p>
+  </header>
+  <div class="account-dashboard-grid">
+    <section class="account-card">
+      <form id="formPerfil" class="account-form">
+        <h2>Seus dados</h2>
+        <p>Informe seu nome e sobrenome e salve seu WhatsApp para agilizar os próximos pedidos.</p>
+        <label for="perfilNome">Nome completo</label>
+        <input id="perfilNome" autocomplete="name" placeholder="Nome e sobrenome" required>
+        <label for="perfilEmail">E-mail da conta</label>
+        <input id="perfilEmail" type="email" autocomplete="email" readonly>
+        <label for="perfilTelefone">WhatsApp</label>
+        <input id="perfilTelefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(27) 99999-9999" maxlength="19" required>
+        <button type="submit" class="button">Salvar meus dados</button>
+        <p id="msgPerfil" class="account-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="account-card">
+      <div class="account-bookings account-bookings-first">
+        <h2>Seus pedidos</h2>
+        <div id="listaMeusAgendamentos" aria-live="polite"><p>Carregando seus pedidos…</p></div>
+      </div>
+    </section>
+  </div>
+  <a class="button account-book-link" href="index.html#horarios">Escolher um horário</a>
+</main>
+<section id="erroConta" class="account-error" hidden>
+  <p>Não foi possível carregar sua conta agora.</p>
+  <a class="button" href="login.html">Voltar para o login</a>
+</section>
+<script src="branding.js"></script>
+<script>
+(function(){
+  const SUPABASE_URL = 'https://zfsyercnjiaieofypazx.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmc3llcmNuamlhaWVvZnlwYXp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODY5MTQsImV4cCI6MjExMzM2MjkxNH0.WhXOxau_rOygAJ_OGNf3iixGzY2dbIbYG-DoT86gwFU';
+  const REST = SUPABASE_URL + '/rest/v1';
+  const main = document.getElementById('accountMain');
+  const loading = document.getElementById('carregandoConta');
+  const errorPanel = document.getElementById('erroConta');
+  const emailField = document.getElementById('perfilEmail');
+  const nameField = document.getElementById('perfilNome');
+  const phoneField = document.getElementById('perfilTelefone');
+  const profileMessage = document.getElementById('msgPerfil');
+  const bookingsList = document.getElementById('listaMeusAgendamentos');
+  const adminLink = document.getElementById('abrirPainelAdmin');
+  let authClient = null;
+  let authSession = null;
+  let authUser = null;
+  let clientePerfil = null;
+
+  function setMessage(element, text, isError){
+    element.textContent = text || '';
+    element.classList.toggle('error', Boolean(isError));
+  }
+
+  function getAuthHeaders(){
+    return {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: 'Bearer ' + (authSession ? authSession.access_token : SUPABASE_ANON_KEY),
+      'Content-Type': 'application/json',
+    };
+  }
+
+  async function supa(path, options){
+    options = options || {};
+    const headers = Object.assign({}, getAuthHeaders(), options.headers || {});
+    const response = await fetch(REST + path, Object.assign({}, options, { headers }));
+    if (!response.ok) throw new Error('Supabase ' + response.status + ' ' + await response.text().catch(() => ''));
+    const text = await response.text().catch(() => '');
+    if (!text) return null;
+    try { return JSON.parse(text); } catch { return null; }
+  }
+
+  function escaparHtml(value){
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatarData(value){
+    const parts = String(value).split('-').map(Number);
+    const date = new Date(parts[0], parts[1] - 1, parts[2], 12);
+    return new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  }
+
+  function obterDigitosTelefone(value){
+    let digits = String(value || '').replace(/\D/g, '');
+    if (digits.length > 11 && digits.startsWith('55')) digits = digits.slice(2);
+    return digits.slice(0, 11);
+  }
+
+  function formatarTelefone(value){
+    const digits = obterDigitosTelefone(value);
+    if (!digits) return '';
+    if (digits.length <= 2) return '(' + digits;
+    const ddd = digits.slice(0, 2);
+    const numero = digits.slice(2);
+    const tamanhoGrupo = numero.startsWith('9') ? 5 : 4;
+    if (numero.length <= tamanhoGrupo) return '(' + ddd + ') ' + numero;
+    return '(' + ddd + ') ' + numero.slice(0, tamanhoGrupo) + '-' + numero.slice(tamanhoGrupo);
+  }
+
+  function nomeCompletoValido(value){
+    const partes = String(value || '').trim().split(/\s+/).filter(Boolean);
+    return partes.filter(parte => parte.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, '').length >= 2).length >= 2;
+  }
+
+  async function carregarPedidos(){
+    const userId = authUser.id;
+    bookingsList.innerHTML = '<p>Carregando seus pedidos…</p>';
+    const rows = await supa('/agendamento_agendamentos?select=id,servico_nome,data,horario_inicio,duracao_min,status&cliente_auth_id=eq.' + encodeURIComponent(userId) + '&order=data.desc,horario_inicio.desc');
+    if (!authUser || authUser.id !== userId) return;
+    if (!rows || !rows.length){
+      bookingsList.innerHTML = '<p>Ainda não há pedidos vinculados a esta conta.</p>';
+      return;
+    }
+    const statusLabels = { pendente: 'Aguardando aprovação', confirmado: 'Confirmado', agendado: 'Confirmado', concluido: 'Concluído', cancelado: 'Cancelado' };
+    bookingsList.innerHTML = rows.map(item => {
+      const status = statusLabels[item.status] || item.status;
+      return '<article class="account-booking"><strong>' + escaparHtml(item.servico_nome) + '</strong><p>' +
+        escaparHtml(formatarData(item.data)) + ' · ' + escaparHtml(String(item.horario_inicio).slice(0, 5)) +
+        ' · ' + escaparHtml(item.duracao_min) + ' min · ' + escaparHtml(status) + '</p></article>';
+    }).join('');
+  }
+
+  async function carregarConta(){
+    const userId = authUser.id;
+    const email = authUser.email || '';
+    const metadata = authUser.user_metadata || {};
+    document.getElementById('identidadeConta').textContent = 'Conectado como ' + email;
+    emailField.value = email;
+    const rows = await supa('/agendamento_cliente_perfis?select=user_id,nome,email,telefone&user_id=eq.' + encodeURIComponent(userId) + '&limit=1');
+    if (!authUser || authUser.id !== userId) return;
+    clientePerfil = rows && rows.length ? rows[0] : null;
+    nameField.value = clientePerfil ? clientePerfil.nome : String(metadata.full_name || metadata.name || '').trim();
+    phoneField.value = clientePerfil ? formatarTelefone(clientePerfil.telefone) : '';
+    setMessage(profileMessage, clientePerfil && nomeCompletoValido(clientePerfil.nome)
+      ? 'WhatsApp salvo para os próximos pedidos.'
+      : 'Informe nome e sobrenome e salve seu WhatsApp para solicitar horários.', false);
+    await carregarPedidos();
+    if (!authUser || authUser.id !== userId) return;
+    await verificarPermissaoAdmin();
+    loading.hidden = true;
+    main.hidden = false;
+    document.getElementById('sairConta').hidden = false;
+  }
+
+  async function verificarPermissaoAdmin(){
+    adminLink.hidden = true;
+    try{
+      const permitido = await supa('/rpc/agendamento_is_admin', {
+        method:'POST',
+        body:'{}',
+      });
+      if (authUser) adminLink.hidden = permitido !== true;
+    }catch(error){
+      console.error('Falha ao verificar acesso administrativo:', error);
+    }
+  }
+
+  document.getElementById('formPerfil').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!authUser) return;
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+    const payload = {
+      user_id: authUser.id,
+      nome: nameField.value.trim(),
+      email: authUser.email || '',
+      telefone: obterDigitosTelefone(phoneField.value),
+    };
+    if (!nomeCompletoValido(payload.nome)){
+      setMessage(profileMessage, 'Informe seu nome completo, com pelo menos nome e sobrenome.', true);
+      nameField.focus();
+      return;
+    }
+    if (payload.telefone.length !== 10 && payload.telefone.length !== 11){
+      setMessage(profileMessage, 'Informe um WhatsApp com DDD e número completo.', true);
+      phoneField.focus();
+      return;
+    }
+    button.disabled = true;
+    try{
+      const rows = await supa('/agendamento_cliente_perfis?on_conflict=user_id', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify(payload),
+      });
+      clientePerfil = rows && rows.length ? rows[0] : payload;
+      phoneField.value = formatarTelefone(clientePerfil.telefone);
+      setMessage(profileMessage, 'Dados salvos. Seu WhatsApp será reutilizado nos próximos pedidos.', false);
+    }catch(error){
+      console.error('Falha ao salvar o perfil do cliente:', error);
+      setMessage(profileMessage, 'Não foi possível salvar. Tente novamente.', true);
+    }finally{
+      button.disabled = false;
+    }
+  });
+
+  phoneField.addEventListener('input', () => {
+    const formatted = formatarTelefone(phoneField.value);
+    phoneField.value = formatted;
+    phoneField.setCustomValidity('');
+  });
+
+  document.getElementById('sairConta').addEventListener('click', async () => {
+    if (!authClient) return;
+    const button = document.getElementById('sairConta');
+    button.disabled = true;
+    try{
+      const { error } = await authClient.auth.signOut();
+      if (error) throw error;
+      window.location.replace('login.html');
+    }catch(error){
+      console.error('Falha ao encerrar a sessão:', error);
+      button.disabled = false;
+    }
+  });
+
+  async function inicializarConta(){
+    try{
+      const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+      authClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true,
+        },
+      });
+      const { data, error } = await authClient.auth.getSession();
+      if (error) throw error;
+      authSession = data.session;
+      authUser = authSession ? authSession.user : null;
+      if (!authUser){
+        window.location.replace('login.html');
+        return;
+      }
+      await carregarConta();
+    }catch(error){
+      console.error('Falha ao carregar a área do cliente:', error);
+      loading.hidden = true;
+      errorPanel.hidden = false;
+    }
+  }
+
+  inicializarConta();
+})();
+</script>
+</body>
+</html>

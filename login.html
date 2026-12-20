@@ -17,7 +17,7 @@
     <div class="login-art-copy">
       <p class="eyebrow">ÁREA DO CLIENTE</p>
       <h1>Seu próximo momento<br><em>começa por aqui.</em></h1>
-      <p>Entre para reservar seu horário e acompanhar seus pedidos com tranquilidade.</p>
+      <p>Entre para reservar, acompanhar seus pedidos e, se sua conta for administrativa, acessar o painel.</p>
     </div>
     <p class="login-art-foot">Cuidado pensado nos detalhes.</p>
     <span class="login-flower" aria-hidden="true">✿</span>
@@ -41,11 +41,12 @@
     </div>
   </section>
 </main>
+<script src="branding.js"></script>
 <script>
 (function(){
   const SUPABASE_URL = 'https://zfsyercnjiaieofypazx.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmc3llcmNuamlhaWVvZnlwYXp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODY5MTQsImV4cCI6MjExMzM2MjkxNH0.WhXOxau_rOygAJ_OGNf3iixGzY2dbIbYG-DoT86gwFU';
-  const CONTA_URL = new URL('index.html#conta', window.location.href).href;
+  const CONTA_URL = new URL('minha-conta.html', window.location.href).href;
   const form = document.getElementById('formAcesso');
   const emailInput = document.getElementById('emailConta');
   const passwordInput = document.getElementById('senhaConta');
