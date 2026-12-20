@@ -93,6 +93,20 @@
   .admin-sidebar .eyebrow{margin:0 10px 12px}
   .admin-nav-link{display:block;padding:10px;border-radius:7px;color:var(--ink);font-size:13px;text-decoration:none}
   .admin-nav-link:hover,.admin-nav-link:focus-visible,.admin-nav-link[aria-current="page"]{background:#f4e6d7;color:var(--wine);outline:none}
+  .admin-calendar{display:grid;grid-template-columns:minmax(280px,.75fr) minmax(220px,1fr);gap:16px;margin-bottom:18px}
+  .admin-calendar-card{border:1px solid #eadfd7;border-radius:10px;padding:16px;background:var(--paper)}
+  .admin-calendar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .admin-calendar-header strong{font:600 16px "Playfair Display",Georgia,serif;color:var(--wine)}
+  .admin-calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .admin-calendar-grid button{min-height:38px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--ink);font-size:12px;cursor:pointer}
+  .admin-calendar-grid button:disabled{color:#bfb4af;cursor:default}
+  .admin-calendar-grid button.has-bookings{border-color:#d7b887;background:#f7eddf;font-weight:700}
+  .admin-calendar-grid button.selected{background:var(--wine);color:white}
+  .admin-calendar-grid .weekday{min-height:auto;padding:4px 0;color:var(--muted);font-size:10px;font-weight:700;text-align:center}
+  .admin-calendar-daylist{border:1px solid #eadfd7;border-radius:10px;padding:16px;background:var(--paper)}
+  .admin-calendar-daylist h3{margin:0 0 10px;font:600 16px "Playfair Display",Georgia,serif;color:var(--wine)}
+  .admin-calendar-daylist button{display:block;width:100%;margin:6px 0;text-align:left;border:1px solid #eadfd7;border-radius:8px;background:transparent;padding:8px 10px;color:var(--ink);cursor:pointer}
+  @media(max-width:760px){.admin-calendar{grid-template-columns:1fr}}
   .admin-content{min-width:0;max-width:1500px;margin-left:250px}
   .admin-page-section[hidden],.admin-page-bookings[hidden]{display:none}
   #identidade,#servicos,#administradores,#agendamentos{scroll-margin-top:24px}
@@ -132,7 +146,7 @@
     <p class="eyebrow">Acesso restrito</p>
     <h1>Verificando acesso</h1>
     <p id="msgLogin">Entre pela tela única da sua conta para acessar o painel.</p>
-    <a id="linkLoginAdmin" href="login.html" class="button">Entrar na minha conta</a>
+    <a id="linkLoginAdmin" href="login.html?next=admin&amp;page=agendamentos" class="button">Entrar na minha conta</a>
   </section>
 
   <!-- Admin -->
@@ -288,6 +302,20 @@
     </section>
 
     <section class="card admin-page-section" id="agendamentos" aria-label="Agendamentos">
+      <div class="admin-calendar">
+        <div class="admin-calendar-card">
+          <div class="admin-calendar-header">
+            <button type="button" id="adminCalendarPrevious" class="button light small" aria-label="Mês anterior">‹</button>
+            <strong id="adminCalendarMonth" aria-live="polite"></strong>
+            <button type="button" id="adminCalendarNext" class="button light small" aria-label="Próximo mês">›</button>
+          </div>
+          <div id="adminCalendarGrid" class="admin-calendar-grid" role="grid" aria-label="Dias com agendamentos"></div>
+        </div>
+        <div class="admin-calendar-daylist">
+          <h3 id="adminCalendarDayTitle">Dias com agendamentos</h3>
+          <div id="adminCalendarDayList">Carregando calendário…</div>
+        </div>
+      </div>
       <div class="toolbar">
         <label>Período</label>
         <select id="filtroPeriodo"><option value="todos">Todos</option><option value="hoje">Hoje</option><option value="proximos">Próximos 7 dias</option><option value="personalizado">Personalizado</option></select>
@@ -517,12 +545,16 @@
 
   let agendamentos = [];
   let agendamentosVisiveis = [];
+  let adminCalendarDate = new Date();
+  adminCalendarDate.setDate(1);
+  let adminCalendarSelected = '';
 
   async function carregar(){
     const rows = await api('/rest/v1/agendamento_agendamentos?select=*,servico_id&order=data.asc,horario_inicio.asc');
     if (!rows) return;
     agendamentos = rows;
     renderizar();
+    renderAdminCalendar();
   }
 
   async function carregarPainel(){
@@ -1094,6 +1126,114 @@
   btnCancelarEdicao.addEventListener('click', limparFormServico);
 
   function agoraISO(){ const d=new Date(); d.setHours(0,0,0,0); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+  function isoDaData(y, m, d){
+    return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  }
+
+  function selecionarDiaCalendario(iso){
+    adminCalendarSelected = iso;
+    filtroPeriodo.value = 'personalizado';
+    filtroDataIni.disabled = false;
+    filtroDataFim.disabled = false;
+    filtroDataIni.value = iso;
+    filtroDataFim.value = iso;
+    renderizar();
+    renderAdminCalendar();
+  }
+
+  function renderAdminCalendar(){
+    const grid = document.getElementById('adminCalendarGrid');
+    const monthLabel = document.getElementById('adminCalendarMonth');
+    const dayList = document.getElementById('adminCalendarDayList');
+    const dayTitle = document.getElementById('adminCalendarDayTitle');
+    if (!grid || !monthLabel || !dayList || !dayTitle) return;
+
+    const y = adminCalendarDate.getFullYear();
+    const m = adminCalendarDate.getMonth();
+    const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    monthLabel.textContent = meses[m] + ' de ' + y;
+    grid.innerHTML = '';
+    ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(nome=>{
+      const label = document.createElement('span');
+      label.className = 'weekday';
+      label.textContent = nome;
+      grid.appendChild(label);
+    });
+
+    const counts = {};
+    agendamentos.forEach(a=>{
+      if (a.status !== 'cancelado'){
+        counts[a.data] = (counts[a.data] || 0) + 1;
+      }
+    });
+
+    const firstWeekDay = (new Date(y,m,1).getDay()+6)%7;
+    for (let i=0;i<firstWeekDay;i++){
+      const blank = document.createElement('span');
+      grid.appendChild(blank);
+    }
+    const days = new Date(y,m+1,0).getDate();
+    for (let d=1;d<=days;d++){
+      const iso = isoDaData(y,m,d);
+      const count = counts[iso] || 0;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = String(d);
+      button.setAttribute('aria-label', d+' de '+meses[m]+', '+count+' agendamento'+(count===1?'':'s'));
+      if (count){ button.classList.add('has-bookings'); button.title = count+' agendamento'+(count===1?'':'s'); }
+      if (adminCalendarSelected === iso) button.classList.add('selected');
+      button.addEventListener('click',()=>selecionarDiaCalendario(iso));
+      grid.appendChild(button);
+    }
+
+    dayList.innerHTML = '';
+    if (adminCalendarSelected){
+      const selectedRows = agendamentos.filter(a=>a.data===adminCalendarSelected && a.status!=='cancelado');
+      const d = new Date(adminCalendarSelected+'T12:00:00');
+      dayTitle.textContent = d.getDate()+' de '+meses[d.getMonth()]+' de '+d.getFullYear();
+      if (!selectedRows.length){
+        dayList.textContent = 'Nenhum agendamento ativo neste dia.';
+        return;
+      }
+      selectedRows.slice().sort((a,b)=>String(a.horario_inicio||'').localeCompare(String(b.horario_inicio||''))).forEach(a=>{
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.textContent = (a.horario_inicio||'--:--')+' · '+(a.cliente_nome||'Cliente')+' · '+(a.servico_nome||'Serviço');
+        item.addEventListener('click',()=>{
+          document.getElementById('corpoTabela').scrollIntoView({ behavior:'smooth', block:'start' });
+        });
+        dayList.appendChild(item);
+      });
+      return;
+    }
+
+    dayTitle.textContent = 'Dias com agendamentos';
+    const monthDates = Object.keys(counts).filter(iso=>iso.startsWith(y+'-'+String(m+1).padStart(2,'0')+'-')).sort();
+    if (!monthDates.length){
+      dayList.textContent = 'Nenhum agendamento ativo neste mês.';
+      return;
+    }
+    monthDates.forEach(iso=>{
+      const d = Number(iso.slice(-2));
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.textContent = d+' '+meses[m]+' · '+counts[iso]+' agendamento'+(counts[iso]===1?'':'s');
+      item.addEventListener('click',()=>selecionarDiaCalendario(iso));
+      dayList.appendChild(item);
+    });
+  }
+
+  document.getElementById('adminCalendarPrevious').addEventListener('click',()=>{
+    adminCalendarDate.setMonth(adminCalendarDate.getMonth()-1);
+    adminCalendarSelected = '';
+    renderAdminCalendar();
+  });
+  document.getElementById('adminCalendarNext').addEventListener('click',()=>{
+    adminCalendarDate.setMonth(adminCalendarDate.getMonth()+1);
+    adminCalendarSelected = '';
+    renderAdminCalendar();
+  });
 
   function renderizar(){
     const hoje = agoraISO();

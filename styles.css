@@ -4,6 +4,15 @@
 .suporte p{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto 24px}
 @media(max-width:760px){.suporte{padding:70px 24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mobile-menu-button{display:none;border:1px solid var(--wine);background:transparent;color:var(--wine);border-radius:8px;width:40px;height:40px;font-size:20px;cursor:pointer}
+@media(max-width:760px){
+  .top{position:relative}
+  .top nav{display:none;width:100%;padding:10px 0 4px;justify-content:flex-start}
+  .top nav.mobile-menu-open{display:grid;grid-template-columns:1fr 1fr}
+  .top nav.mobile-menu-open>a{display:block!important;max-width:none}
+  .top nav.mobile-menu-open>.nav-cta{grid-column:1/-1;text-align:center}
+  .mobile-menu-button{display:block}
+}
 
 /* Calendário de agendamento */
 .calendar{padding:100px clamp(22px,11vw,170px);background:var(--paper)}

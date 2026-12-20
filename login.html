@@ -62,6 +62,10 @@
   let authClient = null;
   let creatingAccount = false;
   const recoveryRequested = new URLSearchParams(window.location.search).get('redefinir') === '1';
+  const nextRequested = new URLSearchParams(window.location.search).get('next') === 'admin';
+  const destinationUrl = nextRequested
+    ? new URL('admin.html?page=agendamentos', window.location.href).href
+    : CONTA_URL;
   let updatingPassword = false;
 
   function setMessage(text, isError){
@@ -141,13 +145,13 @@
         const { error } = await authClient.auth.updateUser({ password });
         if (error) throw error;
         window.history.replaceState({}, '', new URL('login.html', window.location.href).href);
-        window.location.replace(CONTA_URL);
+        window.location.replace(nextRequested ? new URL('admin.html?page=agendamentos', window.location.href).href : CONTA_URL);
         return;
       }else if (creatingAccount){
         const { data, error } = await authClient.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: CONTA_URL },
+          options: { emailRedirectTo: destinationUrl },
         });
         if (error) throw error;
         if (!data.session){
@@ -161,7 +165,7 @@
         if (!data.session) throw new Error('A autenticação não retornou uma sessão.');
       }
       form.reset();
-      window.location.replace(CONTA_URL);
+      window.location.replace(destinationUrl);
     }catch(error){
       console.error(creatingAccount ? 'Falha ao criar a conta:' : 'Falha ao entrar na conta:', error);
       setMessage(creatingAccount
@@ -197,7 +201,7 @@
         setRecoveryMode();
         submitButton.disabled = false;
       }else if (data.session){
-        window.location.replace(CONTA_URL);
+        window.location.replace(nextRequested ? new URL('admin.html?page=agendamentos', window.location.href).href : CONTA_URL);
         return;
       }else if (recoveryRequested){
         setMessage('O link de recuperação é inválido ou expirou. Solicite um novo link.', true);
