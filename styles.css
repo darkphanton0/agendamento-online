@@ -1,0 +1,57 @@
+﻿:root{--cream:#fbf6ef;--paper:#fffdf9;--blush:#efd9d4;--wine:#542b39;--wine2:#713b4b;--gold:#b78b51;--ink:#382b2c;--muted:#776b68}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.65 "DM Sans",Arial,sans-serif}.top{height:82px;padding:0 clamp(22px,7vw,110px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eadfd7;background:#fbf6efdd}.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--wine);font-size:11px;letter-spacing:.17em}.brand b{font-weight:600}.seal{display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:36px;height:36px;font:italic 22px Georgia;margin-right:5px;color:var(--gold)}nav{display:flex;align-items:center;gap:32px}nav a{font-size:13px;color:var(--ink);text-decoration:none}.nav-cta{border:1px solid var(--wine);padding:10px 17px;color:var(--wine)}.hero{min-height:600px;padding:64px clamp(22px,11vw,170px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}.eyebrow{color:var(--gold);letter-spacing:.2em;font-size:10px;font-weight:600}.hero h1,h2{font:500 clamp(38px,5vw,65px)/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.035em;color:var(--wine);margin:18px 0}.hero h1 em,h2 em{color:var(--gold);font-weight:500}.lead{max-width:420px;color:var(--muted);font-size:15px}.button{display:inline-flex;gap:28px;align-items:center;margin-top:20px;padding:14px 21px;background:var(--wine);color:white;text-decoration:none;font-size:13px}.button:hover{background:var(--wine2)}.note{font-size:11px;color:var(--muted);margin-top:24px}.hero-art{height:440px;position:relative;display:grid;place-items:center}.arch{height:390px;width:min(100%,360px);border-radius:180px 180px 8px 8px;background:linear-gradient(145deg,#ead1cc,#f4e7dc 56%,#dfc1b5);position:relative;overflow:hidden}.sun{position:absolute;width:220px;height:220px;border-radius:50%;background:#e9cda9;top:70px;left:70px}.flower{position:absolute;color:#f9f0e4;text-shadow:0 3px 8px #9f6f5d66}.f1{font-size:120px;top:98px;left:95px}.f2{font-size:80px;right:38px;top:170px;color:#ad6b68}.vase{position:absolute;bottom:-20px;left:115px;width:130px;height:165px;border-radius:30px 30px 55px 55px;background:linear-gradient(90deg,#a9665d,#d49682,#ad6d62)}.art-caption{position:absolute;right:-18px;bottom:45px;writing-mode:vertical-rl;font-size:9px;letter-spacing:.2em;color:var(--wine)}.services{padding:100px clamp(22px,11vw,170px);background:var(--paper)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}.section-head h2,.gallery h2,.booking h2{font-size:clamp(34px,4vw,49px)}.section-head>p{max-width:240px;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:28px;border:1px solid #e9dfd8;min-height:250px;background:#fff}.card.blush{background:#f6e9e5}.icon{color:var(--gold);font-size:23px}.card h3{font:500 22px "Playfair Display",Georgia,serif;color:var(--wine);margin:22px 0 8px}.card p,.gallery p{color:var(--muted);font-size:13px}.card-bottom{display:flex;justify-content:space-between;border-top:1px solid #e5d6d0;margin-top:24px;padding-top:12px;color:var(--gold);font-size:11px}.card-bottom a{color:var(--wine);text-decoration:none}.gallery{padding:100px clamp(22px,11vw,170px);display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.gallery>div:first-child>p:last-child{max-width:410px}.gallery-art{height:360px;background:radial-gradient(ellipse at 55% 40%,#e8c8bd 0 20%,transparent 21%),linear-gradient(140deg,#d9b9a7,#f0dfd1 60%,#c69c87);display:flex;align-items:end;justify-content:center;padding:24px;position:relative}.gallery-art span{font-size:170px;color:#fff5e8;opacity:.85;position:absolute;top:45px}.gallery-art small{letter-spacing:.2em;color:var(--wine);font-size:9px}.booking{text-align:center;padding:90px 22px;background:var(--wine);color:#f8eee5}.booking .eyebrow{color:#d6b986}.booking h2{color:#fff8ef}.booking h2 em{color:#e2c99e}.booking>p:not(.eyebrow){color:#e2d4d0;font-size:13px}.light{background:#f4e6d7;color:var(--wine)}.light:hover{background:white}footer{display:flex;align-items:center;justify-content:space-between;padding:27px clamp(22px,7vw,110px);font-size:11px;color:var(--muted)}@media(max-width:760px){.top{height:auto;min-height:72px;padding:14px 20px;flex-wrap:wrap;gap:12px}nav{gap:14px;flex-wrap:wrap;justify-content:flex-end}nav a:not(.nav-cta){display:none}.nav-cta{padding:8px 11px}.hero{grid-template-columns:1fr;padding:60px 24px 35px;gap:10px}.hero-art{height:350px}.arch{height:320px;width:285px}.sun{left:34px}.f1{left:58px}.vase{left:78px}.art-caption{right:2px}.services,.gallery{padding:70px 24px}.section-head{display:block}.section-head>p{margin-top:0}.cards{grid-template-columns:1fr}.card{min-height:220px}.gallery{grid-template-columns:1fr;gap:25px}.gallery-art{height:290px}.booking{padding:70px 22px}footer{flex-wrap:wrap;gap:12px}footer>span{display:none}}.suporte{padding:100px clamp(22px,11vw,170px);background:var(--paper);text-align:center}
+.suporte h2{font:500 clamp(34px,4vw,49px)/1.12 "Playfair Display",Georgia,serif;color:var(--wine);margin:18px 0}
+.suporte p{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto 24px}
+@media(max-width:760px){.suporte{padding:70px 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Calendário de agendamento */
+.calendar{padding:100px clamp(22px,11vw,170px);background:var(--paper)}
+.calendar .section-head{display:block;text-align:center;margin-bottom:40px}
+.calendar .section-head h2{color:var(--wine)}
+.calendar .eyebrow{color:var(--gold)}
+.picker{display:inline-flex;align-items:center;gap:12px;margin-bottom:24px}
+.picker label{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:600;text-transform:uppercase}
+.picker select{font:500 14px "DM Sans",Arial,sans-serif;color:var(--ink);background:var(--paper);border:1px solid #eadfd7;border-radius:8px;padding:8px 12px;cursor:pointer}
+.picker select:focus{border-color:var(--gold);outline:3px solid rgba(183,139,81,.35)}
+.nav-mes{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.nav-mes button{background:var(--wine);color:#fff;border:none;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:16px;line-height:1}
+.nav-mes button:focus-visible{outline:3px solid rgba(183,139,81,.35);outline-offset:2px}
+.nav-mes span{font:600 15px "DM Sans",Arial,sans-serif;color:var(--ink)}
+.calendario{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:26px;text-align:center}
+.calendario .cabecalho-row{display:contents}
+.calendario .cabecalho{font-size:11px;letter-spacing:.15em;color:var(--muted);font-weight:600;text-transform:uppercase;padding:8px 0}
+.calendario button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid transparent;background:transparent;color:var(--ink);font:500 14px "DM Sans",Arial,sans-serif;cursor:pointer;border-radius:8px}
+.calendario button:focus-visible{outline:3px solid rgba(183,139,81,.35);outline-offset:2px}
+.calendario button[aria-disabled="true"]{color:#c9bdb8;cursor:not-allowed;opacity:.55}
+.calendario button.selecionado{background:var(--wine);color:#fff;border-color:var(--wine)}
+.calendario button.hoje .numero{font-weight:700;color:var(--gold)}
+.calendario .numero{font-size:15px}
+.horarios-wrap{margin-top:8px}
+.rotulo-horarios{font-size:13px;color:var(--muted);margin:0 0 10px}
+.rotulo-horarios span{color:var(--wine);font-weight:600}
+.grade-horarios{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:640px;margin:0 auto}
+.grade-horarios button{border:1px solid #eadfd7;background:var(--paper);color:var(--ink);padding:10px 6px;border-radius:8px;font:500 13px "DM Sans",Arial,sans-serif;cursor:pointer}
+.grade-horarios button:focus-visible{outline:3px solid rgba(183,139,81,.35);outline-offset:2px}
+.grade-horarios button:not([aria-disabled]):hover{background:#f4e6d7;border-color:var(--gold)}
+.grade-horarios button[aria-disabled="true"]{color:#c9bdb8;cursor:not-allowed;opacity:.55;border-color:#e9dfd8}
+.grade-horarios button[aria-pressed="true"]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.resumo{margin-top:26px;text-align:center}
+.campos-confirmacao{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0}
+.campos-confirmacao input{font:500 14px "DM Sans",Arial,sans-serif;padding:10px 12px;border:1px solid #eadfd7;border-radius:8px;background:var(--paper);color:var(--ink)}
+.campos-confirmacao input:focus{border-color:var(--gold);outline:3px solid rgba(183,139,81,.35)}
+.erro,.sucesso{font-size:13px;margin:10px 0}
+.erro{color:#a33}
+.sucesso{color:#2f6b3a}
+.resumo p{font-size:15px;color:var(--ink);margin:0 0 14px}
+.resumo p strong{color:var(--wine)}
+.resumo-alt{font-size:13px;color:var(--muted);margin-top:10px}
+.resumo-alt a{color:var(--wine);text-decoration:underline}
+@media(max-width:760px){
+  .calendar{padding:70px 24px}
+  .picker{flex-direction:column;align-items:stretch}
+  .picker label{text-align:left}
+  .nav-mes{flex-wrap:wrap;row-gap:8px}
+  .calendario{grid-template-columns:repeat(7,1fr);gap:4px}
+  .calendario button{padding:8px 2px;font-size:13px}
+  .grade-horarios{grid-template-columns:repeat(3,1fr)}
+}

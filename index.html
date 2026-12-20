@@ -1,0 +1,282 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Agende seu momento de cuidado e beleza."><title>Ateliê Aurora | Agendamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><nav><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#contato">Contato</a><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
+<main><section class="hero" id="inicio"><div class="hero-copy"><p class="eyebrow">SEU TEMPO, SEU RITUAL</p><h1>Um momento só<br>seu merece <em>ser especial.</em></h1><p class="lead">Cuidado pensado nos detalhes, em um espaço acolhedor feito para você desacelerar e se sentir bem.</p><a class="button" href="#horarios">Escolher horário no site <span>↗</span></a><div class="note">✦ Atendimento com hora marcada</div></div><div class="hero-art" role="img" aria-label="Composição floral em tons rosados"><div class="arch"><div class="sun"></div><div class="flower f1">✿</div><div class="flower f2">✽</div><div class="vase"></div></div><span class="art-caption">BELEZA EM CADA DETALHE</span></div></section>
+<section class="services" id="servicos"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU CUIDADO</p><h2>Serviços pensados <em>para você</em></h2></div><p>Um atendimento gentil, personalizado e sem pressa.</p></div><div class="cards"><article class="card"><span class="icon">✧</span><h3>Design de sobrancelhas</h3><p>Realce natural com desenho personalizado para o seu rosto.</p><div class="card-bottom"><span>45 min</span><a href="#horarios" aria-label="Agendar design de sobrancelhas">Escolher horário ↗</a></div></article><article class="card blush"><span class="icon">✿</span><h3>Cuidados faciais</h3><p>Uma pausa revigorante para devolver viço e luminosidade.</p><div class="card-bottom"><span>60 min</span><a href="#horarios" aria-label="Agendar cuidados faciais">Escolher horário ↗</a></div></article><article class="card"><span class="icon">⌁</span><h3>Ritual de relaxamento</h3><p>Toques delicados e aromas suaves para renovar as energias.</p><div class="card-bottom"><span>50 min</span><a href="#horarios" aria-label="Agendar ritual de relaxamento">Escolher horário ↗</a></div></article></div></section>
+<section class="gallery" id="sobre"><div><p class="eyebrow">UM ESPAÇO PARA RESPIRAR</p><h2>Leveza que você<br><em>sente ao chegar.</em></h2><p>Luz natural, detalhes delicados e uma equipe que cuida de você com carinho. Seu próximo intervalo favorito começa aqui.</p></div><div class="gallery-art" aria-label="Galeria do espaço" role="img"><span>✿</span><small>calma · cuidado · presença</small></div></section>
+
+<section class="calendar" id="horarios"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU HORÁRIO</p><h2>Dias e horários disponíveis</h2></div></div><div class="calendar-body"><div class="picker"><label for="servico">Serviço</label><select id="servico" name="servico"></select></div><div class="nav-mes"><button type="button" id="btnMesAnt" aria-label="Mês anterior">‹</button><span id="mesAtual"></span><button type="button" id="btnMesProx" aria-label="Próximo mês">›</button></div><div class="calendario" id="calendario"></div><div class="horarios-wrap"><p class="rotulo-horarios" id="rotuloHorarios">Horários para <span id="diaTexto"></span></p><div class="grade-horarios" id="gradeHorarios"></div></div><div class="resumo" id="resumo" hidden><p id="resumoTexto"></p><div class="campos-confirmacao"><input type="text" id="nomeCliente" placeholder="Seu nome"><input type="tel" id="telCliente" placeholder="WhatsApp"></div><button type="button" id="btnConfirmar" class="button">Confirmar agendamento</button><p id="msgErro" class="erro"></p><p id="msgSucesso" class="sucesso"></p></div></div></section>
+
+<section class="booking" id="agendar"><p class="eyebrow">VAMOS RESERVAR?</p><h2>Seu próximo momento<br>começa com um <em>olá.</em></h2><p>Escolha seu horário diretamente no calendário do site.</p><a class="button light" href="#horarios">Escolher horário no site ↗</a></section>
+
+<section class="suporte"><p class="eyebrow">PRECISA DE AJUDA?</p><h2>Fale com a gente</h2><p>Tem alguma dúvida sobre os serviços, valores ou o espaço? Mande uma mensagem no WhatsApp.</p><a class="button light" href="https://wa.me/?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Aurora!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Tirar dúvida no WhatsApp ↗</a></section>
+
+</main>
+<footer id="contato"><a class="brand" href="#inicio"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><span>Um carinho no seu dia.</span><small>© 2026 Ateliê Aurora</small></footer>
+<script>
+(function(){
+  // Config pública do Supabase (apenas URL + chave anon/publishable, nunca service_role).
+  const SUPABASE_URL = 'https://zfsyercnjiaieofypazx.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmc3llcmNuamlhaWVvZnlwYXp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODY5MTQsImV4cCI6MjExMzM2MjkxNH0.WhXOxau_rOygAJ_OGNf3iixGzY2dbIbYG-DoT86gwFU';
+  const REST = SUPABASE_URL + '/rest/v1';
+
+  function supaHeaders(){ return { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }; }
+  async function supa(path, opts){
+    const res = await fetch(REST + path, { headers: supaHeaders(), ...opts });
+    if (!res.ok) throw new Error('Supabase ' + res.status + ' ' + await res.text().catch(()=>''));
+    const texto = await res.text().catch(()=>'');
+    if (!texto) return null;
+    try { return JSON.parse(texto); } catch { return null; }
+  }
+
+  // Serviços (carrega do Supabase; fallback para valores fixos se falhar).
+  const SERVICOS_FIXOS = [
+    { id: 'design-sobrancelhas', nome: 'Design de sobrancelhas', duracao: '45 min', duracao_min: 45 },
+    { id: 'cuidados-faciais', nome: 'Cuidados faciais', duracao: '60 min', duracao_min: 60 },
+    { id: 'ritual-relaxamento', nome: 'Ritual de relaxamento', duracao: '50 min', duracao_min: 50 },
+  ];
+  let SERVICOS = SERVICOS_FIXOS.slice();
+
+  // Regras de disponibilidade do calendário (ajustar conforme necessário).
+  // - naoAtendeDomingo: não abre aos domingos
+  // - sabadoAte14h: aos sábados atende somente até as 14h
+  const REGRAS = {
+    horaAbre: 9,
+    horaFecha: 18,
+    intervaloMinutos: 60,
+    naoAtendeDomingo: true,
+    sabadoAte14h: true,
+  };
+
+  // Horários ocupados vindos do Supabase (data ISO => Set de 'HH:MM').
+  const ocupadosMap = new Map();
+
+  const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+  let ano = new Date().getFullYear();
+  let mes = new Date().getMonth();
+  let diaSelISO = null;
+  let horaSel = null;
+
+  const elSelect = document.getElementById('servico');
+  const elMes = document.getElementById('mesAtual');
+  const elGrid = document.getElementById('calendario');
+  const elGrade = document.getElementById('gradeHorarios');
+  const elDiaTexto = document.getElementById('diaTexto');
+  const elResumo = document.getElementById('resumo');
+  const elResumoTexto = document.getElementById('resumoTexto');
+  const elBtnWa = document.getElementById('btnWhatsApp');
+  const elBtnConfirmar = document.getElementById('btnConfirmar');
+  const elNome = document.getElementById('nomeCliente');
+  const elTel = document.getElementById('telCliente');
+  const elMsgErro = document.getElementById('msgErro');
+  const elMsgSucesso = document.getElementById('msgSucesso');
+
+  function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function hojeISO(){ const d=new Date(); d.setHours(0,0,0,0); return iso(d); }
+
+  async function carregarServicos(){
+    try{
+      const rows = await supa('/agendamento_servicos?select=id,nome,duracao_min&ativo=eq.true&order=nome.asc');
+      if (rows && rows.length){
+        SERVICOS = rows.map(r=>({ id: r.id, nome: r.nome, duracao: r.duracao_min+' min', duracao_min: r.duracao_min }));
+        renderSelect();
+      }
+    }catch(e){
+      console.warn('Falha ao carregar serviços do Supabase, usando fallback:', e);
+    }
+  }
+
+  async function carregarOcupados(){
+    try{
+      const rows = await supa('/agendamento_horarios_ocupados?select=data,horario_inicio');
+      ocupadosMap.clear();
+      for (const r of rows){
+        const d = String(r.data);
+        const h = String(r.horario_inicio).slice(0,5);
+        if (!ocupadosMap.has(d)) ocupadosMap.set(d, new Set());
+        ocupadosMap.get(d).add(h);
+      }
+    }catch(e){
+      console.warn('Falha ao carregar horários ocupados do Supabase:', e);
+    }
+  }
+
+  function renderSelect(){
+    elSelect.innerHTML = '';
+    SERVICOS.forEach(s=>{
+      const o = document.createElement('option');
+      o.value = s.id;
+      o.textContent = s.nome + ' · ' + s.duracao;
+      elSelect.appendChild(o);
+    });
+  }
+
+  function ocupado(isoDia, hora){
+    const set = ocupadosMap.get(isoDia);
+    if (set && set.has(hora)) return true;
+    return false;
+  }
+
+  function disponivel(isoDia){
+    if (isoDia < hojeISO()) return false;
+    const d = new Date(isoDia+'T12:00:00');
+    if (REGRAS.naoAtendeDomingo && d.getDay()===0) return false;
+    return true;
+  }
+
+  function horaDisponivel(isoDia, hora){
+    if (!disponivel(isoDia)) return false;
+    const d = new Date(isoDia+'T12:00:00');
+    if (REGRAS.sabadoAte14h && d.getDay()===6 && parseInt(hora,10)>=14) return false;
+    return !ocupado(isoDia, hora);
+  }
+
+  function selecionarServico(){
+    horaSel = null;
+    elGrade.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    elResumo.hidden = true;
+    limparMensagens();
+  }
+
+  function selecionarDia(diaISO){
+    if (!disponivel(diaISO)) return;
+    diaSelISO = diaISO;
+    horaSel = null;
+    elResumo.hidden = true;
+    elGrid.querySelectorAll('button[data-dia]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.dia===diaISO?'true':'false'));
+    renderHorarios();
+    limparMensagens();
+  }
+
+  function selecionarHora(hora){
+    horaSel = hora;
+    elGrade.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===hora?'true':'false'));
+    const servico = SERVICOS.find(s=>s.id===elSelect.value)||SERVICOS[0];
+    const texto = servico.nome+' · '+formatarDia(diaSelISO)+' · '+hora;
+    elResumoTexto.textContent = texto;
+    elResumo.hidden = false;
+    elNome.value=''; elTel.value='';
+    limparMensagens();
+  }
+
+  function formatarDia(iso, extenso){
+    const d = new Date(iso+'T12:00:00');
+    if (extenso) return d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();
+    return d.getDate()+'/'+String(d.getMonth()+1).padStart(2,'0');
+  }
+
+  function limparMensagens(){ elMsgErro.hidden=true; elMsgSucesso.hidden=true; elMsgErro.textContent=''; elMsgSucesso.textContent=''; }
+  function showErro(m){ elMsgErro.textContent=m; elMsgErro.hidden=false; elMsgSucesso.hidden=true; }
+  function showSucesso(m){ elMsgSucesso.textContent=m; elMsgSucesso.hidden=false; elMsgErro.hidden=true; }
+
+  async function confirmarAgendamento(){
+    if (!diaSelISO || !horaSel){ showErro('Escolha um dia e um horário.'); return; }
+    const nome = elNome.value.trim();
+    const telefone = elTel.value.trim();
+    if (!nome || !telefone){ showErro('Preencha seu nome e WhatsApp.'); return; }
+    const servico = SERVICOS.find(s=>s.id===elSelect.value)||SERVICOS[0];
+    elBtnConfirmar.disabled = true;
+    elBtnConfirmar.textContent = 'Gravando…';
+    try{
+      const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      const servicoIdValido = uuidRegex.test(servico.id) ? servico.id : null;
+      await supa('/agendamento_agendamentos', {
+        method: 'POST',
+        body: JSON.stringify({
+          servico_id: servicoIdValido,
+          servico_nome: servico.nome,
+          cliente_nome: nome,
+          cliente_telefone: telefone,
+          data: diaSelISO,
+          horario_inicio: horaSel,
+          duracao_min: servico.duracao_min,
+          status: 'confirmado',
+        }),
+      });
+      showSucesso('Agendado com sucesso! Aparece na grade como ocupado.');
+      elResumo.hidden = true;
+      await carregarOcupados();
+      renderHorarios();
+    }catch(e){
+      const msg = String(e);
+      if (msg.includes('duplicate') || msg.includes('unique') || msg.includes('slot_ativo') || String(e).includes('409')){
+        showErro('Este horário já foi reservado por outra pessoa. Escolha outro dia/horário.');
+      } else {
+        showErro('Erro ao gravar: ' + msg);
+      }
+    } finally {
+      elBtnConfirmar.disabled = false;
+      elBtnConfirmar.textContent = 'Confirmar agendamento';
+    }
+  }
+
+  function renderMes(){
+    elMes.textContent = MESES[mes]+' '+ano;
+    const primeiro = new Date(ano, mes, 1);
+    const inicio = ((primeiro.getDay()+6)%7);
+    const ultimoDia = new Date(ano, mes+1, 0).getDate();
+    let html = '<div class="cabecalho-row">';
+    ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(d=>html+='<div class="cabecalho">'+d+'</div>');
+    html += '</div>';
+    let dia = 1 - inicio;
+    for (let i=0;i<42;i++){
+      const d = new Date(ano, mes, dia);
+      const dISO = iso(d);
+      const noMes = d.getMonth()===mes;
+      const disp = noMes && disponivel(dISO);
+      const selecionado = dISO===diaSelISO;
+      const ehHoje = dISO===hojeISO();
+      let aria = '';
+      if (!noMes) aria='aria-hidden="true" disabled';
+      else aria='aria-label="'+d.getDate()+' de '+MESES[mes]+' de '+d.getFullYear()+(disp?' disponível':' indisponível')+'" aria-pressed="'+(selecionado?'true':'false')+'"';
+      html += '<button type="button" role="gridcell" '+aria+' data-dia="'+dISO+'" '+(disp?'':'aria-disabled="true" disabled')+' class="'+(selecionado?'selecionado':'')+(ehHoje?' hoje':'')+'"><span class="numero">'+(noMes?d.getDate():'')+'</span></button>';
+      dia++;
+    }
+    elGrid.innerHTML = html;
+    elGrid.querySelectorAll('button[data-dia]').forEach(b=>{
+      if (b.hasAttribute('disabled')) return;
+      b.addEventListener('click',()=>selecionarDia(b.dataset.dia));
+    });
+    renderHorarios();
+  }
+
+  function renderHorarios(){
+    elGrade.innerHTML = '';
+    elDiaTexto.textContent = diaSelISO ? formatarDia(diaSelISO) : '';
+    if (!diaSelISO) return;
+    const d = new Date(diaSelISO+'T12:00:00');
+    let h = REGRAS.horaAbre;
+    const fim = (d.getDay()===6 && REGRAS.sabadoAte14h) ? 14 : REGRAS.horaFecha;
+    while (h < fim){
+      const hora = String(h).padStart(2,'0')+':00';
+      const disp = horaDisponivel(diaSelISO, hora);
+      const btn = document.createElement('button');
+      btn.type='button';
+      btn.textContent = hora;
+      btn.setAttribute('aria-pressed','false');
+      if (!disp){ btn.setAttribute('aria-disabled','true'); btn.disabled=true; }
+      else btn.addEventListener('click',()=>selecionarHora(hora));
+      elGrade.appendChild(btn);
+      h++;
+    }
+  }
+
+  document.getElementById('btnMesAnt').addEventListener('click',()=>{ mes--; if (mes<0){ mes=11; ano--; } renderMes(); });
+  document.getElementById('btnMesProx').addEventListener('click',()=>{ mes++; if (mes>11){ mes=0; ano++; } renderMes(); });
+  elSelect.addEventListener('change',selecionarServico);
+  elBtnConfirmar.addEventListener('click',confirmarAgendamento);
+
+  carregarServicos();
+  carregarOcupados();
+  renderMes();
+})();
+</script>
+</body>
+</html>

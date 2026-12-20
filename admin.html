@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Painel administrativo - Ateliê Aurora"><title>Admin | Ateliê Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#fbf6ef;--paper:#fffdf9;--blush:#efd9d4;--wine:#542b39;--wine2:#713b4b;--gold:#b78b51;--ink:#382b2c;--muted:#776b68}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.65 "DM Sans",Arial,sans-serif}
+  .top{height:82px;padding:0 clamp(22px,7vw,110px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eadfd7;background:#fbf6efdd}
+  .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--wine);font-size:11px;letter-spacing:.17em}
+  .brand b{font-weight:600}.seal{display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:36px;height:36px;font:italic 22px Georgia;margin-right:5px;color:var(--gold)}
+  nav{display:flex;align-items:center;gap:24px}nav a{font-size:13px;color:var(--ink);text-decoration:none}
+  .button{display:inline-flex;gap:8px;align-items:center;padding:12px 20px;background:var(--wine);color:white;text-decoration:none;font-size:13px;border:none;border-radius:8px;cursor:pointer;font:500 13px "DM Sans",Arial,sans-serif}
+  .button:hover{background:var(--wine2)}
+  .button.light{background:#f4e6d7;color:var(--wine)}
+  .button.light:hover{background:#eadfd7}
+  .button.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+  .button.secondary:hover{background:var(--blush)}
+  .button.danger{background:#a33;color:white}
+  .button.danger:hover{background:#8a2b2b}
+  .button:focus-visible{outline:3px solid rgba(183,139,81,.35);outline-offset:2px}
+  .button.small{padding:6px 10px;font-size:12px}
+  .container{max-width:1100px;margin:0 auto;padding:40px 22px}
+  .eyebrow{color:var(--gold);letter-spacing:.2em;font-size:10px;font-weight:600;text-transform:uppercase}
+  h1,h2{font:600 clamp(28px,4vw,40px)/1.2 "Playfair Display",Georgia,serif;color:var(--wine);margin:0 0 10px}
+  h2{font-size:clamp(24px,3vw,34px)}
+  .card{background:var(--paper);border:1px solid #e9dfd8;border-radius:10px;padding:22px;margin:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .form-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+  input,select{font:500 14px "DM Sans",Arial,sans-serif;padding:10px 12px;border:1px solid #eadfd7;border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+  input:focus,select:focus{border-color:var(--gold);outline:3px solid rgba(183,139,81,.35)}
+  label{font-size:12px;letter-spacing:.15em;color:var(--gold);font-weight:600;text-transform:uppercase;display:block;margin-bottom:4px}
+  .login-box{max-width:400px;margin:60px auto}
+  .login-box .card{padding:28px}
+  .login-box h1{text-align:center;margin-bottom:8px}
+  .login-box p{text-align:center;color:var(--muted);font-size:13px;margin-bottom:24px}
+  .msg{margin-top:12px;font-size:13px;padding:10px;border-radius:6px}
+  .msg.erro{background:#fdecec;color:#a33;border:1px solid #f4c2c2}
+  .msg.sucesso{background:#eef5ec;color:#2f6b3a;border:1px solid #c3e0c9}
+  .hidden{display:none}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+  .toolbar select,.toolbar input{width:auto;max-width:220px}
+  .stats{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 22px}
+  .stat{background:var(--paper);border:1px solid #e9dfd8;border-radius:10px;padding:16px 20px;min-width:150px}
+  .stat .valor{font:700 22px "Playfair Display",Georgia,serif;color:var(--wine)}
+  .stat .rotulo{font-size:11px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #e9dfd8;font-size:13px}
+  th{background:var(--paper);color:var(--muted);font:600 12px "DM Sans",Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;position:sticky;top:0;z-index:1}
+  tr:hover{background:#faf6f1}
+  .status-badge{display:inline-block;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .status-confirmado{background:#eef5ec;color:#2f6b3a}
+  .status-pendente{background:#fdf3e7;color:#b78b51}
+  .status-concluido{background:#e9ecef;color:#542b39}
+  .status-cancelado{background:#fdecec;color:#a33}
+  .acoes{display:flex;gap:6px}
+  .ativo{font-weight:600;color:var(--wine)}
+  .vazio{text-align:center;padding:40px;color:var(--muted)}
+  @media(max-width:760px){.top{padding:14px 20px}nav a{font-size:12px} .container{padding:20px 16px} .stats{flex-direction:column} table{font-size:12px} th,td{padding:8px 6px} .acoes{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><nav><a href="index.html" style="color:var(--gold)">Voltar ao site</a><button id="btnSair" class="button light small hidden">Sair</button></nav></header>
+
+<div class="container">
+  <!-- Login -->
+  <section id="telaLogin" class="card login-box">
+    <p class="eyebrow">Acesso restrito</p>
+    <h1>Painel admin</h1>
+    <p>Entre com o usuário e a senha para gerenciar agendamentos.</p>
+    <div class="form-grid">
+      <label for="adminEmail">Usuário</label><input type="text" id="adminEmail" placeholder="admin" autocomplete="username">
+      <label for="adminSenha">Senha</label><input type="password" id="adminSenha" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button id="btnEntrar" class="button">Entrar</button>
+    <p id="msgLogin" class="msg erro hidden"></p>
+  </section>
+
+  <!-- Admin -->
+  <section id="telaAdmin" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+      <div>
+        <p class="eyebrow">Agendamentos</p>
+        <h1>Gerenciar reservas</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button id="btnRecarregar" class="button light small">Atualizar</button>
+        <button id="btnExportar" class="button secondary small">CSV</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="card">
+      <div class="toolbar">
+        <label>Período</label>
+        <select id="filtroPeriodo"><option value="todos">Todos</option><option value="hoje">Hoje</option><option value="proximos">Próximos 7 dias</option><option value="personalizado">Personalizado</option></select>
+        <input type="date" id="filtroDataIni" placeholder="De">
+        <input type="date" id="filtroDataFim" placeholder="Até">
+        <label>Status</label>
+        <select id="filtroStatus"><option value="todos">Todos</option><option value="confirmado">Confirmado</option><option value="pendente">Pendente</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option></select>
+        <label>Buscar (nome/telefone)</label>
+        <input id="filtroBusca" placeholder="Nome ou WhatsApp">
+      </div>
+      <table id="tabela">
+        <thead><tr><th>Cliente</th><th>WhatsApp</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Duração</th><th>Status</th><th>Observações</th><th>Ações</th></tr></thead>
+        <tbody id="corpoTabela"></tbody>
+      </table>
+      <p id="msgVazia" class="vazio hidden">Nenhum agendamento encontrado.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const SUPABASE_URL = 'https://zfsyercnjiaieofypazx.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmc3llcmNuamlhaWVvZnlwYXp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODY5MTQsImV4cCI6MjExMzM2MjkxNH0.WhXOxau_rOygAJ_OGNf3iixGzY2dbIbYG-DoT86gwFU';
+
+  let token = sessionStorage.getItem('sb_token') || null;
+
+  function headers(extra){
+    const bearer = (extra && extra.token) || token || SUPABASE_ANON_KEY;
+    return { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + bearer };
+  }
+
+  async function api(path, opts){
+    opts = opts || {};
+    const req = Object.assign({}, opts, { headers: Object.assign({}, headers(opts), opts.headers || {}) });
+    delete req.token;
+    const res = await fetch(SUPABASE_URL + path, req);
+    if (res.status === 401 || res.status === 403){
+      token = null; sessionStorage.removeItem('sb_token');
+      mostrarLogin('Sessão expirada. Faça login novamente.');
+      return null;
+    }
+    if (!res.ok) throw new Error('Supabase ' + res.status + ' ' + await res.text().catch(()=>''));
+    const ct = res.headers.get('content-type')||'';
+    if (ct.includes('application/json')) return res.json();
+    return res.text();
+  }
+
+  const elLogin = document.getElementById('telaLogin');
+  const elAdmin = document.getElementById('telaAdmin');
+  const elMsgLogin = document.getElementById('msgLogin');
+
+  function mostrarLogin(m){
+    elLogin.classList.remove('hidden');
+    elAdmin.classList.add('hidden');
+    if (m){ elMsgLogin.textContent = m; elMsgLogin.classList.remove('hidden'); }
+  }
+
+  async function verificarSessao(){
+    if (!token){ mostrarLogin(); return; }
+    try{
+      const user = await api('/auth/v1/user');
+      if (user && user.email){
+        token = sessionStorage.getItem('sb_token');
+        elLogin.classList.add('hidden');
+        elAdmin.classList.remove('hidden');
+        document.getElementById('btnSair').classList.remove('hidden');
+        carregar();
+      } else {
+        mostrarLogin();
+      }
+    }catch(e){
+      mostrarLogin();
+    }
+  }
+
+  document.getElementById('btnEntrar').addEventListener('click', async ()=>{
+    const informado = document.getElementById('adminEmail').value.trim();
+    const senha = document.getElementById('adminSenha').value;
+    const email = informado.includes('@') ? informado : (informado.toLowerCase() + '@atelieaurora.com');
+    if (!informado || !senha){ elMsgLogin.textContent='Preencha usuário e senha.'; elMsgLogin.classList.remove('hidden'); return; }
+    try{
+      const data = await api('/auth/v1/token?grant_type=password', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ email, password: senha }),
+      });
+      if (data && data.access_token){
+        token = data.access_token;
+        sessionStorage.setItem('sb_token', token);
+        elMsgLogin.classList.add('hidden');
+        elLogin.classList.add('hidden');
+        elAdmin.classList.remove('hidden');
+        document.getElementById('btnSair').classList.remove('hidden');
+        carregar();
+      } else {
+        elMsgLogin.textContent='Credenciais inválidas.'; elMsgLogin.classList.remove('hidden');
+      }
+    }catch(e){
+      elMsgLogin.textContent='Erro ao entrar: ' + (e.message||'verifique os dados'); elMsgLogin.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('btnSair').addEventListener('click', async ()=>{
+    try{ await api('/auth/v1/logout', { method:'POST' }); }catch(e){}
+    token = null; sessionStorage.removeItem('sb_token');
+    document.getElementById('btnSair').classList.add('hidden');
+    document.getElementById('adminEmail').value=''; document.getElementById('adminSenha').value='';
+    mostrarLogin();
+  });
+
+  document.getElementById('btnRecarregar').addEventListener('click', carregar);
+
+  // Filtros
+  const filtroPeriodo = document.getElementById('filtroPeriodo');
+  const filtroDataIni = document.getElementById('filtroDataIni');
+  const filtroDataFim = document.getElementById('filtroDataFim');
+  const filtroStatus = document.getElementById('filtroStatus');
+  const filtroBusca = document.getElementById('filtroBusca');
+
+  filtroPeriodo.addEventListener('change',()=>{
+    const personalizado = document.getElementById('filtroDataIni').parentElement;
+    const mostrar = filtroPeriodo.value === 'personalizado';
+    filtroDataIni.disabled = !mostrar; filtroDataFim.disabled = !mostrar;
+    carregar();
+  });
+  [filtroDataIni, filtroDataFim, filtroStatus, filtroBusca].forEach(el=>el.addEventListener('input',carregar));
+
+  let agendamentos = [];
+
+  async function carregar(){
+    const rows = await api('/rest/v1/agendamento_agendamentos?select=*,servico_id&order=data.asc,horario_inicio.asc');
+    if (!rows) return;
+    agendamentos = rows;
+    renderizar();
+  }
+
+  function agoraISO(){ const d=new Date(); d.setHours(0,0,0,0); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+  function renderizar(){
+    const hoje = agoraISO();
+    const fim7 = new Date(); fim7.setDate(fim7.getDate()+7);
+    const fim7ISO = fim7.getFullYear()+'-'+String(fim7.getMonth()+1).padStart(2,'0')+'-'+String(fim7.getDate()).padStart(2,'0');
+
+    let lista = agendamentos.slice();
+
+    // filtro periodo
+    if (filtroPeriodo.value === 'hoje') lista = lista.filter(a=>a.data===hoje);
+    else if (filtroPeriodo.value === 'proximos') lista = lista.filter(a=>a.data>=hoje && a.data<=fim7ISO);
+    else if (filtroPeriodo.value === 'personalizado'){
+      const ini = filtroDataIni.value, fim = filtroDataFim.value;
+      if (ini) lista = lista.filter(a=>a.data>=ini);
+      if (fim) lista = lista.filter(a=>a.data<=fim);
+    }
+    // filtro status
+    if (filtroStatus.value !== 'todos') lista = lista.filter(a=>a.status===filtroStatus.value);
+    // busca
+    const q = filtroBusca.value.trim().toLowerCase();
+    if (q) lista = lista.filter(a=>(a.cliente_nome||'').toLowerCase().includes(q) || (a.cliente_telefone||'').includes(q));
+
+    // ordenar
+    lista.sort((a,b)=>{
+      if (a.data !== b.data) return a.data < b.data ? -1 : 1;
+      return (a.horario_inicio||'') < (b.horario_inicio||'') ? -1 : 1;
+    });
+
+    // stats simples
+    const total = agendamentos.length;
+    const totalHoje = agendamentos.filter(a=>a.data===hoje).length;
+    const proximos = agendamentos.filter(a=>a.data>=hoje && a.data<=fim7ISO).length;
+    const cancelados = agendamentos.filter(a=>a.status==='cancelado').length;
+
+    document.getElementById('stats').innerHTML = `
+      <div class="stat"><div class="valor">${total}</div><div class="rotulo">Total</div></div>
+      <div class="stat"><div class="valor">${totalHoje}</div><div class="rotulo">Hoje</div></div>
+      <div class="stat"><div class="valor">${proximos}</div><div class="rotulo">Próximos 7 dias</div></div>
+      <div class="stat"><div class="valor">${cancelados}</div><div class="rotulo">Cancelados</div></div>
+    `;
+
+    const corpo = document.getElementById('corpoTabela');
+    const msgVazia = document.getElementById('msgVazia');
+    corpo.innerHTML = '';
+    if (!lista.length){ msgVazia.classList.remove('hidden'); } else { msgVazia.classList.add('hidden'); }
+
+    const statusOpcoes = ['confirmado','pendente','concluido','cancelado'];
+    const statusLabel = { confirmado:'Confirmado', pendente:'Pendente', concluido:'Concluído', cancelado:'Cancelado' };
+
+    lista.forEach(a=>{
+      const tr = document.createElement('tr');
+      const servicoNome = a.servico_nome || a.servico_id || 'Serviço';
+      const statusClass = 'status-'+(a.status||'confirmado');
+      const sel = document.createElement('select');
+      sel.className='button small';
+      statusOpcoes.forEach(s=>{
+        const o = document.createElement('option'); o.value=s; o.textContent=statusLabel[s]; if (s===a.status) o.selected=true; sel.appendChild(o);
+      });
+      sel.addEventListener('change',()=>atualizarStatus(a.id, sel.value));
+      const btnExcluir = document.createElement('button');
+      btnExcluir.className='button danger small'; btnExcluir.textContent='Excluir';
+      btnExcluir.style.display='none'; // sem apagar historico por padrao
+      btnExcluir.addEventListener('click',()=>excluir(a.id));
+      const obs = a.observacoes || '—';
+      tr.innerHTML = `
+        <td>${escapeHtml(a.cliente_nome||'—')}</td>
+        <td>${escapeHtml(a.cliente_telefone||'—')}</td>
+        <td>${escapeHtml(servicoNome)}</td>
+        <td>${formatarData(a.data)}</td>
+        <td>${a.horario_inicio||'—'}</td>
+        <td>${a.duracao_min||'—'} min</td>
+        <td><span class="status-badge ${statusClass}">${statusLabel[a.status]||a.status}</span></td>
+        <td>${escapeHtml(obs)}</td>
+        <td class="acoes"></td>
+      `;
+      const acoes = tr.querySelector('.acoes');
+      acoes.appendChild(sel);
+      acoes.appendChild(btnExcluir);
+      corpo.appendChild(tr);
+    });
+  }
+
+  async function atualizarStatus(id, novo){
+    try{
+      await api('/rest/v1/agendamento_agendamentos?id=eq.'+encodeURIComponent(id), {
+        method:'PATCH', headers:{'Content-Type':'application/json','Prefer':'return=minimal'},
+        body: JSON.stringify({ status: novo }),
+      });
+      carregar();
+    }catch(e){ alert('Não foi possível atualizar o status: ' + (e.message||'')); }
+  }
+
+  async function excluir(id){
+    if (!confirm('Tem certeza que deseja excluir este agendamento? Esta ação não pode ser desfeita.')) return;
+    try{
+      await api('/rest/v1/agendamento_agendamentos?id=eq.'+encodeURIComponent(id), { method:'DELETE', headers:{'Prefer':'return=minimal'} });
+      carregar();
+    }catch(e){ alert('Não foi possível excluir: ' + (e.message||'')); }
+  }
+
+  function formatarData(iso){
+    if (!iso) return '—';
+    const d = new Date(iso+'T12:00:00');
+    const MES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+    return d.getDate()+' de '+MES[d.getMonth()]+' de '+d.getFullYear();
+  }
+
+  function escapeHtml(t){ if (t==null) return '—'; return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  document.getElementById('btnExportar').addEventListener('click',()=>{
+    const linhas = ['Cliente,WhatsApp,Serviço,Data,Horário,Duração,Status,Observações'];
+    agendamentos.forEach(a=>{
+      linhas.push([a.cliente_nome,a.cliente_telefone,a.servico_nome,a.data,a.horario_inicio,a.duracao_min,a.status,a.observacoes].map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(','));
+    });
+    const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download='agendamentos-atelie-aurora.csv'; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  verificarSessao();
+})();
+</script>
+</body>
+</html>
