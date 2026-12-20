@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Entre ou crie sua conta no Ateliê Aurora.">
+<title>Entrar | Ateliê Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+<main class="login-shell">
+  <section class="login-art-panel" aria-label="Ateliê Aurora">
+    <a class="login-brand" href="index.html"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a>
+    <div class="login-art-copy">
+      <p class="eyebrow">ÁREA DO CLIENTE</p>
+      <h1>Seu próximo momento<br><em>começa por aqui.</em></h1>
+      <p>Entre para reservar seu horário e acompanhar seus pedidos com tranquilidade.</p>
+    </div>
+    <p class="login-art-foot">Cuidado pensado nos detalhes.</p>
+    <span class="login-flower" aria-hidden="true">✿</span>
+  </section>
+  <section class="login-form-panel">
+    <a class="login-back" href="index.html">← Voltar ao site</a>
+    <div class="login-form-wrap">
+      <p class="eyebrow">ÁREA DO CLIENTE</p>
+      <h2 id="tituloAcesso">Que bom ter você de volta.</h2>
+      <p id="descricaoAcesso" class="login-description">Entre com seu e-mail e senha para acessar sua conta.</p>
+      <form id="formAcesso" class="login-form">
+        <label for="emailConta">E-mail</label>
+        <input id="emailConta" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        <label for="senhaConta">Senha</label>
+        <input id="senhaConta" type="password" minlength="8" autocomplete="current-password" placeholder="Sua senha" required>
+        <button id="enviarAcesso" type="submit" class="button login-submit" disabled>Entrar</button>
+        <p id="msgAcesso" class="account-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="login-switch"><span id="textoAlternar">Ainda não tem uma conta?</span> <button id="alternarModo" type="button" disabled>Criar conta</button></p>
+      <p class="login-persist"><span aria-hidden="true">✓</span> Você permanece conectado neste navegador até escolher “Sair”.</p>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const SUPABASE_URL = 'https://zfsyercnjiaieofypazx.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmc3llcmNuamlhaWVvZnlwYXp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODY5MTQsImV4cCI6MjExMzM2MjkxNH0.WhXOxau_rOygAJ_OGNf3iixGzY2dbIbYG-DoT86gwFU';
+  const CONTA_URL = new URL('index.html#conta', window.location.href).href;
+  const form = document.getElementById('formAcesso');
+  const emailInput = document.getElementById('emailConta');
+  const passwordInput = document.getElementById('senhaConta');
+  const submitButton = document.getElementById('enviarAcesso');
+  const toggleButton = document.getElementById('alternarModo');
+  const modeText = document.getElementById('textoAlternar');
+  const title = document.getElementById('tituloAcesso');
+  const description = document.getElementById('descricaoAcesso');
+  const message = document.getElementById('msgAcesso');
+  let authClient = null;
+  let creatingAccount = false;
+
+  function setMessage(text, isError){
+    message.textContent = text || '';
+    message.classList.toggle('error', Boolean(isError));
+  }
+
+  function setMode(create){
+    creatingAccount = create;
+    title.textContent = create ? 'Crie sua conta.' : 'Que bom ter você de volta.';
+    description.textContent = create
+      ? 'Cadastre seu e-mail e uma senha para começar.'
+      : 'Entre com seu e-mail e senha para acessar sua conta.';
+    submitButton.textContent = create ? 'Criar conta' : 'Entrar';
+    modeText.textContent = create ? 'Já tem uma conta?' : 'Ainda não tem uma conta?';
+    toggleButton.textContent = create ? 'Entrar' : 'Criar conta';
+    passwordInput.autocomplete = create ? 'new-password' : 'current-password';
+    setMessage('', false);
+  }
+
+  toggleButton.addEventListener('click', () => setMode(!creatingAccount));
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!authClient || !form.reportValidity()) return;
+
+    submitButton.disabled = true;
+    toggleButton.disabled = true;
+    setMessage(creatingAccount ? 'Criando sua conta…' : 'Entrando…', false);
+    try{
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+      if (creatingAccount){
+        const { data, error } = await authClient.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: CONTA_URL },
+        });
+        if (error) throw error;
+        if (!data.session){
+          passwordInput.value = '';
+          setMessage('Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre.', false);
+          return;
+        }
+      }else{
+        const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        if (!data.session) throw new Error('A autenticação não retornou uma sessão.');
+      }
+      form.reset();
+      window.location.replace(CONTA_URL);
+    }catch(error){
+      console.error(creatingAccount ? 'Falha ao criar a conta:' : 'Falha ao entrar na conta:', error);
+      setMessage(creatingAccount
+        ? 'Não foi possível criar a conta. Confira o e-mail e use uma senha com pelo menos 8 caracteres.'
+        : 'Não foi possível entrar. Confira o e-mail e a senha.', true);
+    }finally{
+      submitButton.disabled = false;
+      toggleButton.disabled = false;
+    }
+  });
+
+  async function inicializarAcesso(){
+    try{
+      const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
+      authClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true,
+        },
+      });
+      const { data, error } = await authClient.auth.getSession();
+      if (error) throw error;
+      if (data.session){
+        window.location.replace(CONTA_URL);
+        return;
+      }
+      submitButton.disabled = false;
+      toggleButton.disabled = false;
+    }catch(error){
+      console.error('Falha ao iniciar o acesso:', error);
+      setMessage('O acesso está indisponível agora. Tente novamente em alguns instantes.', true);
+    }
+  }
+
+  inicializarAcesso();
+})();
+</script>
+</body>
+</html>

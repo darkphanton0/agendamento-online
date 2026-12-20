@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><nav><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#contato">Contato</a><a class="nav-cta nav-account" href="#conta">Entrar / Meus agendamentos</a><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
+<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><nav><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#contato">Contato</a><a class="nav-cta nav-account" href="login.html">Entrar / Minha conta</a><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
 <main><section class="hero" id="inicio"><div class="hero-copy"><p class="eyebrow">SEU TEMPO, SEU RITUAL</p><h1>Um momento só<br>seu merece <em>ser especial.</em></h1><p class="lead">Cuidado pensado nos detalhes, em um espaço acolhedor feito para você desacelerar e se sentir bem.</p><a class="button" href="#horarios">Escolher horário no site <span>↗</span></a><div class="note">✦ Atendimento com hora marcada</div></div><div class="hero-art" role="img" aria-label="Composição floral em tons rosados"><div class="arch"><div class="sun"></div><div class="flower f1">✿</div><div class="flower f2">✽</div><div class="vase"></div></div><span class="art-caption">BELEZA EM CADA DETALHE</span></div></section>
 <section class="services" id="servicos"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU CUIDADO</p><h2>Serviços pensados <em>para você</em></h2></div><p>Um atendimento gentil, personalizado e sem pressa.</p></div><div class="cards"><article class="card"><span class="icon">✧</span><h3>Design de sobrancelhas</h3><p>Realce natural com desenho personalizado para o seu rosto.</p><div class="card-bottom"><span>45 min</span><a href="#horarios" aria-label="Agendar design de sobrancelhas">Escolher horário ↗</a></div></article><article class="card blush"><span class="icon">✿</span><h3>Cuidados faciais</h3><p>Uma pausa revigorante para devolver viço e luminosidade.</p><div class="card-bottom"><span>60 min</span><a href="#horarios" aria-label="Agendar cuidados faciais">Escolher horário ↗</a></div></article><article class="card"><span class="icon">⌁</span><h3>Ritual de relaxamento</h3><p>Toques delicados e aromas suaves para renovar as energias.</p><div class="card-bottom"><span>50 min</span><a href="#horarios" aria-label="Agendar ritual de relaxamento">Escolher horário ↗</a></div></article></div></section>
 <section class="gallery" id="sobre"><div><p class="eyebrow">UM ESPAÇO PARA RESPIRAR</p><h2>Leveza que você<br><em>sente ao chegar.</em></h2><p>Luz natural, detalhes delicados e uma equipe que cuida de você com carinho. Seu próximo intervalo favorito começa aqui.</p></div><div class="gallery-art" aria-label="Galeria do espaço" role="img"><span>✿</span><small>calma · cuidado · presença</small></div></section>
@@ -15,7 +15,7 @@
 
 <section class="booking" id="agendar"><p class="eyebrow">VAMOS RESERVAR?</p><h2>Seu próximo momento<br>começa com um <em>olá.</em></h2><p>Escolha seu horário diretamente no calendário do site.</p><a class="button light" href="#horarios">Escolher horário no site ↗</a></section>
 
-<section class="customer-account" id="conta"><p class="eyebrow">ÁREA DO CLIENTE</p><h2>Entre para continuar</h2><div id="contaPublica" class="account-card"><p>Entre ou crie sua conta no site para solicitar horários e acompanhar seus agendamentos.</p><form id="formAcesso" class="account-form"><label for="emailConta">E-mail</label><input id="emailConta" type="email" autocomplete="email" required><label for="senhaConta">Senha</label><input id="senhaConta" type="password" minlength="8" autocomplete="current-password" required><button id="entrarConta" type="submit" class="button">Entrar</button><button id="criarConta" type="button" class="button light">Criar conta</button><p id="msgConta" class="account-message" role="status"></p></form></div><div id="contaPrivada" class="account-card" hidden><div class="account-header"><p id="identidadeConta"></p><button type="button" id="sairConta" class="button light">Sair</button></div><form id="formPerfil" class="account-form"><h3>Seus dados para os próximos pedidos</h3><label for="perfilNome">Nome</label><input id="perfilNome" autocomplete="name" required><label for="perfilEmail">E-mail da conta</label><input id="perfilEmail" type="email" autocomplete="email" readonly><label for="perfilTelefone">WhatsApp</label><input id="perfilTelefone" type="tel" autocomplete="tel" required><button type="submit" class="button">Salvar meus dados</button><p id="msgPerfil" class="account-message" role="status"></p></form><div class="account-bookings"><h3>Seus pedidos</h3><div id="listaMeusAgendamentos" aria-live="polite"></div></div><form id="formVincular" class="account-form"><h3>Vincular um pedido antigo</h3><p>Use o código de acompanhamento recebido naquele pedido. Nenhum pedido antigo é associado automaticamente.</p><label for="codigoVincular">Código de acompanhamento</label><input id="codigoVincular" autocomplete="off" required><button type="submit" class="button light">Vincular pedido</button><p id="msgVincular" class="account-message" role="status"></p></form></div></section>
+<section class="customer-account" id="conta"><p class="eyebrow">ÁREA DO CLIENTE</p><h2 id="tituloConta">Acesse sua conta</h2><div id="contaPublica" class="account-card"><p>Entre ou crie sua conta para solicitar horários e acompanhar seus agendamentos.</p><a class="button" href="login.html">Entrar ou criar conta</a><p id="msgConta" class="account-message" role="status"></p></div><div id="contaPrivada" class="account-card" hidden><div class="account-header"><p id="identidadeConta"></p><button type="button" id="sairConta" class="button light">Sair</button></div><form id="formPerfil" class="account-form"><h3>Seus dados para os próximos pedidos</h3><label for="perfilNome">Nome</label><input id="perfilNome" autocomplete="name" required><label for="perfilEmail">E-mail da conta</label><input id="perfilEmail" type="email" autocomplete="email" readonly><label for="perfilTelefone">WhatsApp</label><input id="perfilTelefone" type="tel" autocomplete="tel" required><button type="submit" class="button">Salvar meus dados</button><p id="msgPerfil" class="account-message" role="status"></p></form><div class="account-bookings"><h3>Seus pedidos</h3><div id="listaMeusAgendamentos" aria-live="polite"></div></div><form id="formVincular" class="account-form"><h3>Vincular um pedido antigo</h3><p>Use o código de acompanhamento recebido naquele pedido. Nenhum pedido antigo é associado automaticamente.</p><label for="codigoVincular">Código de acompanhamento</label><input id="codigoVincular" autocomplete="off" required><button type="submit" class="button light">Vincular pedido</button><p id="msgVincular" class="account-message" role="status"></p></form></div></section>
 
 <section class="suporte"><p class="eyebrow">PRECISA DE AJUDA?</p><h2>Fale com a gente</h2><p>Tem alguma dúvida sobre os serviços, valores ou o espaço? Mande uma mensagem no WhatsApp.</p><a class="button light" href="https://wa.me/?text=Ol%C3%A1%2C%20Ateli%C3%AA%20Aurora!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Tirar dúvida no WhatsApp ↗</a></section>
 
@@ -96,9 +96,7 @@
   const contaPublica = document.getElementById('contaPublica');
   const contaPrivada = document.getElementById('contaPrivada');
   const msgConta = document.getElementById('msgConta');
-  const formAcesso = document.getElementById('formAcesso');
-  const emailConta = document.getElementById('emailConta');
-  const senhaConta = document.getElementById('senhaConta');
+  const tituloConta = document.getElementById('tituloConta');
   const identidadeConta = document.getElementById('identidadeConta');
   const perfilNome = document.getElementById('perfilNome');
   const perfilEmail = document.getElementById('perfilEmail');
@@ -120,7 +118,7 @@
   function atualizarContatoReserva(){
     elCamposConfirmacao.hidden = true;
     if (!authUser){
-      elPerfilReserva.innerHTML = 'Para enviar uma solicitação, <a href="#conta">entre ou crie sua conta</a>.';
+      elPerfilReserva.innerHTML = 'Para enviar uma solicitação, <a href="login.html">entre ou crie sua conta</a>.';
       return;
     }
     if (!clientePerfil || !clientePerfil.telefone){
@@ -164,6 +162,7 @@
   async function carregarConta(){
     if (!authUser){
       clientePerfil = null;
+      tituloConta.textContent = 'Acesse sua conta';
       contaPublica.hidden = false;
       contaPrivada.hidden = true;
       msgConta.textContent = '';
@@ -171,6 +170,7 @@
       listaMeusAgendamentos.textContent = '';
       return;
     }
+    tituloConta.textContent = 'Seus agendamentos';
     contaPublica.hidden = true;
     contaPrivada.hidden = false;
     const userId = authUser.id;
@@ -212,7 +212,6 @@
       await carregarConta();
     }catch(error){
       console.error('Falha ao iniciar a área do cliente:', error);
-      formAcesso.querySelectorAll('button').forEach(button => { button.disabled = true; });
       setAccountMessage(msgConta, 'O acesso à conta está indisponível agora. O calendário continua disponível.', true);
     }
   }
@@ -425,53 +424,6 @@
       h++;
     }
   }
-
-  async function acessarConta(criar){
-    if (!authClient){
-      setAccountMessage(msgConta, 'A conta ainda está inicializando. Tente novamente em alguns segundos.', true);
-      return;
-    }
-    if (!formAcesso.reportValidity()) return;
-    const buttons = formAcesso.querySelectorAll('button');
-    buttons.forEach(button => { button.disabled = true; });
-    try{
-      const email = emailConta.value.trim().toLowerCase();
-      const password = senhaConta.value;
-      if (criar){
-        const { data, error } = await authClient.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: window.location.origin + window.location.pathname },
-        });
-        if (error) throw error;
-        if (data.session){
-          formAcesso.reset();
-          setAccountMessage(msgConta, 'Conta criada e acesso iniciado. Complete seu perfil para fazer pedidos.', false);
-        }else{
-          senhaConta.value = '';
-          setAccountMessage(msgConta, 'Confira seu e-mail para confirmar a conta. Se você já tem cadastro, use Entrar.', false);
-        }
-      }else{
-        const { error } = await authClient.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        formAcesso.reset();
-        setAccountMessage(msgConta, 'Acesso realizado.', false);
-      }
-    }catch(error){
-      console.error(criar ? 'Falha ao criar a conta:' : 'Falha ao entrar na conta:', error);
-      setAccountMessage(msgConta, criar
-        ? 'Não foi possível criar a conta. Confira o e-mail e use uma senha com pelo menos 8 caracteres.'
-        : 'Não foi possível entrar. Confira o e-mail e a senha.', true);
-    }finally{
-      buttons.forEach(button => { button.disabled = false; });
-    }
-  }
-
-  formAcesso.addEventListener('submit', event => {
-    event.preventDefault();
-    acessarConta(false);
-  });
-  document.getElementById('criarConta').addEventListener('click', () => acessarConta(true));
 
   document.getElementById('sairConta').addEventListener('click', async () => {
     if (!authClient) return;

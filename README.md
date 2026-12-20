@@ -23,6 +23,7 @@
 
 ## Front-end
 - `index.html` — página com calendário público e área de conta. Para enviar pedido, o cliente precisa criar conta ou entrar, preencher nome e WhatsApp uma vez, e depois acompanha todos os pedidos em “Meus agendamentos”. Usa apenas URL + chave publishable/anon no navegador (nunca service_role).
+- `login.html` — tela dedicada para entrar ou criar conta; o acesso permanece salvo no navegador até a pessoa sair.
 - `admin.html` — painel administrativo. Login via Supabase Auth (email/senha) no projeto separado Agendamento. Lista agendamentos com filtros, busca, ordenação e atualização de status. Exporta CSV.
 - Novos pedidos entram como `pendente`; o horário fica reservado até a equipe aprovar ou cancelar no painel admin.
 - Pedidos antigos podem ser vinculados à conta com o código de acompanhamento. Os novos pedidos são associados à conta conectada e acompanhados na área privada.

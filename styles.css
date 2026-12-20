@@ -94,3 +94,38 @@
 .account-booking code{overflow-wrap:anywhere;color:var(--wine)}
 .perfil-reserva{max-width:480px;margin:12px auto;color:var(--muted);font-size:13px}
 @media(max-width:560px){.customer-account{padding:64px 18px}.account-card{padding:18px}.account-header{align-items:flex-start;flex-direction:column}}
+
+.login-page{min-height:100vh;display:grid;place-items:center;padding:32px;background:radial-gradient(ellipse at 12% 18%,#f0ded5 0,transparent 34%),var(--cream)}
+.login-shell{width:min(1040px,100%);min-height:min(660px,calc(100vh - 64px));display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid #eadfd7;box-shadow:0 28px 80px #542b391a}
+.login-art-panel{position:relative;isolation:isolate;overflow:hidden;padding:40px clamp(28px,5vw,62px);display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#84535c,#542b39 72%);color:#fff8ef}
+.login-art-panel:before{content:"";position:absolute;z-index:-1;width:390px;height:490px;right:-65px;bottom:-150px;border:1px solid #f5e9dc55;border-radius:48% 48% 4px 4px;background:linear-gradient(160deg,#efd9d422,#efd9d405)}
+.login-art-panel:after{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:65px;bottom:72px;border:1px solid #f5e9dc55;border-radius:50%;box-shadow:0 0 0 28px #efd9d410,0 0 0 58px #efd9d40b}
+.login-brand{display:flex;align-items:center;gap:7px;color:#fff8ef;text-decoration:none;font-size:11px;letter-spacing:.17em}
+.login-brand .seal{color:#e2c99e}
+.login-art-copy{max-width:390px;margin:50px 0}
+.login-art-copy .eyebrow{color:#e2c99e}
+.login-art-copy h1{font:500 clamp(36px,4vw,54px)/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.03em;margin:16px 0 20px}
+.login-art-copy h1 em{color:#e2c99e;font-weight:500}
+.login-art-copy>p:last-child{max-width:340px;color:#f8eee5d9;font-size:14px}
+.login-art-foot{font-size:11px;letter-spacing:.08em;color:#f8eee5b8}
+.login-flower{position:absolute;right:90px;bottom:75px;color:#f8eee5d9;font-size:72px}
+.login-form-panel{padding:34px clamp(28px,5vw,62px);display:flex;flex-direction:column}
+.login-back{align-self:flex-end;color:var(--muted);font-size:12px;text-decoration:none}
+.login-back:hover,.login-switch button:hover{color:var(--wine2);text-decoration:underline}
+.login-form-wrap{width:100%;max-width:370px;margin:auto}
+.login-form-wrap>.eyebrow{margin-bottom:10px}
+.login-form-wrap h2{font:500 clamp(30px,3vw,40px)/1.14 "Playfair Display",Georgia,serif;letter-spacing:-.025em;color:var(--wine);margin:10px 0}
+.login-description{color:var(--muted);font-size:13px;margin:0 0 26px}
+.login-form{display:grid;gap:9px}
+.login-form label{margin-top:5px;font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:600;text-transform:uppercase}
+.login-form input{width:100%;padding:13px 14px;border:1px solid #eadfd7;border-radius:6px;background:#fff;color:var(--ink);font:500 14px "DM Sans",Arial,sans-serif}
+.login-form input:focus{border-color:var(--gold);outline:3px solid #b78b5133}
+.login-submit{width:100%;justify-content:center;margin-top:12px;border:0;border-radius:6px;cursor:pointer;font:600 13px "DM Sans",Arial,sans-serif}
+.login-submit:disabled,.login-switch button:disabled{opacity:.55;cursor:wait}
+.login-form .account-message{min-height:1.5em;margin:4px 0 0}
+.login-switch{margin:17px 0;text-align:center;color:var(--muted);font-size:12px}
+.login-switch button{border:0;padding:0;background:transparent;color:var(--wine);font:600 12px "DM Sans",Arial,sans-serif;cursor:pointer}
+.login-persist{display:flex;gap:9px;align-items:flex-start;margin:22px 0 0;padding:13px;border:1px solid #eee3da;border-radius:6px;color:var(--muted);font-size:11px;line-height:1.5}
+.login-persist span{color:#6e8b63;font-weight:700}
+@media(max-width:760px){.login-page{padding:18px}.login-shell{min-height:0;grid-template-columns:1fr}.login-art-panel{min-height:230px;padding:24px 28px}.login-art-copy{margin:24px 0 14px}.login-art-copy h1{font-size:34px;margin:10px 0}.login-art-copy>p:last-child{max-width:300px;margin-bottom:0}.login-art-foot{display:none}.login-flower{right:42px;bottom:35px;font-size:56px}.login-form-panel{min-height:430px;padding:24px 28px 32px}.login-form-wrap{margin:36px auto 10px}}
+@media(max-width:420px){.login-page{padding:0}.login-shell{border:0;min-height:100vh}.login-art-panel{min-height:210px}.login-form-panel{padding:20px 24px 30px}}
