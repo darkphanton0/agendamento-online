@@ -149,16 +149,37 @@
     if (m){ elMsgLogin.textContent = m; elMsgLogin.classList.remove('hidden'); }
   }
 
+  async function abrirPainelSeAdmin(){
+    try{
+      const permitido = await api('/rest/v1/rpc/agendamento_is_admin', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:'{}',
+      });
+      if (permitido !== true){
+        token = null;
+        sessionStorage.removeItem('sb_token');
+        mostrarLogin('Esta conta não tem acesso administrativo.');
+        return;
+      }
+      elLogin.classList.add('hidden');
+      elAdmin.classList.remove('hidden');
+      document.getElementById('btnSair').classList.remove('hidden');
+      carregar();
+    }catch(e){
+      token = null;
+      sessionStorage.removeItem('sb_token');
+      mostrarLogin('Não foi possível validar o acesso. Aplique a migração de autenticação e tente novamente.');
+    }
+  }
+
   async function verificarSessao(){
     if (!token){ mostrarLogin(); return; }
     try{
       const user = await api('/auth/v1/user');
       if (user && user.email){
         token = sessionStorage.getItem('sb_token');
-        elLogin.classList.add('hidden');
-        elAdmin.classList.remove('hidden');
-        document.getElementById('btnSair').classList.remove('hidden');
-        carregar();
+        await abrirPainelSeAdmin();
       } else {
         mostrarLogin();
       }
@@ -181,10 +202,7 @@
         token = data.access_token;
         sessionStorage.setItem('sb_token', token);
         elMsgLogin.classList.add('hidden');
-        elLogin.classList.add('hidden');
-        elAdmin.classList.remove('hidden');
-        document.getElementById('btnSair').classList.remove('hidden');
-        carregar();
+        await abrirPainelSeAdmin();
       } else {
         elMsgLogin.textContent='Credenciais inválidas.'; elMsgLogin.classList.remove('hidden');
       }
