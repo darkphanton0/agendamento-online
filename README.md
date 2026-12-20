@@ -41,7 +41,7 @@ values ('UUID-DO-USUARIO');
 Não conceda acesso administrativo a contas de clientes. Não há credenciais de teste neste repositório.
 
 ## Conta local e área do cliente
-O cliente cria uma conta com e-mail e senha no próprio site, usando Supabase Auth, e precisa estar autenticado para enviar uma reserva. O perfil `agendamento_cliente_perfis` fica relacionado por `user_id` ao `auth.uid()`. Após entrar, informa nome e WhatsApp uma vez; esses dados são reutilizados ao solicitar novos horários. Os pedidos continuam `pendente` até aprovação manual. Visitantes ainda podem ver o calendário, mas não conseguem enviar um pedido sem entrar.
+O cliente cria uma conta com e-mail e senha no próprio site, usando Supabase Auth, e precisa estar autenticado para enviar uma reserva. A sessão fica salva neste navegador e é renovada automaticamente; a pessoa continua conectada ao reabrir o site até escolher “Sair” ou limpar os dados do navegador. O perfil `agendamento_cliente_perfis` fica relacionado por `user_id` ao `auth.uid()`. Após entrar, informa nome e WhatsApp uma vez; esses dados são reutilizados ao solicitar novos horários. Os pedidos continuam `pendente` até aprovação manual. Visitantes ainda podem ver o calendário, mas não conseguem enviar um pedido sem entrar.
 
 Pedidos antigos não são vinculados por nome ou e-mail. O cliente pode associar pedidos antigos à própria conta informando o código de acompanhamento uma vez na área autenticada. O status dos pedidos é consultado depois de entrar, em “Meus agendamentos”.
 

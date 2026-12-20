@@ -190,7 +190,13 @@
   async function inicializarConta(){
     try{
       const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
-      authClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      authClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true,
+        },
+      });
       authClient.auth.onAuthStateChange((_event, session) => {
         authSession = session;
         authUser = session ? session.user : null;
