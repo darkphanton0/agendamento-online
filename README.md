@@ -9,11 +9,11 @@
 
 ## Tabelas criadas (schema public)
 - `agendamento_servicos` — id (uuid PK), nome (text), duracao_min (int), ativo (bool), created_at (timestamptz). Seed com 3 serviços ativos.
-- `agendamento_agendamentos` — id (uuid PK), servico_id (FK → agendamento_servicos), servico_nome (text snapshot), cliente_nome (text), cliente_telefone (text), data (date), horario_inicio (time), duracao_min (int), status (text, default 'confirmado'), observacoes (text), created_at (timestamptz).
+- `agendamento_agendamentos` — id (uuid PK), servico_id (FK → agendamento_servicos), servico_nome (text snapshot), cliente_nome (text), cliente_telefone (text), data (date), horario_inicio (time), duracao_min (int), status (text, default 'pendente'), observacoes (text), created_at (timestamptz).
 - `agendamento_horarios_ocupados` — view que expõe apenas `data`, `horario_inicio` e `servico_id` (sem dados pessoais do cliente).
 
 ## Índice de anti-duplicidade
-- `agendamento_agendamentos_slot_ativo_unico` — índice único em (servico_id, data, horario_inicio) onde status in ('confirmado', 'agendado'), impedindo dois agendamentos ativos no mesmo slot.
+- `agendamento_agendamentos_slot_ativo_unico` — índice único em (servico_id, data, horario_inicio) onde status in ('pendente', 'confirmado', 'agendado'), impedindo solicitações ou agendamentos ativos duplicados no mesmo slot.
 
 ## Segurança (RLS)
 - RLS habilitado em ambas as tabelas.
@@ -24,6 +24,7 @@
 ## Front-end
 - `index.html` — página única com calendário, seletor de serviço, grade de horários, resumo e confirmação. Integra ao Supabase via REST API usando apenas URL + chave publishable/anon (nunca service_role). Agendamento somente pelo site (sem WhatsApp de agendamento).
 - `admin.html` — painel administrativo. Login via Supabase Auth (email/senha) no projeto separado Agendamento. Lista agendamentos com filtros, busca, ordenação e atualização de status. Exporta CSV.
+- Novos pedidos entram como `pendente`; o horário fica reservado até a equipe aprovar ou cancelar no painel admin.
 - `styles.css` — design system aprovado (creme, blush, vinho, dourado, Playfair Display / DM Sans), responsivo.
 
 ## Primeiro usuário admin (Supabase Auth)

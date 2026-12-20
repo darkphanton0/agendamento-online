@@ -197,10 +197,10 @@
           data: diaSelISO,
           horario_inicio: horaSel,
           duracao_min: servico.duracao_min,
-          status: 'confirmado',
+          status: 'pendente',
         }),
       });
-      showSucesso('Agendado com sucesso! Aparece na grade como ocupado.');
+      showSucesso('Solicitação enviada! Seu horário será confirmado após aprovação do Ateliê.');
       elResumo.hidden = true;
       await carregarOcupados();
       renderHorarios();

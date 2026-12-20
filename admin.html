@@ -274,13 +274,13 @@
     corpo.innerHTML = '';
     if (!lista.length){ msgVazia.classList.remove('hidden'); } else { msgVazia.classList.add('hidden'); }
 
-    const statusOpcoes = ['confirmado','pendente','concluido','cancelado'];
+    const statusOpcoes = ['pendente','confirmado','concluido','cancelado'];
     const statusLabel = { confirmado:'Confirmado', pendente:'Pendente', concluido:'Concluído', cancelado:'Cancelado' };
 
     lista.forEach(a=>{
       const tr = document.createElement('tr');
       const servicoNome = a.servico_nome || a.servico_id || 'Serviço';
-      const statusClass = 'status-'+(a.status||'confirmado');
+      const statusClass = 'status-'+(a.status||'pendente');
       const sel = document.createElement('select');
       sel.className='button small';
       statusOpcoes.forEach(s=>{
@@ -304,6 +304,14 @@
         <td class="acoes"></td>
       `;
       const acoes = tr.querySelector('.acoes');
+      if (a.status === 'pendente'){
+        const btnAprovar = document.createElement('button');
+        btnAprovar.className='button small';
+        btnAprovar.textContent='Aprovar';
+        btnAprovar.setAttribute('aria-label','Aprovar agendamento de '+(a.cliente_nome||'cliente'));
+        btnAprovar.addEventListener('click',()=>atualizarStatus(a.id,'confirmado'));
+        acoes.appendChild(btnAprovar);
+      }
       acoes.appendChild(sel);
       acoes.appendChild(btnExcluir);
       corpo.appendChild(tr);
