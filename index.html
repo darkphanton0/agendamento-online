@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><button id="mobileMenuButton" class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mainNavigation" aria-label="Abrir menu">☰</button><nav id="mainNavigation"><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#contato">Contato</a><a id="navAccountLink" class="nav-cta nav-account" href="login.html">Entrar / Minha conta</a><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
+<header class="top"><a class="brand" href="#inicio" aria-label="Ateliê Aurora, início"><span class="seal">A</span> ATELIÊ <b>AURORA</b></a><button id="mobileMenuButton" class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mainNavigation" aria-label="Abrir menu">☰</button><nav id="mainNavigation"><a href="#servicos">Serviços</a><a href="#sobre">O espaço</a><a href="#contato">Contato</a><a id="navAccountLink" class="nav-cta nav-account" href="login.html">Entrar / Minha conta</a><button id="btnSairConta" class="nav-cta nav-signout" type="button" style="display:none">Sair</button><a class="nav-cta" href="#horarios">Escolher horário no site</a></nav></header>
 <main><section class="hero" id="inicio"><div class="hero-copy"><p class="eyebrow">SEU TEMPO, SEU RITUAL</p><h1>Um momento só<br>seu merece <em>ser especial.</em></h1><p class="lead">Cuidado pensado nos detalhes, em um espaço acolhedor feito para você desacelerar e se sentir bem.</p><a class="button" href="#horarios">Escolher horário no site <span>↗</span></a><div class="note">✦ Atendimento com hora marcada</div></div><div class="hero-art" role="img" aria-label="Composição floral em tons rosados"><div class="arch"><div class="sun"></div><div class="flower f1">✿</div><div class="flower f2">✽</div><div class="vase"></div></div><span class="art-caption">BELEZA EM CADA DETALHE</span></div></section>
 <section class="services" id="servicos"><div class="section-head"><div><p class="eyebrow">ESCOLHA O SEU CUIDADO</p><h2>Serviços pensados <em>para você</em></h2></div><p>Um atendimento gentil, personalizado e sem pressa.</p></div><div class="cards" id="serviceCards"></div></section>
 <section class="gallery" id="sobre"><div><p class="eyebrow">UM ESPAÇO PARA RESPIRAR</p><h2>Leveza que você<br><em>sente ao chegar.</em></h2><p>Luz natural, detalhes delicados e uma equipe que cuida de você com carinho. Seu próximo intervalo favorito começa aqui.</p></div><div class="gallery-art" aria-label="Galeria do espaço" role="img"><span>✿</span><small>calma · cuidado · presença</small></div></section>
@@ -110,6 +110,8 @@
     }
   });
 
+  const btnSairConta = document.getElementById('btnSairConta');
+
   function atualizarLinkConta(){
     if (authUser){
       const email = authUser.email || 'Minha conta';
@@ -117,12 +119,27 @@
       navAccountLink.textContent = 'Conta: ' + email;
       navAccountLink.title = 'Conta conectada: ' + email;
       navAccountLink.setAttribute('aria-label', 'Conta conectada: ' + email);
-      return;
+      if (btnSairConta) btnSairConta.style.display = '';
+    } else {
+      navAccountLink.href = 'login.html';
+      navAccountLink.textContent = 'Entrar / Minha conta';
+      navAccountLink.removeAttribute('title');
+      navAccountLink.setAttribute('aria-label', 'Entrar ou acessar minha conta');
+      if (btnSairConta) btnSairConta.style.display = 'none';
     }
-    navAccountLink.href = 'login.html';
-    navAccountLink.textContent = 'Entrar / Minha conta';
-    navAccountLink.removeAttribute('title');
-    navAccountLink.setAttribute('aria-label', 'Entrar ou acessar minha conta');
+  }
+
+  if (btnSairConta){
+    btnSairConta.addEventListener('click', async ()=>{
+      if (!authClient) return;
+      try{
+        await authClient.auth.signOut();
+      }catch(error){
+        console.error('Falha ao sair da conta:', error);
+      } finally {
+        atualizarLinkConta();
+      }
+    });
   }
 
   function nomeCompletoValido(value){
